@@ -1,0 +1,1503 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aula Tech — Servicio de aula conectada móvil</title>
+    <meta
+      name="description"
+      content="Llevamos un sistema de aula conectada móvil con equipos preparados para que el profesor comparta sus explicaciones y los alumnos sigan la clase desde sus puestos."
+    />
+    <meta property="og:title" content="Aula Tech — Servicio de aula conectada móvil" />
+    <meta
+      property="og:description"
+      content="Llevamos un sistema de aula conectada móvil con equipos preparados para que el profesor comparta sus explicaciones y los alumnos sigan la clase desde sus puestos."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Tipografías editoriales: Plus Jakarta Sans (Display) + DM Sans (Cuerpo) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@100;200;500;600;700;800&display=swap"
+  rel="stylesheet"
+/>
+
+    <!-- Tabler Icons vía CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"
+    />
+
+    <!-- Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            },
+            colors: {
+              navy: '#0A1F38',
+              cyanTech: '#70DDF4',
+              mintAccent: '#7EE8AE',
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="bg-gray-200/30 text-[#0A1F38] font-sans antialiased selection:bg-[#70DDF4]/40 selection:text-[#0A1F38] overflow-x-hidden">
+    <!-- =================================================================== -->
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR (3 ZONAS)                              -->
+    <!-- =================================================================== -->
+   
+
+<!-- HEADER AULA TECH — EXPANDIDO / COMPACTO -->
+<header
+  id="site-header"
+  class="sticky top-0 z-50 px-4 pt-3 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-6"
+>
+  <div
+    id="header-shell"
+    class="mx-auto flex w-full max-w-screen-2xl items-center justify-between gap-4 rounded-2xl border border-transparent px-5 py-5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-7"
+  >
+
+    <!-- Logo -->
+    <a href="#inicio" class="flex shrink-0 items-center">
+       <img
+          src="assets/images/logo_aula_tech.svg"
+          alt="Aula Tech"
+          width="152"
+          height="57"
+          class="h-auto w-32 md:w-[140px]"
+        />
+    </a>
+
+    <!-- Navegación -->
+    <nav
+      id="header-nav"
+      class="hidden items-center gap-7 transition-all duration-500 md:flex"
+    >
+      <a href="#concepto" class="text-md font-medium text-slate-600 transition hover:text-[#08454C]">
+        Concepto
+      </a>
+
+      <a href="#el-kit" class="text-sm font-medium text-slate-600 transition hover:text-[#08454C]">
+       Aula Tech
+      </a>
+
+      <a href="#como-funciona" class="text-sm font-medium text-slate-600 transition hover:text-[#08454C]">
+        Cómo funciona
+      </a>
+
+      <a href="#para-quien" class="text-sm font-medium text-slate-600 transition hover:text-[#08454C]">
+        Para quién es
+      </a>
+    </nav>
+
+    <!-- CTA -->
+    <a
+      id="header-cta"
+      href="#solicitar"
+      class="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0A1F38] px-5 py-3 text-sm font-semibold text-white transition-all duration-500 hover:bg-[#14345C]"
+    >
+      <span>Solicitar información</span>
+      <i class="ti ti-arrow-up-right text-lg" aria-hidden="true"></i>
+    </a>
+
+  </div>
+</header>
+
+
+
+    <main>
+      <!-- ================================================================= -->
+      <!-- SECCIÓN 01 — HERO PRINCIPAL                                       -->
+      <!-- Copy centrado en la parte superior + imagen panorámica debajo     -->
+      <!-- ================================================================= -->
+      <section id="inicio" class="pt-10   sm:pt-14  lg:pt-16  ">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+        
+
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.05em] text-[#0A1F38] leading-[-1.08] [text-wrap:balance]">
+            La tecnología    <span
+        class="mx-1 inline-flex size-10 -translate-y-1 items-center justify-center rounded-xl bg-[#E8F3F3] text-[#08454C] shadow-md shadow-[#08454C]/10 align-middle sm:mx-2 sm:size-14 lg:size-16"
+        aria-hidden="true"
+      >
+        <i class="ti ti-device-laptop text-2xl sm:text-3xl lg:text-4xl"></i>
+      </span> llega a tu aula.  Lista    <span
+        class="mx-1 inline-flex size-10 -translate-y-1 items-center justify-center rounded-xl bg-[#E8F3F3] text-[#08454C] shadow-md shadow-[#08454C]/10 align-middle sm:mx-2 sm:size-14 lg:size-16"
+        aria-hidden="true"
+      >
+        <i class="ti ti-device-laptop text-2xl sm:text-3xl lg:text-4xl"></i>
+      </span> para enseñar.
+          </h1>
+
+          <h2 class="mt-6 font-display text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#0A1F38] leading-[1.15] max-w-3xl mx-auto [text-wrap:balance]">
+            Equipos preparados. Una clase conectada.
+          </h2>
+
+          <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-7">
+            <a
+              href="#solicitar"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold text-white bg-gray-800 rounded-full hover:bg-[#14345C] transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0A1F38]"
+            >
+              <span>Conversemos por WhatsApp</span>
+              <i class="ti ti-arrow-right text-base" aria-hidden="true"></i>
+            </a>
+<a
+              href="#solicitar"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold text-[#0A1F38]  bg-gray-200 rounded-full hover:bg-[#14345C] transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0A1F38]"
+            >
+               <span>Descubre cómo funciona</span>
+              <i class="ti ti-arrow-right text-base" aria-hidden="true"></i>
+            </a>
+           
+          </div>
+
+
+
+        </div>
+
+     
+      </section>
+
+     
+<!-- ================================================================= -->
+<!-- MÓDULO — LOGOS / CONFIANZA                                         -->
+<!-- ================================================================= -->
+<section id="instituciones" class=" pt-10 sm:pt-14">
+  <div class="mx-auto max-w-screen-lg px-4 sm:px-6 lg:px-8">
+
+    <!-- Texto introductorio -->
+    <div class="mb-8 text-center">
+      <p class="text-lg font-normal text-gray-500 ">
+        Tecnología para aprender y enseñar
+      </p>
+    </div>
+
+    <!-- Logos -->
+    <div class="grid grid-cols-2 items-center gap-x-8 gap-y-8 sm:grid-cols-3 lg:grid-cols-6 lg:gap-10">
+
+      <!-- Logo 01 -->
+      <div class="flex h-16 items-center justify-center">
+        <img
+          src="assets/images/intel_logo_2023.svg.webp"
+          alt="Logo institución 1"
+          class="max-h-12 max-w-[140px] object-contain grayscale opacity-30 transition duration-300 hover:grayscale-0 hover:opacity-100"
+        >
+      </div>
+
+      <!-- Logo 02 -->
+      <div class="flex h-16 items-center justify-center">
+               <img
+          src="assets/images/intel_logo_2023.svg.webp"
+          alt="Logo institución 1"
+          class="max-h-12 max-w-[140px] object-contain grayscale opacity-30 transition duration-300 hover:grayscale-0 hover:opacity-100"
+        >
+      </div>
+
+      <!-- Logo 03 -->
+      <div class="flex h-16 items-center justify-center">
+               <img
+          src="assets/images/intel_logo_2023.svg.webp"
+          alt="Logo institución 1"
+          class="max-h-12 max-w-[140px] object-contain grayscale opacity-30 transition duration-300 hover:grayscale-0 hover:opacity-100"
+        >
+      </div>
+
+      <!-- Logo 04 -->
+      <div class="flex h-16 items-center justify-center">
+               <img
+          src="assets/images/intel_logo_2023.svg.webp"
+          alt="Logo institución 1"
+          class="max-h-12 max-w-[140px] object-contain grayscale opacity-30 transition duration-300 hover:grayscale-0 hover:opacity-100"
+        >
+      </div>
+
+      <!-- Logo 05 -->
+      <div class="flex h-16 items-center justify-center">
+               <img
+          src="assets/images/intel_logo_2023.svg.webp"
+          alt="Logo institución 1"
+          class="max-h-12 max-w-[140px] object-contain grayscale opacity-30 transition duration-300 hover:grayscale-0 hover:opacity-100"
+        >
+      </div>
+
+      <!-- Logo 06 -->
+      <div class="flex h-16 items-center justify-center">
+               <img
+          src="assets/images/intel_logo_2023.svg.webp"
+          alt="Logo institución 1"
+          class="max-h-12 max-w-[140px] object-contain grayscale opacity-30 transition duration-300 hover:grayscale-0 hover:opacity-100"
+        >
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+ 
+<!-- ================================================================= -->
+<!-- SECCIÓN 01 — EL CONCEPTO                                          -->
+<!-- ================================================================= -->
+<section id="concepto" class="py-16 lg:py-24">
+
+  <!-- Contenedor alineado con el resto de las secciones -->
+  <div class="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+
+    <!-- Módulo principal -->
+    <div class="overflow-hidden rounded-[32px] border border-white/10 bg-gray-800 p-6  sm:p-10 lg:p-16">
+
+      <!-- Encabezado -->
+      <div class="max-w-5xl">
+<p class="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.14em] text-white/65 sm:text-sm">
+        
+         concepto
+        </p>
+
+      <h2 class="max-w-6xl font-display text-4xl font-medium leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+  Su clase necesita un espacio.
+  <span class="text-green-300">
+    Nosotros llevamos la tecnología.
+  </span>
+</h2>
+        <p class="mt-6 max-w-2xl leading-6 text-white/70 text-xl sm:leading-7">
+          Un servicio móvil para instituciones y docentes que quieren impartir
+          clases con equipos conectados, sin depender de una sala fija.
+        </p>
+
+        <a
+          href="#como-funciona"
+          class="mt-7 inline-flex items-center gap-3 rounded-lg bg-white px-4 py-3 text-sm font-semibold uppercase tracking-wide text-[#202020] transition hover:bg-green-300"
+        >
+          Conoce cómo funciona
+
+          <span class="flex h-8 w-8 items-center justify-center rounded-md bg-green-300 text-[#202020]">
+            <i class="ti ti-arrow-down text-lg"></i>
+          </span>
+        </a>
+
+      </div>
+
+      <!-- Cards del concepto -->
+      <div class="mt-12 grid grid-cols-1 pt-36 gap-4 sm:grid-cols-3 xl:grid-cols-4 xl:gap-5">
+
+        <!-- Card 01 -->
+        <article class="group flex min-h-[150px] flex-col rounded-2xl bg-white p-5 text-[#151515]  sm:p-6">
+
+          <div class="mb-8 flex items-start justify-between">
+           
+
+            <i class="ti ti-truck-delivery font-normal text-[40px] leading-none transition-transform duration-300 group-hover:-translate-x-1"></i>
+          </div>
+
+          <h3 class="font-display text-xl font-semibold leading-snug">
+            Equipos en tu espacio
+          </h3>
+
+          <p class="mt-3 text-md leading-5 text-black/70">
+            Llevamos la laptop del profesor
+          </p>
+
+        </article>
+
+        <!-- Card 02 -->
+        <article class="group flex min-h-[150px] flex-col rounded-2xl bg-white p-5 text-[#151515]  sm:p-6">
+
+          <div class="mb-8 flex items-start justify-between">
+           
+
+            <i class="ti ti-device-laptop text-[40px] leading-none transition-transform duration-300 group-hover:scale-105"></i>
+          </div>
+
+          <h3 class="font-display text-xl font-semibold leading-snug">
+            Todo viene preparado
+          </h3>
+
+          <p class="mt-3 text-md leading-5 text-black/70">
+            El software está instalado 
+          
+          </p>
+
+        </article>
+
+        <!-- Card 03 -->
+        <article class="group flex min-h-[150px] flex-col rounded-2xl bg-white p-5 text-[#151515]  sm:p-6">
+
+          <div class="mb-8 flex items-start justify-between">
+        
+
+            <i class="ti ti-wifi text-[40px] leading-none transition-transform duration-300 group-hover:scale-105"></i>
+          </div>
+
+          <h3 class="font-display text-xl font-semibold leading-snug">
+            Equipos conectados
+          </h3>
+
+          <p class="mt-3 text-md leading-5 text-black/70">
+            Conectan mediante la red Wi-Fi
+           
+          </p>
+
+        </article>
+
+        <!-- Card 04 -->
+        <article class="group flex min-h-[150px] flex-col rounded-2xl bg-white p-5 text-[#151515]  sm:p-6">
+
+          <div class="mb-8 flex items-start justify-between">
+          
+
+            <i class="ti ti-screen-share text-[40px] leading-none transition-transform duration-300 group-hover:scale-105"></i>
+          </div>
+
+          <h3 class="font-display text-xl font-semibold leading-snug">
+            Comparte tu explicación
+          </h3>
+
+          <p class="mt-3 text-md leading-5 text-black/70">
+            Compartir la pantalla 
+          </p>
+
+        </article>
+
+      </div>
+
+     
+
+    </div>
+  </div>
+</section>
+
+      <!-- ================================================================= -->
+      <!-- ================================================================= -->
+      <!-- SECCIÓN 02 — EL KIT AULA TECH: CARDS EXPANSIBLES                  -->
+      <!-- ================================================================= -->
+      <section id="el-kit" class="py-16 lg:py-24 ">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <p class="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.14em] text-[#52635F] sm:text-sm">KIT</p>
+            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-[#0A1F38] leading-[1.08] [text-wrap:balance]">Tecnología preparada para llegar y conectar.</h2>
+            <p class="mt-10 text-2xl text-slate-600  max-w-2xl">Explora los componentes que llevamos hasta el aula y cómo trabajan juntos durante la clase.</p>
+          </div>
+
+          <div id="kit-cards" class="mt-10 flex flex-col md:flex-row gap-4 md:min-h-[390px]" aria-label="Componentes del kit Aula Tech">
+            <article data-kit-card="0" class="kit-expand-card is-active md:flex-[3] flex-1 min-w-0 rounded-2xl bg-[#F0F0F5] p-6 sm:p-8 transition-all duration-500 ease-in-out overflow-hidden">
+              <button type="button" class="kit-expand-trigger w-full h-full text-left flex flex-col" aria-expanded="true" aria-controls="kit-detail-0">
+                <div class="flex items-start justify-between gap-4"><span class="text-xs sm:text-sm font-semibold text-[#08454C]">01 / Equipo docente</span><i class="ti ti-device-laptop text-3xl sm:text-4xl text-[#08454C]" aria-hidden="true"></i></div>
+                <h3 class="mt-8 font-display text-2xl sm:text-3xl font-semibold leading-tight text-[#0A1F38]">La laptop principal</h3>
+                <p class="kit-card-summary mt-4 text-base sm:text-lg font-medium leading-relaxed text-slate-700">El punto desde donde el profesor dirige y comparte su explicación.</p>
+                <div id="kit-detail-0" class="kit-expand-detail mt-6 pt-5 border-t border-[#0A1F38]/15"><p class="text-sm sm:text-base leading-relaxed text-slate-600">La laptop llega con la herramienta de escritorio preparada y funciona como equipo principal del sistema local. El docente puede compartir el contenido de su pantalla con los estudiantes.</p></div>
+                <span class="kit-expand-hint mt-auto pt-6 flex items-center gap-2 text-sm font-semibold text-[#08454C]"><span>Explorar componente</span><i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+              </button>
+            </article>
+            <article data-kit-card="1" class="kit-expand-card md:flex-[1] flex-1 min-w-0 rounded-2xl bg-[#E9E5F8] p-6 sm:p-8 transition-all duration-500 ease-in-out overflow-hidden">
+              <button type="button" class="kit-expand-trigger w-full h-full text-left flex flex-col" aria-expanded="false" aria-controls="kit-detail-1">
+                <div class="flex items-start justify-between gap-4"><span class="text-xs sm:text-sm font-semibold text-[#08454C]">02 / Puestos de alumnos</span><i class="ti ti-devices text-3xl sm:text-4xl text-[#08454C]" aria-hidden="true"></i></div>
+                <h3 class="mt-8 font-display text-2xl sm:text-3xl font-semibold leading-tight text-[#0A1F38]">Seis equipos listos</h3>
+                <p class="kit-card-summary mt-4 text-base sm:text-lg font-medium leading-relaxed text-slate-700">Cada estudiante sigue la clase desde su propio puesto.</p>
+                <div id="kit-detail-1" class="kit-expand-detail mt-6 pt-5 border-t border-[#0A1F38]/15 hidden"><p class="text-sm sm:text-base leading-relaxed text-slate-600">El kit incluye seis PCs para alumnos con antenas Wi-Fi y el software previamente preparado. Los estudiantes no necesitan descargar ni instalar aplicaciones.</p></div>
+                <span class="kit-expand-hint mt-auto pt-6 flex items-center gap-2 text-sm font-semibold text-[#08454C]"><span>Explorar componente</span><i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+              </button>
+            </article>
+            <article data-kit-card="2" class="kit-expand-card md:flex-[1] flex-1 min-w-0 rounded-2xl bg-[#DDF3F5] p-6 sm:p-8 transition-all duration-500 ease-in-out overflow-hidden">
+              <button type="button" class="kit-expand-trigger w-full h-full text-left flex flex-col" aria-expanded="false" aria-controls="kit-detail-2">
+                <div class="flex items-start justify-between gap-4"><span class="text-xs sm:text-sm font-semibold text-[#08454C]">03 / Conexión local</span><i class="ti ti-access-point text-3xl sm:text-4xl text-[#08454C]" aria-hidden="true"></i></div>
+                <h3 class="mt-8 font-display text-2xl sm:text-3xl font-semibold leading-tight text-[#0A1F38]">Un sistema conectado</h3>
+                <p class="kit-card-summary mt-4 text-base sm:text-lg font-medium leading-relaxed text-slate-700">Los equipos se comunican dentro del aula preparada.</p>
+                <div id="kit-detail-2" class="kit-expand-detail mt-6 pt-5 border-t border-[#0A1F38]/15 hidden"><p class="text-sm sm:text-base leading-relaxed text-slate-600">Aula Tech prepara una conexión local y cerrada entre la laptop principal y los equipos del kit. También se puede compartir desde un teléfono Android mediante la APK proporcionada.</p></div>
+                <span class="kit-expand-hint mt-auto pt-6 flex items-center gap-2 text-sm font-semibold text-[#08454C]"><span>Explorar componente</span><i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+
+
+
+
+          <!-- SECCIÓN 05 — DOS FORMAS DE COMPARTIR                              -->
+      <!-- Presentación visual asimétrica, sin tarjetas repetidas            -->
+      <!-- ================================================================= -->
+      <section id="formas-compartir" class="py-16 lg:py-24 ">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 ">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <!-- Columna de contenido + selector interactivo -->
+            <div class="lg:col-span-5">
+              <p class="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.14em] text-[#52635F] sm:text-sm">DOS FORMAS DE COMPARTIR</p>
+              <h2 class="font-display  text-4xl sm:text-5xl lg:text-6xl font-medium  tracking-tight text-[#0A1F38] leading-[1.12] [text-wrap:balance]">
+                Elige cómo transmitir tu clase en cada momento.
+              </h2>
+
+              <!-- Selector segmentado funcional -->
+              <div class="mt-8 inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/70" role="tablist" aria-label="Alternativas para compartir pantalla">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-share-mode="laptop"
+                  class="share-tab px-4 py-2.5 text-sm font-semibold rounded-lg bg-white text-[#0A1F38] shadow-sm transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A1F38]"
+                >
+                  Desde el computador
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-share-mode="phone"
+                  class="share-tab px-4 py-2.5 text-sm font-semibold rounded-lg text-slate-600 hover:text-[#0A1F38] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A1F38]"
+                >
+                  Desde el teléfono
+                </button>
+              </div>
+
+              <!-- Descripción comparativa directa -->
+              <div class="mt-8 divide-y divide-slate-200 border-t border-slate-200">
+                <div
+                  id="share-copy-laptop"
+                  class="py-6 transition-opacity duration-300 opacity-100"
+                >
+                  <div class="flex items-center gap-3">
+                    <i class="ti ti-device-laptop text-2xl text-[#0A1F38]" aria-hidden="true"></i>
+                    <h3 class="font-display text-xl font-bold text-[#0A1F38]">
+                      Desde el computador
+                    </h3>
+                  </div>
+                  <p class="mt-2.5 text-slate-600 leading-relaxed">
+                    El profesor comparte su explicación utilizando la herramienta de escritorio desde la laptop principal del kit.
+                  </p>
+                </div>
+
+                <div
+                  id="share-copy-phone"
+                  class="py-6 transition-opacity duration-300 opacity-55"
+                >
+                  <div class="flex items-center gap-3">
+                    <i class="ti ti-device-mobile text-2xl text-[#0A1F38]" aria-hidden="true"></i>
+                    <h3 class="font-display text-xl font-bold text-[#0A1F38]">
+                      Desde el teléfono
+                    </h3>
+                  </div>
+                  <p class="mt-2.5 text-slate-600 leading-relaxed">
+                    El profesor puede utilizar su teléfono Android con la APK proporcionada por Aula Tech para compartir su explicación directamente a los equipos del aula.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna visual protagonista -->
+        <div class="lg:col-span-7 p-7">
+  <!-- Contenedor principal (Fondo con aurora) - Se mantiene igual -->
+  <div class="relative aspect-[4/3] rounded-3xl overflow-hidden bg-slate-300 bg-cover bg-center bg-[url('./assets/images/aurora-1200.webp')] border border-slate-200/80">
+    
+    <!-- IMAGEN LAPTOP (Flotante, centrada y más pequeña) -->
+    <img
+      id="share-img-laptop"
+      src="./assets/images/northstar-750.webp"
+      alt="Profesor compartiendo su explicación desde la laptop principal en el aula"
+      referrerpolicy="no-referrer"
+     
+      class="absolute inset-0 m-auto w-3/4 h-3/4 object-contain ring-4 ring-white/50 shadow-2xl rounded-xl transition-opacity duration-500 opacity-100"
+      onerror="this.classList.add('hidden');"
+    />
+
+    <!-- IMAGEN TELÉFONO (Flotante, centrada y más pequeña) -->
+    <img
+      id="share-img-phone"
+      src="./assets/images/compartir_telefono_1795791780005.jpg"
+      alt="Profesor compartiendo una explicación desde su teléfono Android con la APK de Aula Tech"
+      referrerpolicy="no-referrer"
+
+      class="absolute inset-0 m-auto w-3/4 h-3/4 object-contain ring-4 ring-white/50 shadow-2xl rounded-xl transition-opacity duration-500 opacity-0 pointer-events-none"
+      onerror="this.classList.add('hidden');"
+    />
+  
+  </div>
+</div>
+          </div>
+        </div>
+      </section>
+
+
+    
+<!-- ================================================================= -->
+<!-- SECCIÓN 03 — CÓMO FUNCIONA                                        -->
+<!-- ================================================================= -->
+<section
+  id="como-funciona"
+  class="scroll-mt-8 bg-gray-200/50 py-20 sm:py-24 lg:py-32"
+>
+  <div class="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+
+    <!-- ENCABEZADO -->
+    <div class="grid grid-cols-1 gap-8 border-b border-[#D9DEDA] pb-12 lg:grid-cols-12 lg:gap-10 lg:pb-16">
+
+      <div class="lg:col-span-8">
+
+        <p class="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.14em] text-[#52635F] sm:text-sm">
+         
+         CÓMO FUNCIONA
+        </p>
+
+        <h2 class="font-medium max-w-4xl text-4xl font-medium leading-[1] tracking-tight text-[#102A26] sm:text-5xl lg:text-6xl">
+          De la coordinación
+          <br class="hidden sm:block">
+          a una clase conectada.
+        </h2>
+
+      </div>
+
+      <div class="flex items-end lg:col-span-4 lg:pb-2">
+
+        <p class="max-w-md text-base leading-relaxed text-[#5D6B67] sm:text-lg">
+          Un proceso sencillo, un equipo preparado y la tecnología
+          necesaria para llevar tu clase al lugar donde la necesitas.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- PASO 01 -->
+    <article class="grid grid-cols-1 gap-8 border-b border-[#D9DEDA] py-10 sm:py-12 lg:grid-cols-12 lg:gap-8 lg:py-14">
+
+      <!-- Título -->
+      <div class="lg:col-span-4">
+
+        <p class="mb-4 text-xs font-medium uppercase tracking-wider text-[#75817D]">
+          Paso 01
+        </p>
+
+        <h3 class="font-display text-2xl font-medium leading-tight tracking-tight text-[#102A26] sm:text-3xl lg:text-4xl">
+          Cuéntanos tu clase
+        </h3>
+
+      </div>
+
+      <!-- Descripción -->
+      <div class="flex flex-col items-start lg:col-span-4">
+
+        <p class="max-w-md text-base leading-relaxed text-[#5D6B67]">
+          Comparte el tipo de sesión, la fecha estimada, la ubicación
+          y tus datos de contacto para comenzar a coordinar tu aula.
+        </p>
+
+        <a
+          href="https://wa.me/?text=Hola%2C%20quisiera%20coordinar%20el%20servicio%20de%20Aula%20Tech%20para%20una%20clase."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-semibold text-[#102A26] hover:text-[#08454C]"
+        >
+          [ Contactar para coordinar ]
+          <i class="ti ti-arrow-up-right text-lg"></i>
+        </a>
+
+      </div>
+
+      <!-- Imagen -->
+      <div class="lg:col-span-4">
+
+        <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#DDE5E0]">
+
+          <!-- Sustituye este bloque por una imagen real de Aula Tech -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 text-[#52635F]">
+            <i class="ti ti-calendar-event text-5xl"></i>
+            <span class="text-sm font-medium">Coordinación de la clase</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </article>
+
+
+    <!-- PASO 02 -->
+    <article class="grid grid-cols-1 gap-8 border-b border-[#D9DEDA] py-10 sm:py-12 lg:grid-cols-12 lg:gap-8 lg:py-14">
+
+      <!-- Título -->
+      <div class="lg:col-span-4">
+
+        <p class="mb-4 text-xs font-medium uppercase tracking-wider text-[#75817D]">
+          Paso 02
+        </p>
+
+        <h3 class="font-display text-2xl font-medium leading-tight tracking-tight text-[#102A26] sm:text-3xl lg:text-4xl">
+          Coordinamos y preparamos
+        </h3>
+
+      </div>
+
+      <!-- Descripción -->
+      <div class="flex flex-col items-start lg:col-span-4">
+
+        <p class="max-w-md text-base leading-relaxed text-[#5D6B67]">
+          Confirmamos la disponibilidad y organizamos el traslado,
+          la preparación del equipamiento y la puesta en marcha
+          en el espacio acordado.
+        </p>
+
+        <a
+          href="#el-kit"
+          class="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-semibold text-[#102A26] hover:text-[#08454C]"
+        >
+          [ Conoce el equipamiento ]
+          <i class="ti ti-arrow-up-right text-lg"></i>
+        </a>
+
+      </div>
+
+      <!-- Imagen -->
+      <div class="lg:col-span-4">
+
+        <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#DDE5E0]">
+
+          <!-- Sustituye este bloque por una imagen real del kit -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 text-[#52635F]">
+            <i class="ti ti-device-laptop text-5xl"></i>
+            <span class="text-sm font-medium">Preparación del equipamiento</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </article>
+
+
+    <!-- PASO 03 -->
+    <article class="grid grid-cols-1 gap-8 border-b border-[#D9DEDA] py-10 sm:py-12 lg:grid-cols-12 lg:gap-8 lg:py-14">
+
+      <!-- Título -->
+      <div class="lg:col-span-4">
+
+        <p class="mb-4 text-xs font-medium uppercase tracking-wider text-[#75817D]">
+          Paso 03
+        </p>
+
+        <h3 class="font-display text-2xl font-medium leading-tight tracking-tight text-[#102A26] sm:text-3xl lg:text-4xl">
+          Comienza la clase
+        </h3>
+
+      </div>
+
+      <!-- Descripción -->
+      <div class="flex flex-col items-start lg:col-span-4">
+
+        <p class="max-w-md text-base leading-relaxed text-[#5D6B67]">
+          Llevamos y conectamos los equipos. El profesor comparte
+          su pantalla para que los estudiantes puedan seguir
+          la explicación desde sus dispositivos.
+        </p>
+
+        <a
+          href="#concepto"
+          class="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-semibold text-[#102A26] hover:text-[#08454C]"
+        >
+          [ Descubre el concepto ]
+          <i class="ti ti-arrow-up-right text-lg"></i>
+        </a>
+
+      </div>
+
+      <!-- Imagen -->
+      <div class="lg:col-span-4">
+
+        <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#DDE5E0]">
+
+          <!-- Sustituye este bloque por una imagen real de una clase -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 text-[#52635F]">
+            <i class="ti ti-presentation text-5xl"></i>
+            <span class="text-sm font-medium">Una clase conectada</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </article>
+
+
+    <!-- CIERRE / CONTACTO -->
+    <div class="flex flex-col gap-6 pt-10 sm:pt-12 lg:flex-row lg:items-center lg:justify-between">
+
+      <div>
+      
+
+        <h3 class="mt-3 font-display text-3xl font-medium leading-tight tracking-tight text-[#102A26] sm:text-4xl">
+          Hablemos de su próxima clase.
+        </h3>
+
+        <p class="mt-3 max-w-xl leading-relaxed text-[#5D6B67] text-lg">
+          Cuéntenos qué necesita y revisamos su disponibilidad.
+        </p>
+      </div>
+
+      <a
+        href="https://wa.me/?text=Hola%2C%20quisiera%20coordinar%20el%20servicio%20de%20Aula%20Tech%20para%20una%20clase."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#102A26] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#08454C]"
+      >
+        <i class="ti ti-brand-whatsapp text-xl" aria-hidden="true"></i>
+        Contactar por WhatsApp
+        <i class="ti ti-arrow-up-right text-lg" aria-hidden="true"></i>
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+
+    
+<!-- ================================================================= -->
+<!-- SECCIÓN 04 — PARA QUIÉN ES AULA TECH                              -->
+<!-- ================================================================= -->
+<section
+  id="para-quien"
+  class="scroll-mt-8  py-20 sm:py-24 lg:py-28"
+>
+  <div class="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+
+    <!-- Encabezado -->
+    <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+
+      <div class="max-w-3xl">
+
+        <p class="mb-3 text-sm font-medium uppercase tracking-[0.12em] text-slate-500">
+         PARA QUIÉN ES 
+        </p>
+
+        <h2 class="font-medium text-4xl leading-[-1] tracking-[-0.03em] text-[#0A1F38] sm:text-5xl lg:text-6xl">
+          Tecnología preparada para cada forma de enseñar.
+        </h2>
+
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          Un servicio móvil para instituciones y docentes que quieren
+          impartir clases con equipos conectados, sin depender de una sala fija.
+        </p>
+
+      </div>
+
+      <!-- Controles del carrusel -->
+      <div class="flex shrink-0 items-center gap-3">
+
+        <span
+          id="price-slide-status"
+          class="text-sm font-medium tabular-nums text-slate-500"
+          aria-live="polite"
+        >
+          01–02 / 04
+        </span>
+
+        <button
+          type="button"
+          id="price-prev"
+          aria-label="Ver perfiles anteriores"
+          class="inline-flex size-11 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0A1F38] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-35"
+        >
+          <i class="ti ti-arrow-left text-xl" aria-hidden="true"></i>
+        </button>
+
+        <button
+          type="button"
+          id="price-next"
+          aria-label="Ver siguientes perfiles"
+          class="inline-flex size-11 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0A1F38] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-35"
+        >
+          <i class="ti ti-arrow-right text-xl" aria-hidden="true"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- Carrusel de perfiles -->
+    <div class="mt-10 overflow-hidden sm:mt-12">
+
+      <div
+        id="price-carousel"
+        class="flex items-stretch gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        tabindex="0"
+        aria-label="Perfiles para los que está pensado Aula Tech"
+      >
+
+        <!-- CARD 01 — COLEGIOS -->
+        <article
+          data-price-card
+          class="flex w-full shrink-0 snap-start flex-col rounded-[20px] bg-[#EAE4FA] p-6 text-[#191919] sm:w-[calc(50%-10px)] sm:p-8 lg:p-10"
+        >
+
+          <div class="flex items-start justify-between">
+
+            <span class="text-sm font-medium tabular-nums text-black/50">
+              [01]
+            </span>
+
+            <div class="flex size-14 items-center justify-center rounded-full bg-white/50 sm:size-16">
+              <i class="ti ti-school text-3xl sm:text-4xl" aria-hidden="true"></i>
+            </div>
+
+          </div>
+
+          <div class="mt-10 flex-1">
+
+            <h3 class="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Colegios
+            </h3>
+
+            <p class="mt-5 max-w-md text-base leading-relaxed text-black/75 sm:text-lg">
+              Sesiones prácticas donde los estudiantes siguen guías visuales
+              y ejemplos paso a paso desde sus propios puestos.
+            </p>
+
+          </div>
+
+          <div class="mt-10 border-t border-[#D0CFDE] pt-5">
+
+            <p class="text-sm font-medium text-black/65">
+              Ideal para
+            </p>
+
+            <p class="mt-2 font-display text-lg font-medium leading-snug sm:text-xl">
+              Clases prácticas y actividades guiadas
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- CARD 02 — UNIVERSIDADES -->
+        <article
+          data-price-card
+          class="flex w-full shrink-0 snap-start flex-col rounded-[20px] bg-[#E9E9E9] p-6 text-[#191919] sm:w-[calc(50%-10px)] sm:p-8 lg:p-10"
+        >
+
+          <div class="flex items-start justify-between">
+
+            <span class="text-sm font-medium tabular-nums text-black/50">
+              [02]
+            </span>
+
+            <div class="flex size-14 items-center justify-center rounded-full bg-white/50 sm:size-16">
+              <i class="ti ti-building-community text-3xl sm:text-4xl" aria-hidden="true"></i>
+            </div>
+
+          </div>
+
+          <div class="mt-10 flex-1">
+
+            <h3 class="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Universidades
+            </h3>
+
+            <p class="mt-5 max-w-md text-base leading-relaxed text-black/75 sm:text-lg">
+              Talleres especializados, seminarios y grupos de laboratorio
+              que requieren equipamiento preparado sin depender del aula fija.
+            </p>
+
+          </div>
+
+          <div class="mt-10 border-t border-[#D0D0D0] pt-5">
+
+            <p class="text-sm font-medium text-black/65">
+              Ideal para
+            </p>
+
+            <p class="mt-2 font-display text-lg font-medium leading-snug sm:text-xl">
+              Talleres, seminarios y laboratorios
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- CARD 03 — ACADEMIAS -->
+        <article
+          data-price-card
+          class="flex w-full shrink-0 snap-start flex-col rounded-[20px] bg-[#DDF3F5] p-6 text-[#191919] sm:w-[calc(50%-10px)] sm:p-8 lg:p-10"
+        >
+
+          <div class="flex items-start justify-between">
+
+            <span class="text-sm font-medium tabular-nums text-black/50">
+              [03]
+            </span>
+
+            <div class="flex size-14 items-center justify-center rounded-full bg-white/50 sm:size-16">
+              <i class="ti ti-certificate text-3xl sm:text-4xl" aria-hidden="true"></i>
+            </div>
+
+          </div>
+
+          <div class="mt-10 flex-1">
+
+            <h3 class="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Academias
+            </h3>
+
+            <p class="mt-5 max-w-md text-base leading-relaxed text-black/75 sm:text-lg">
+              Capacitaciones presenciales y cursos intensivos que necesitan
+              un entorno conectado inmediato para grupos de trabajo.
+            </p>
+
+          </div>
+
+          <div class="mt-10 border-t border-[#BBDADD] pt-5">
+
+            <p class="text-sm font-medium text-black/65">
+              Ideal para
+            </p>
+
+            <p class="mt-2 font-display text-lg font-medium leading-snug sm:text-xl">
+              Cursos intensivos y capacitaciones
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- CARD 04 — DOCENTES PARTICULARES -->
+        <article
+          data-price-card
+          class="flex w-full shrink-0 snap-start flex-col rounded-[20px] bg-[#F7E8D9] p-6 text-[#191919] sm:w-[calc(50%-10px)] sm:p-8 lg:p-10"
+        >
+
+          <div class="flex items-start justify-between">
+
+            <span class="text-sm font-medium tabular-nums text-black/50">
+              [04]
+            </span>
+
+            <div class="flex size-14 items-center justify-center rounded-full bg-white/50 sm:size-16">
+              <i class="ti ti-chalkboard-user text-3xl sm:text-4xl" aria-hidden="true"></i>
+            </div>
+
+          </div>
+
+          <div class="mt-10 flex-1">
+
+            <h3 class="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Docentes particulares
+            </h3>
+
+            <p class="mt-5 max-w-md text-base leading-relaxed text-black/75 sm:text-lg">
+              Clases personalizadas o grupos reducidos donde el profesor
+              prefiere contar con los equipos listos en el lugar elegido.
+            </p>
+
+          </div>
+
+          <div class="mt-10 border-t border-[#E6D2C0] pt-5">
+
+            <p class="text-sm font-medium text-black/65">
+              Ideal para
+            </p>
+
+            <p class="mt-2 font-display text-lg font-medium leading-snug sm:text-xl">
+              Clases personalizadas y grupos reducidos
+            </p>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+
+    
+
+  </div>
+</section>
+
+      <!-- ================================================================= -->
+      <!-- SECCIÓN 06 — PREGUNTAS FRECUENTES                                -->
+      <!-- ================================================================= -->
+      <section id="preguntas" class="scroll-mt-8  pb-20 sm:pb-24 lg:pb-28">
+        <div class="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+          
+          <div class="mt-8 grid gap-8 rounded-3xl bg-white p-16 lg:mt-12 lg:grid-cols-[minmax(260px,348px)_minmax(0,1fr)] lg:gap-12 ">
+            <div>
+              <h2 class="font-display text-3xl leading-[1.02] tracking-tight text-[#0A1F38] sm:text-4xl lg:text-5xl">Antes de<br />preparar tu<br />clase.</h2>
+              <p class="mt-6 text-lg font-medium leading-relaxed text-slate-700 sm:text-xl">Qué incluye, cómo se conecta y qué límites protege la sesión.</p>
+              <div class="mt-6 flex aspect-[348/230] w-full items-center justify-center rounded-xl bg-[#DDF3F5] text-[#08454C]" role="img" aria-label="Ilustración de un aula conectada"><i class="ti ti-chalkboard text-7xl" aria-hidden="true"></i></div>
+            </div>
+            <div class="divide-y divide-[#0A1F38]/15">
+              <details open class="faq-item group">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#0A1F38] [&::-webkit-details-marker]:hidden">¿Qué incluye el kit?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-slate-600">El kit incluye 6 equipos para alumnos, 1 laptop para el profesor, 1 videobeam y el sistema local de pantalla compartida.</p>
+              </details>
+              <details class="faq-item group">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#0A1F38] [&::-webkit-details-marker]:hidden">¿Necesitamos Internet?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-slate-600">Los equipos del kit se conectan mediante una red local preparada por Aula Tech. Si tu clase necesita acceder a sitios o recursos en Internet, coméntalo al coordinar para confirmar los requisitos de conexión.</p>
+              </details>
+              <details class="faq-item group">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#0A1F38] [&::-webkit-details-marker]:hidden">¿Hay que crear cuentas?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-slate-600">El software del kit se prepara previamente y los alumnos no tienen que descargar ni instalar aplicaciones. Si la actividad requiere cuentas de alguna plataforma externa, conviene revisarlo al coordinar la clase.</p>
+              </details>
+              <details class="faq-item group">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#0A1F38] [&::-webkit-details-marker]:hidden">¿Y si participan más de 6 personas?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-slate-600">El kit contempla 6 equipos para alumnos. Si tu grupo es más grande, indícalo al solicitar el servicio para revisar contigo la distribución y las posibilidades disponibles.</p>
+              </details>
+              <details class="faq-item group">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#0A1F38] [&::-webkit-details-marker]:hidden">¿Se graban las clases?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-slate-600">La descripción del servicio contempla compartir la pantalla del profesor con los equipos del aula; no se ha definido una función de grabación. Si necesitas grabar, consúltalo al coordinar.</p>
+              </details>
+              <details class="faq-item group">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#0A1F38] [&::-webkit-details-marker]:hidden">¿Hay que instalar algo?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-slate-600">No en los equipos de los estudiantes: el software del kit está preparado previamente. Para compartir desde un teléfono Android, se utiliza la APK proporcionada por Aula Tech.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SECCIÓN 07 — CTA FINAL DE CONTACTO                                     -->
+      <!-- Fondo azul profundo #0A1F38                                       -->
+      <!-- ================================================================= -->
+ 
+<!-- ================================================================= -->
+<!-- SECCIÓN FINAL — CTA AULA TECH                                     -->
+<!-- ================================================================= -->
+<section
+  id="solicitar"class="pb-16 pt-10 lg:pb-24">
+  <div class="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+
+    <!-- Módulo CTA -->
+    <div
+      class="relative overflow-hidden rounded-3xl bg-[#EAE4FA] px-6 py-12 text-[#0A1F38] sm:px-10 sm:py-16 lg:rounded-[32px] lg:px-16 lg:py-20"
+    >
+
+      <!-- Decoración -->
+      <div
+        class="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-white/30 blur-3xl sm:size-96"
+        aria-hidden="true"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute -bottom-32 -left-20 size-64 rounded-full bg-[#CFC2F2]/50 blur-3xl"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Contenido -->
+      <div class="relative mx-auto max-w-4xl text-center">
+
+        
+
+        <h2
+          class="font-display text-4xl font-medium leading-[1.08] tracking-tight [text-wrap:balance] sm:text-5xl lg:text-6xl"
+        >
+          ¿Tu próxima clase
+          <span>puede ser diferente?</span>
+        </h2>
+       
+
+        <!-- Botón -->
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+
+          <a
+            id="closing-cta"
+            href="https://wa.me/?text=Hola%2C%20me%20gustar%C3%ADa%20conocer%20m%C3%A1s%20sobre%20Aula%20Tech%20y%20su%20servicio%20de%20aula%20conectada."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-3 rounded-full bg-[#0A1F38] px-7 py-4 text-sm font-semibold text-white  transition duration-300 hover:-translate-y-1 hover:bg-[#14345C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A1F38] focus-visible:ring-offset-2 focus-visible:ring-offset-[#EAE4FA]"
+          >
+            <i class="ti ti-brand-whatsapp text-xl" aria-hidden="true"></i>
+            <span>Solicitar Aula Tech</span>
+            <i class="ti ti-arrow-up-right text-lg" aria-hidden="true"></i>
+          </a>
+
+        </div>
+
+        <p class="mt-5 text-2xl text-[#6F7183]">
+          Cuéntanos qué necesitas y coordinamos tu próxima clase.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- PIE DE PÁGINA                                                       -->
+    <!-- =================================================================== -->
+    <!-- FOOTER -->
+  <footer id="contacto" class="scroll-mt-8   text-ink">
+       <div class="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-page px-6 py-10 xl:px-0">
+      <div class="flex flex-col gap-7 sm:flex-row sm:items-center sm:gap-6">
+        <a href="#inicio" aria-label="Aula Tech, volver al inicio" class="shrink-0">
+          <img
+            src="assets/images/logo_aula_tech.svg"
+            alt="Aula Tech"
+            width="191"
+            height="72"
+            class="h-auto w-[191px] "
+          />
+        </a>
+
+        <p class="text-[26px] font-medium leading-[1.08]">
+          <span class="text-gray-400/65">Tú preparas la clase.</span><br />
+          Nosotros, el aula.
+        </p>
+      </div>
+
+      <div
+        class="mt-7 flex flex-col gap-5  pt-7 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <!-- Sustituir por enlaces reales a redes sociales -->
+        <ul aria-label="Redes sociales pendientes de enlazar" class="flex gap-3">
+          <li class="flex h-9 w-9 items-center justify-center rounded-full border border-[#C3C3C3] text-xs">
+            <i class="ti ti-brand-linkedin text-base" aria-hidden="true"></i>
+          </li>
+          <li class="flex h-9 w-9 items-center justify-center rounded-full border border-[#C3C3C3] text-xs">
+            <i class="ti ti-brand-facebook text-base" aria-hidden="true"></i>
+          </li>
+          <li class="flex h-9 w-9 items-center justify-center rounded-full border border-[#C3C3C3] text-xs">
+            <i class="ti ti-brand-x text-base" aria-hidden="true"></i>
+          </li>
+          <li class="flex h-9 w-9 items-center justify-center rounded-full border border-[#C3C3C3] text-xs">
+            <i class="ti ti-brand-instagram text-base" aria-hidden="true"></i>
+          </li>
+        </ul>
+
+        <a href="mailto:info@aulatech.com" class="text-sm hover:underline">
+          info@aulatech.com
+        </a>
+      </div>
+
+      <div
+        class="mt-7 flex flex-col gap-5  pt-6 text-xs text-[#676873] md:flex-row md:items-center md:justify-between"
+      >
+        <p>@2027 Aula Tech. All right reserved</p>
+
+        <nav aria-label="Enlaces del pie" class="flex flex-wrap gap-x-7 gap-y-3">
+          <!-- Cambiar por los destinos definitivos -->
+          <a href="#incluye" class="hover:text-ink">Products</a>
+          <a href="#funciona" class="hover:text-ink">Solutions</a>
+          <a href="#preguntas" class="hover:text-ink">Help Center</a>
+          <a href="#precios" class="hover:text-ink">Pricing &amp; Fees</a>
+        </nav>
+      </div>
+    </div>
+      </div>
+  </footer>
+    <!-- =================================================================== -->
+    <!-- LÓGICA VANILLA JAVASCRIPT                                           -->
+    <!-- =================================================================== -->
+    <script>
+      (function () {
+        // 1. Menú móvil accesible
+        const menuToggle = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        if (menuToggle && mobileMenu) {
+          menuToggle.addEventListener('click', function () {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            menuToggle.setAttribute('aria-expanded', String(isHidden));
+          });
+
+          mobileLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+              mobileMenu.classList.add('hidden');
+              menuToggle.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        // 2. Aparición suave al hacer scroll (respetando prefers-reduced-motion)
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const revealBlocks = document.querySelectorAll('.reveal-block');
+
+        if (prefersReduced) {
+          revealBlocks.forEach(function (el) {
+            el.classList.remove('opacity-0', 'translate-y-6');
+            el.classList.add('opacity-100', 'translate-y-0');
+          });
+        } else if ('IntersectionObserver' in window) {
+          // Hide only after JS is running. If JS fails, the section remains visible.
+          revealBlocks.forEach(function (el) {
+            el.classList.add('opacity-0', 'translate-y-6');
+          });
+          const revealObserver = new IntersectionObserver(
+            function (entries, observer) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.remove('opacity-0', 'translate-y-6');
+                  entry.target.classList.add('opacity-100', 'translate-y-0');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.15 }
+          );
+
+          revealBlocks.forEach(function (el) {
+            revealObserver.observe(el);
+          });
+        }
+
+        // 3. Sección 03 — El kit Aula Tech (sincronización por clic y scroll)
+        // Cards del kit: se expanden en su sitio, sin reordenarse.
+        const kitCards = Array.from(document.querySelectorAll('[data-kit-card]'));
+        function setActiveKitCard(activeIndex) {
+          kitCards.forEach(function (card, index) {
+            const active = index === activeIndex;
+            const trigger = card.querySelector('.kit-expand-trigger');
+            const detail = card.querySelector('.kit-expand-detail');
+            card.classList.toggle('is-active', active);
+            card.classList.toggle('md:flex-[3]', active);
+            card.classList.toggle('md:flex-[1]', !active);
+            if (trigger) trigger.setAttribute('aria-expanded', String(active));
+            if (detail) detail.classList.toggle('hidden', !active);
+          });
+        }
+        kitCards.forEach(function (card, index) {
+          const trigger = card.querySelector('.kit-expand-trigger');
+          if (trigger) trigger.addEventListener('click', function () { setActiveKitCard(index); });
+        });
+        if (kitCards.length) setActiveKitCard(0);
+
+        // Interacción de cards de “Cómo funciona” retirada: ahora son pasos informativos.
+        // 4. Sección 04 — Cómo funciona: tres tarjetas expandibles
+        // 5. Sección 05 — Dos formas de compartir
+        const shareTabs = document.querySelectorAll('.share-tab');
+        const copyLaptop = document.getElementById('share-copy-laptop');
+        const copyPhone = document.getElementById('share-copy-phone');
+        const imgLaptop = document.getElementById('share-img-laptop');
+        const imgPhone = document.getElementById('share-img-phone');
+        const shareOverlayLabel = document.getElementById('share-overlay-label');
+        const shareOverlayText = document.getElementById('share-overlay-text');
+
+        function setShareMode(mode) {
+          const isLaptop = mode === 'laptop';
+
+          shareTabs.forEach(function (tab) {
+            const active = tab.getAttribute('data-share-mode') === mode;
+            tab.setAttribute('aria-selected', String(active));
+            tab.classList.toggle('bg-white', active);
+            tab.classList.toggle('text-[#0A1F38]', active);
+            tab.classList.toggle('shadow-sm', active);
+            tab.classList.toggle('text-slate-600', !active);
+          });
+
+          if (copyLaptop) {
+            copyLaptop.classList.toggle('opacity-100', isLaptop);
+            copyLaptop.classList.toggle('opacity-55', !isLaptop);
+          }
+          if (copyPhone) {
+            copyPhone.classList.toggle('opacity-100', !isLaptop);
+            copyPhone.classList.toggle('opacity-55', isLaptop);
+          }
+          if (imgLaptop) {
+            imgLaptop.classList.toggle('opacity-100', isLaptop);
+            imgLaptop.classList.toggle('opacity-0', !isLaptop);
+          }
+          if (imgPhone) {
+            imgPhone.classList.toggle('opacity-100', !isLaptop);
+            imgPhone.classList.toggle('opacity-0', isLaptop);
+          }
+          if (shareOverlayLabel) {
+            shareOverlayLabel.textContent = isLaptop
+              ? 'Herramienta de escritorio'
+              : 'APK Android proporcionada por Aula Tech';
+          }
+          if (shareOverlayText) {
+            shareOverlayText.textContent = isLaptop
+              ? 'Transmisión directa desde la laptop principal hacia los seis equipos de alumnos.'
+              : 'Transmisión directa desde el teléfono Android del profesor hacia los equipos del aula.';
+          }
+        }
+
+        shareTabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            setShareMode(tab.getAttribute('data-share-mode'));
+          });
+        });
+
+        // Carrusel de precios: desplazamiento por tarjeta con controles accesibles.
+        const priceCarousel = document.getElementById('price-carousel');
+        const priceCards = Array.from(document.querySelectorAll('[data-price-card]'));
+        const pricePrev = document.getElementById('price-prev');
+        const priceNext = document.getElementById('price-next');
+        const priceStatus = document.getElementById('price-slide-status');
+
+        function getPriceStep() {
+          if (!priceCarousel || !priceCards.length) return 0;
+          const card = priceCards[0];
+          const styles = window.getComputedStyle(priceCarousel);
+          const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+          return card.getBoundingClientRect().width + gap;
+        }
+        function updatePriceControls() {
+          if (!priceCarousel || !priceCards.length) return;
+          const step = getPriceStep();
+          const index = step ? Math.round(priceCarousel.scrollLeft / step) : 0;
+          const visibleCount = window.matchMedia('(min-width: 640px)').matches ? 2 : 1;
+          const first = Math.min(index + 1, priceCards.length);
+          const last = Math.min(index + visibleCount, priceCards.length);
+          if (priceStatus) priceStatus.textContent = String(first).padStart(2, '0') + '–' + String(last).padStart(2, '0') + ' / ' + String(priceCards.length).padStart(2, '0');
+          if (pricePrev) pricePrev.disabled = priceCarousel.scrollLeft <= 2;
+          if (priceNext) priceNext.disabled = priceCarousel.scrollLeft + priceCarousel.clientWidth >= priceCarousel.scrollWidth - 2;
+        }
+        if (priceCarousel && priceCards.length) {
+          if (pricePrev) pricePrev.addEventListener('click', function () { priceCarousel.scrollBy({ left: -getPriceStep(), behavior: prefersReduced ? 'auto' : 'smooth' }); });
+          if (priceNext) priceNext.addEventListener('click', function () { priceCarousel.scrollBy({ left: getPriceStep(), behavior: prefersReduced ? 'auto' : 'smooth' }); });
+          priceCarousel.addEventListener('scroll', updatePriceControls, { passive: true });
+          window.addEventListener('resize', updatePriceControls);
+          updatePriceControls();
+        }
+
+        // FAQ: mantener solo un símbolo visual consistente al abrir/cerrar.
+        document.querySelectorAll('.faq-item').forEach(function (item) {
+          const summary = item.querySelector('summary');
+          const symbol = item.querySelector('.faq-symbol');
+          function syncFaqSymbol() { if (symbol) symbol.textContent = item.open ? '−' : '+'; }
+          if (summary) summary.addEventListener('click', function () { window.setTimeout(syncFaqSymbol, 0); });
+          syncFaqSymbol();
+        });
+
+        // 6. Sección 06 — Para quién es Aula Tech (contexto interactivo)
+        const audienceContexts = {
+          colegios:
+            'En colegios, el kit permite trabajar en cualquier salón sin trasladar a los alumnos a una sala de cómputo fija.',
+          universidades:
+            'En universidades, facilita sesiones prácticas y seminarios en aulas regulares con equipamiento previamente listo.',
+          academias:
+            'En academias, permite dictar talleres y cursos presenciales con seis equipos conectados desde el primer minuto.',
+          docentes:
+            'Para docentes particulares, ofrece un aula conectada móvil sin tener que comprar, configurar ni mantener equipos propios.',
+        };
+
+        const audienceButtons = document.querySelectorAll('.audience-btn');
+        const audienceContextEl = document.getElementById('audience-context');
+
+        audienceButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const key = btn.getAttribute('data-audience');
+            audienceButtons.forEach(function (other) {
+              other.classList.toggle('bg-white', other === btn);
+            });
+            if (audienceContextEl && audienceContexts[key]) {
+              audienceContextEl.textContent = audienceContexts[key];
+            }
+          });
+        });
+
+        // La solicitud y el contacto se realizan mediante los enlaces de WhatsApp del prototipo.
+      })();
+    </script>
+
+
+    <script>
+      
+
+(() => {
+  const header = document.getElementById("site-header");
+  const shell = document.getElementById("header-shell");
+  const logo = document.getElementById("header-logo");
+  const nav = document.getElementById("header-nav");
+  const cta = document.getElementById("header-cta");
+
+  if (!header || !shell) return;
+
+  let compact = false;
+  let ticking = false;
+
+  const setCompact = (active) => {
+    if (compact === active) return;
+    compact = active;
+
+    // Header exterior
+    header.classList.toggle("pt-3", !active);
+    header.classList.toggle("pt-4", active);
+    header.classList.toggle("px-4", !active);
+    header.classList.toggle("px-3", active);
+
+    // Cápsula principal
+    shell.classList.toggle("max-w-screen-2xl", !active);
+    shell.classList.toggle("max-w-[900px]", active);
+
+    shell.classList.toggle("rounded-2xl", !active);
+    shell.classList.toggle("rounded-full", active);
+
+    shell.classList.toggle("border-transparent", !active);
+    shell.classList.toggle("border-slate-200/80", active);
+
+    shell.classList.toggle("bg-transparent", !active);
+    shell.classList.toggle("bg-white/90", active);
+    shell.classList.toggle("backdrop-blur-xl", active);
+
+    shell.classList.toggle("shadow-sm", active);
+
+    shell.classList.toggle("px-5", !active);
+    shell.classList.toggle("px-4", active);
+    shell.classList.toggle("py-5", !active);
+    shell.classList.toggle("py-2", active);
+
+    // Logo
+    if (logo) {
+      logo.classList.toggle("h-9", !active);
+      logo.classList.toggle("h-7", active);
+    }
+
+    // Navegación
+    if (nav) {
+      nav.classList.toggle("gap-7", !active);
+      nav.classList.toggle("gap-5", active);
+    }
+
+    // Botón
+    if (cta) {
+      cta.classList.toggle("px-5", !active);
+      cta.classList.toggle("px-4", active);
+      cta.classList.toggle("py-3", !active);
+      cta.classList.toggle("py-2", active);
+    }
+
+    // Movimiento de la cápsula
+    shell.classList.toggle("scale-[0.98]", active);
+    shell.classList.toggle("-translate-y-1", active);
+  };
+
+  const update = () => {
+    setCompact(window.scrollY > 60);
+    ticking = false;
+  };
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      window.requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  update();
+})();
+
+
+    </script>
+  </body>
+</html>

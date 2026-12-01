@@ -1,0 +1,1393 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aula Tech — Servicio de aula conectada móvil</title>
+    <meta
+      name="description"
+      content="Llevamos un sistema de aula conectada móvil con equipos preparados para que el profesor comparta sus explicaciones y los alumnos sigan la clase desde sus puestos."
+    />
+    <meta property="og:title" content="Aula Tech — Servicio de aula conectada móvil" />
+    <meta
+      property="og:description"
+      content="Llevamos un sistema de aula conectada móvil con equipos preparados para que el profesor comparta sus explicaciones y los alumnos sigan la clase desde sus puestos."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Tipografías editoriales: Plus Jakarta Sans (Display) + DM Sans (Cuerpo) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@100;200;500;600;700;800&display=swap"
+  rel="stylesheet"
+/>
+
+    <!-- Tabler Icons vía CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"
+    />
+
+    <!-- Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            },
+            colors: {
+              navy: '#344F73',
+              cyanTech: '#70DDF4',
+              mintAccent: '#7EE8AE',
+            },
+          },
+        },
+      };
+    </script>
+  
+<style>
+/* ===== HERO: palabra final rotativa ===== */
+.rot-line{display:block;margin-top:.3em}
+.rot-pill{
+  --pill-bg:#70DDF4;
+  display:inline-flex;align-items:center;gap:.22em;vertical-align:middle;
+  padding:.1em .5em .1em .4em;border-radius:.29em;line-height:1.1;
+  background:var(--pill-bg);color:#344F73;overflow:hidden;
+  transition:background-color .7s cubic-bezier(.22,1,.36,1),box-shadow .7s cubic-bezier(.22,1,.36,1);
+}
+.rot-icon{
+  display:inline-grid;place-items:center;flex:none;
+  width:.9em;height:.9em;border-radius:.19em;
+  background:#344F73;color:var(--pill-bg);
+  transition:color .7s cubic-bezier(.22,1,.36,1);
+}
+.rot-icon i{font-size:.5em;line-height:1}
+.rot-icon.pop{animation:icoPop .65s cubic-bezier(.34,1.56,.64,1)}
+.rot-word{display:inline-block;white-space:nowrap;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.rot-letters{display:inline-flex}
+.rot-letters .ch{
+  padding-bottom:.2em ;
+  display:inline-block;opacity:0;
+  transform:translateY(.7em) rotate(10deg) scale(.6);filter:blur(6px);
+  animation:chIn .55s cubic-bezier(.34,1.56,.64,1) forwards;
+  animation-delay:calc(var(--i) * 55ms);
+}
+.rot-letters.out .ch{
+  animation:chOut .32s cubic-bezier(.4,0,1,1) forwards;
+  animation-delay:calc(var(--i) * 18ms);
+}
+@keyframes chIn{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes chOut{from{opacity:1;transform:none;filter:blur(0)}to{opacity:0;transform:translateY(-.6em) scale(.8);filter:blur(4px)}}
+@keyframes icoPop{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+
+/* En pantallas angostas la palabra va en su propia línea para que el título no salte */
+@media (max-width:899px){.rot-lead{display:block}}
+
+@media (prefers-reduced-motion:reduce){
+  .rot-letters .ch{animation:none;opacity:1;transform:none;filter:none}
+  .rot-pill,.rot-icon,.rot-word{transition:none}
+  .rot-icon.pop{animation:none}
+}
+</style>
+<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__rvReady)document.documentElement.classList.remove("js")},5000);</script>
+
+<style>
+/* ===== v9: aparición al hacer scroll ===== */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--rv-d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ===== v9: diagrama de conexión ===== */
+#conexion .pulse{fill:none;stroke:#70DDF4;stroke-width:3;stroke-linecap:round;stroke-dasharray:10 26;animation:flow 1.4s linear infinite;animation-play-state:paused}
+#conexion .bar{opacity:.12;animation:screenOn 5s ease-in-out infinite;animation-delay:calc(var(--i,0) * .28s);animation-play-state:paused}
+#conexion g[style] .bar{animation-delay:calc(var(--i,0) * .28s)}
+#conexion.live .pulse,#conexion.live .bar{animation-play-state:running}
+@keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-36}}
+@keyframes screenOn{0%,10%{opacity:.12}28%,82%{opacity:1}100%{opacity:.12}}
+
+@media (prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none;transition:none}
+  #conexion .pulse{animation:none;stroke-dasharray:none;opacity:.6}
+  #conexion .bar{animation:none;opacity:1}
+}
+</style>
+</head>
+
+  <body class="bg-gray-200/30 text-[#344F73] font-sans antialiased selection:bg-[#70DDF4]/40 selection:text-[#344F73] overflow-x-hidden">
+    <!-- =================================================================== -->
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR (3 ZONAS)                              -->
+    <!-- =================================================================== -->
+   
+
+<!-- HEADER AULA TECH — EXPANDIDO / COMPACTO -->
+<header
+  id="site-header"
+  class="sticky top-0 z-50 px-4 pt-3 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-6"
+>
+  <div
+    id="header-shell"
+    class="mx-auto flex w-full max-w-screen-2xl items-center justify-between gap-4 rounded-2xl border border-transparent px-2 py-6 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-4"
+  >
+
+    <!-- Logo -->
+    <a href="#inicio" class="flex shrink-0 items-center">
+       <img
+          src="assets/images/logo_aula_tech.svg"
+          alt="Aula Tech"
+          width="152"
+          height="57"
+          class="h-auto w-32 md:w-[140px]"
+        />
+    </a>
+
+    <!-- Navegación -->
+    <nav
+      id="header-nav"
+      class="hidden items-center gap-7 transition-all duration-500 md:flex"
+    >
+      <a href="#concepto" class="text-md font-medium text-slate-600 transition hover:text-[#08454C]">
+        Concepto
+      </a>
+
+      <a href="#el-kit" class="text-md font-medium text-slate-600 transition hover:text-[#08454C]">
+       El kit
+      </a>
+
+      <a href="#como-funciona" class="text-md font-medium text-slate-600 transition hover:text-[#08454C]">
+        Cómo funciona
+      </a>
+
+      <a href="#para-quien" class="text-md font-medium text-slate-600 transition hover:text-[#08454C]">
+        Para quién es
+      </a>
+
+      <a href="#preguntas" class="text-md font-medium text-slate-600 transition hover:text-[#08454C]">
+        Preguntas
+      </a>
+    </nav>
+
+    <!-- CTA -->
+    <a
+      id="header-cta"
+      href="#solicitar"
+      class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#344F73] px-5 py-3 text-sm font-semibold text-white transition-all duration-500 hover:bg-[#14345C]"
+    >
+      <span>Solicitar información</span>
+      <i class="ti ti-arrow-up-right text-lg" aria-hidden="true"></i>
+    </a>
+
+  </div>
+</header>
+
+
+
+    <main>
+      <!-- ================================================================= -->
+      <!-- SECCIÓN 01 — HERO PRINCIPAL                                       -->
+      <!-- Copy centrado en la parte superior + imagen panorámica debajo     -->
+      <!-- ================================================================= -->
+      <section id="inicio" class="pt-10   sm:pt-14  lg:pt-16  ">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+        
+
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.05em] text-[#344F73] leading-[1.08] [text-wrap:balance]">
+            <span class="sr-only">La tecnología llega a tu aula. Lista para enseñar, conectar, compartir, explicar y aprender.</span>
+            <span aria-hidden="true">
+              La tecnología llega a tu aula.
+              <span class="rot-line">
+                <span class="rot-lead">Lista para</span>
+                <span class="rot-pill" id="rotPill">
+                  <span class="rot-icon" id="rotIcon"><i class="ti ti-chalkboard"></i></span>
+                  <span class="rot-word" id="rotWord"><span class="rot-letters" id="rotLetters"></span></span>
+                </span><span class="rot-dot">.</span>
+              </span>
+            </span>
+          </h1>
+
+          <h2 class="mt-6 font-display text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight text-[#344F73/50] leading-[1.15] max-w-3xl mx-auto [text-wrap:balance]">
+            Equipos preparados. Una clase conectada.
+          </h2>
+
+          <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3">
+            <a
+              href="https://wa.me/58XXXXXXXXXX?text=Hola%2C%20quisiera%20cotizar%20Aula%20Tech%20para%20una%20clase." target="_blank" rel="noopener"
+              class="inline-flex items-center justify-center gap-2 px-7 py-4 text-md font-semibold text-white bg-[#344F73] rounded-full hover:bg-[#14345C] transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#344F73]"
+            >
+              <span>Conversemos</span>
+              <i class="ti ti-arrow-right text-base" aria-hidden="true"></i>
+            </a>
+<a
+              href="#como-funciona"
+              class="inline-flex items-center justify-center gap-2 px-7 py-4 text-md font-semibold text-[#344F73]  bg-gray-200 rounded-full hover:bg-[#14345C] transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#344F73]"
+            >
+               <span>Descubre cómo funciona</span>
+              <i class="ti ti-arrow-right text-base" aria-hidden="true"></i>
+            </a>
+           
+          </div>
+          
+
+
+
+
+        </div>
+
+     
+      </section>
+
+
+ 
+<!-- ================================================================= -->
+<!-- SECCIÓN 01 — EL CONCEPTO                                          -->
+<!-- ================================================================= -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+
+#concepto{--ink:#0E0F10;--mut:#6B7075;--card:#F1F2F3;--ac:#FF6F7D;--navy:#344F73}
+#concepto .cp-wrap{background:#fff;border-radius:32px;padding:20px;display:grid;gap:20px}
+
+#concepto .mono{color:var(--mut);line-height:1.5}#concepto .mono b{color:var(--ink);font-weight:500}
+#concepto .cp-lbl{fill:var(--ink);font-size:10.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px}
+#concepto .cp-copy{display:flex;flex-direction:column;padding:12px 8px}
+#concepto .cp-eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#52635F;margin-bottom:22px}
+#concepto .cp-eyebrow i{width:8px;height:8px;border-radius:50%;background:#7EE8AE}
+#concepto .cp-h2{font-size:clamp(2.1rem,3.6vw,3.4rem);font-weight:500;letter-spacing:-.04em;line-height:1.05;color:var(--navy)}
+#concepto .cp-h2 span{color:#08454C}
+#concepto .cp-lead2{margin-top:20px;max-width:34rem;font-size:1.125rem;line-height:1.65;color:#5D6B67}
+#concepto .cp-btn{margin-top:28px;display:inline-flex;width:fit-content;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px 12px 18px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;transition:background .2s}
+#concepto .cp-btn:hover{background:#08454C}
+#concepto .cp-btn span{width:32px;height:32px;border-radius:8px;background:#7EE8AE;color:#0A1F38;display:grid;place-items:center}
+#concepto .cp-how{margin-top:30px;padding-top:24px;border-top:1px solid rgba(52,79,115,.14);scroll-margin-top:96px}
+#concepto .cp-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:18px}
+#concepto .cp-step{position:relative;display:flex;gap:16px;align-items:flex-start}
+#concepto .cp-step::before,#concepto .cp-step::after{content:"";position:absolute;left:19px;top:42px;bottom:-18px;width:2px}
+#concepto .cp-step::before{background:rgba(52,79,115,.16)}
+#concepto .cp-step::after{background:var(--navy);transform:scaleY(0);transform-origin:top;transition:transform .55s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--n) * .45s + .6s)}
+#concepto .cp-step:last-child::before,#concepto .cp-step:last-child::after{display:none}
+#concepto.in .cp-step::after{transform:scaleY(1)}
+#concepto .cp-n{position:relative;z-index:1;flex:none;width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid rgba(52,79,115,.22);display:grid;place-items:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;color:var(--navy);transition:background .4s,color .4s,border-color .4s;transition-delay:calc(var(--n) * .45s + .3s)}
+#concepto.in .cp-n{background:var(--navy);color:#fff;border-color:var(--navy)}
+#concepto .cp-step h3{font-size:1.05rem;font-weight:600;color:var(--navy);padding-top:8px}
+#concepto .cp-step p{margin-top:2px;font-size:14.5px;line-height:1.45;color:#5D6B67}
+#concepto .cp-vis{display:grid;gap:16px;min-width:0}
+#concepto .cp-card{background:var(--card);border-radius:24px;padding:24px;color:var(--ink);min-width:0}
+#concepto .cp-top{display:flex;justify-content:space-between;gap:12px}
+#concepto .cp-ring{display:block;width:100%;height:auto;max-height:430px;margin:10px auto 0}
+#concepto hr{border:0;height:1px;background:rgba(14,15,16,.12);margin:18px 0}
+#concepto .cp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#concepto .cp-stats dd{font-size:2rem;font-weight:500;letter-spacing:-.03em;line-height:1.1;margin:4px 0 0}
+#concepto .cp-caps{display:flex;align-items:center;justify-content:space-between;height:44px}
+#concepto .cp-cap{display:block;height:100%;border-radius:999px;background:var(--ink);transform:scaleY(.6)}
+#concepto .cp-pill{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#E2E4E6;border-radius:14px;padding:12px 18px;margin-top:14px}
+#concepto .cp-code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:1.9rem;letter-spacing:-.02em}
+#concepto .cp-word{font-weight:800;font-size:1.15rem;letter-spacing:-.04em;text-transform:uppercase}
+@media(min-width:640px){#concepto .cp-wrap{padding:28px}@media(min-width:1024px){#concepto .cp-wrap{grid-template-columns:5fr 7fr;gap:32px;padding:36px}#concepto .cp-copy{padding:12px 8px 12px 12px}}
+#concepto .cp-ping{transform-box:fill-box;transform-origin:center;vector-effect:non-scaling-stroke;opacity:0;animation:cpPing 3s linear infinite;animation-play-state:paused}
+#concepto .cp-halo{transform-box:fill-box;transform-origin:center;animation:cpHalo 3s ease-in-out infinite;animation-play-state:paused}
+#concepto .cp-node{transform-box:fill-box;transform-origin:center;animation:cpNode 3s ease-in-out infinite;animation-play-state:paused}
+#concepto .cp-cap{animation:cpBar 1.8s ease-in-out infinite;animation-delay:calc(var(--k) * -.12s);animation-play-state:paused}
+#concepto.live .cp-ping,#concepto.live .cp-halo,#concepto.live .cp-node,#concepto.live .cp-cap{animation-play-state:running}
+@keyframes cpPing{0%{transform:scale(1);opacity:.9}78%{transform:scale(11.4);opacity:.45}100%{transform:scale(11.4);opacity:0}}
+@keyframes cpHalo{0%,100%{transform:scale(1)}8%{transform:scale(1.5)}}
+@keyframes cpNode{0%,72%{fill:var(--ink);transform:scale(1)}78%,90%{fill:var(--ac);transform:scale(1.4)}100%{fill:var(--ink);transform:scale(1)}}
+@keyframes cpBar{50%{transform:scaleY(1)}}
+.js #concepto .cp-copy,.js #concepto .cp-card{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.js #concepto .cp-vis .cp-card:nth-child(1){transition-delay:.12s}.js #concepto .cp-vis .cp-card:nth-child(2){transition-delay:.24s}
+.js #concepto.in .cp-copy,.js #concepto.in .cp-card{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){#concepto .cp-step::after,#concepto .cp-n{transition:none}#concepto .cp-ping,#concepto .cp-halo,#concepto .cp-node,#concepto .cp-cap{animation:none}#concepto .cp-cap{transform:none}.js #concepto .cp-copy,.js #concepto .cp-card{opacity:1;transform:none;transition:none}}
+</style>
+<section id="concepto" class="scroll-mt-8 py-16 lg:py-24">
+  <div class="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+    <div class="cp-wrap">
+
+      <div class="cp-copy">
+        <p class="cp-eyebrow"><i></i>Concepto</p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-medium">Tu clase necesita un espacio. <span>Nosotros llevamos la tecnología.</span></h2>
+        
+        <div id="como-funciona" class="cp-how">
+          <p class="mono">Cómo funciona</p>
+          <ol class="cp-steps"><li class="cp-step" style="--n:0"><span class="cp-n" aria-hidden="true">01</span><div><h3 class="font-display">Cuéntanos tu clase</h3><p>Fecha, lugar y número de alumnos.</p></div></li><li class="cp-step" style="--n:1"><span class="cp-n" aria-hidden="true">02</span><div><h3 class="font-display">Coordinamos y preparamos</h3><p>Confirmamos disponibilidad y llevamos todo instalado y configurado.</p></div></li><li class="cp-step" style="--n:2"><span class="cp-n" aria-hidden="true">03</span><div><h3 class="font-display">Comienza la clase</h3><p>Conectamos los equipos. Tú compartes tu pantalla y todos te siguen.</p></div></li></ol>
+        </div>
+        <a href="https://wa.me/58XXXXXXXXXX?text=Hola%2C%20quisiera%20coordinar%20el%20servicio%20de%20Aula%20Tech%20para%20una%20clase." target="_blank" rel="noopener noreferrer" class="cp-btn">Coordinar mi clase <span><i class="ti ti-brand-whatsapp text-xl" aria-hidden="true"></i></span></a>
+      </div>
+
+      <div class="cp-vis">
+        <article class="cp-card">
+          <header class="cp-top"><span class="mono">01 / Conexión</span></header>
+          <svg class="cp-ring" viewBox="0 0 560 380" role="img" aria-label="El profesor, en el centro, envía su pantalla a los 6 equipos de los alumnos al mismo tiempo"><circle cx="280.0" cy="158.0" r="1.5" fill="#C3C7CB"/><circle cx="289.9" cy="159.6" r="1.5" fill="#C3C7CB"/><circle cx="298.8" cy="164.1" r="1.5" fill="#C3C7CB"/><circle cx="305.9" cy="171.2" r="1.5" fill="#C3C7CB"/><circle cx="310.4" cy="180.1" r="1.5" fill="#C3C7CB"/><circle cx="312.0" cy="190.0" r="1.5" fill="#C3C7CB"/><circle cx="310.4" cy="199.9" r="1.5" fill="#C3C7CB"/><circle cx="305.9" cy="208.8" r="1.5" fill="#C3C7CB"/><circle cx="298.8" cy="215.9" r="1.5" fill="#C3C7CB"/><circle cx="289.9" cy="220.4" r="1.5" fill="#C3C7CB"/><circle cx="280.0" cy="222.0" r="1.5" fill="#C3C7CB"/><circle cx="270.1" cy="220.4" r="1.5" fill="#C3C7CB"/><circle cx="261.2" cy="215.9" r="1.5" fill="#C3C7CB"/><circle cx="254.1" cy="208.8" r="1.5" fill="#C3C7CB"/><circle cx="249.6" cy="199.9" r="1.5" fill="#C3C7CB"/><circle cx="248.0" cy="190.0" r="1.5" fill="#C3C7CB"/><circle cx="249.6" cy="180.1" r="1.5" fill="#C3C7CB"/><circle cx="254.1" cy="171.2" r="1.5" fill="#C3C7CB"/><circle cx="261.2" cy="164.1" r="1.5" fill="#C3C7CB"/><circle cx="270.1" cy="159.6" r="1.5" fill="#C3C7CB"/><circle cx="280.0" cy="126.0" r="1.6" fill="#C3C7CB"/><circle cx="290.0" cy="126.8" r="1.6" fill="#C3C7CB"/><circle cx="299.8" cy="129.1" r="1.6" fill="#C3C7CB"/><circle cx="309.1" cy="133.0" r="1.6" fill="#C3C7CB"/><circle cx="317.6" cy="138.2" r="1.6" fill="#C3C7CB"/><circle cx="325.3" cy="144.7" r="1.6" fill="#C3C7CB"/><circle cx="331.8" cy="152.4" r="1.6" fill="#C3C7CB"/><circle cx="337.0" cy="160.9" r="1.6" fill="#C3C7CB"/><circle cx="340.9" cy="170.2" r="1.6" fill="#C3C7CB"/><circle cx="343.2" cy="180.0" r="1.6" fill="#C3C7CB"/><circle cx="344.0" cy="190.0" r="1.6" fill="#C3C7CB"/><circle cx="343.2" cy="200.0" r="1.6" fill="#C3C7CB"/><circle cx="340.9" cy="209.8" r="1.6" fill="#C3C7CB"/><circle cx="337.0" cy="219.1" r="1.6" fill="#C3C7CB"/><circle cx="331.8" cy="227.6" r="1.6" fill="#C3C7CB"/><circle cx="325.3" cy="235.3" r="1.6" fill="#C3C7CB"/><circle cx="317.6" cy="241.8" r="1.6" fill="#C3C7CB"/><circle cx="309.1" cy="247.0" r="1.6" fill="#C3C7CB"/><circle cx="299.8" cy="250.9" r="1.6" fill="#C3C7CB"/><circle cx="290.0" cy="253.2" r="1.6" fill="#C3C7CB"/><circle cx="280.0" cy="254.0" r="1.6" fill="#C3C7CB"/><circle cx="270.0" cy="253.2" r="1.6" fill="#C3C7CB"/><circle cx="260.2" cy="250.9" r="1.6" fill="#C3C7CB"/><circle cx="250.9" cy="247.0" r="1.6" fill="#C3C7CB"/><circle cx="242.4" cy="241.8" r="1.6" fill="#C3C7CB"/><circle cx="234.7" cy="235.3" r="1.6" fill="#C3C7CB"/><circle cx="228.2" cy="227.6" r="1.6" fill="#C3C7CB"/><circle cx="223.0" cy="219.1" r="1.6" fill="#C3C7CB"/><circle cx="219.1" cy="209.8" r="1.6" fill="#C3C7CB"/><circle cx="216.8" cy="200.0" r="1.6" fill="#C3C7CB"/><circle cx="216.0" cy="190.0" r="1.6" fill="#C3C7CB"/><circle cx="216.8" cy="180.0" r="1.6" fill="#C3C7CB"/><circle cx="219.1" cy="170.2" r="1.6" fill="#C3C7CB"/><circle cx="223.0" cy="160.9" r="1.6" fill="#C3C7CB"/><circle cx="228.2" cy="152.4" r="1.6" fill="#C3C7CB"/><circle cx="234.7" cy="144.7" r="1.6" fill="#C3C7CB"/><circle cx="242.4" cy="138.2" r="1.6" fill="#C3C7CB"/><circle cx="250.9" cy="133.0" r="1.6" fill="#C3C7CB"/><circle cx="260.2" cy="129.1" r="1.6" fill="#C3C7CB"/><circle cx="270.0" cy="126.8" r="1.6" fill="#C3C7CB"/><circle cx="280.0" cy="94.0" r="1.8" fill="#A5AAB0"/><circle cx="290.0" cy="94.5" r="1.8" fill="#A5AAB0"/><circle cx="300.0" cy="96.1" r="1.8" fill="#A5AAB0"/><circle cx="309.7" cy="98.7" r="1.8" fill="#A5AAB0"/><circle cx="319.0" cy="102.3" r="1.8" fill="#A5AAB0"/><circle cx="328.0" cy="106.9" r="1.8" fill="#A5AAB0"/><circle cx="336.4" cy="112.3" r="1.8" fill="#A5AAB0"/><circle cx="344.2" cy="118.7" r="1.8" fill="#A5AAB0"/><circle cx="351.3" cy="125.8" r="1.8" fill="#A5AAB0"/><circle cx="357.7" cy="133.6" r="1.8" fill="#A5AAB0"/><circle cx="363.1" cy="142.0" r="1.8" fill="#A5AAB0"/><circle cx="367.7" cy="151.0" r="1.8" fill="#A5AAB0"/><circle cx="371.3" cy="160.3" r="1.8" fill="#A5AAB0"/><circle cx="373.9" cy="170.0" r="1.8" fill="#A5AAB0"/><circle cx="375.5" cy="180.0" r="1.8" fill="#A5AAB0"/><circle cx="376.0" cy="190.0" r="1.8" fill="#A5AAB0"/><circle cx="375.5" cy="200.0" r="1.8" fill="#A5AAB0"/><circle cx="373.9" cy="210.0" r="1.8" fill="#A5AAB0"/><circle cx="371.3" cy="219.7" r="1.8" fill="#A5AAB0"/><circle cx="367.7" cy="229.0" r="1.8" fill="#A5AAB0"/><circle cx="363.1" cy="238.0" r="1.8" fill="#A5AAB0"/><circle cx="357.7" cy="246.4" r="1.8" fill="#A5AAB0"/><circle cx="351.3" cy="254.2" r="1.8" fill="#A5AAB0"/><circle cx="344.2" cy="261.3" r="1.8" fill="#A5AAB0"/><circle cx="336.4" cy="267.7" r="1.8" fill="#A5AAB0"/><circle cx="328.0" cy="273.1" r="1.8" fill="#A5AAB0"/><circle cx="319.0" cy="277.7" r="1.8" fill="#A5AAB0"/><circle cx="309.7" cy="281.3" r="1.8" fill="#A5AAB0"/><circle cx="300.0" cy="283.9" r="1.8" fill="#A5AAB0"/><circle cx="290.0" cy="285.5" r="1.8" fill="#A5AAB0"/><circle cx="280.0" cy="286.0" r="1.8" fill="#A5AAB0"/><circle cx="270.0" cy="285.5" r="1.8" fill="#A5AAB0"/><circle cx="260.0" cy="283.9" r="1.8" fill="#A5AAB0"/><circle cx="250.3" cy="281.3" r="1.8" fill="#A5AAB0"/><circle cx="241.0" cy="277.7" r="1.8" fill="#A5AAB0"/><circle cx="232.0" cy="273.1" r="1.8" fill="#A5AAB0"/><circle cx="223.6" cy="267.7" r="1.8" fill="#A5AAB0"/><circle cx="215.8" cy="261.3" r="1.8" fill="#A5AAB0"/><circle cx="208.7" cy="254.2" r="1.8" fill="#A5AAB0"/><circle cx="202.3" cy="246.4" r="1.8" fill="#A5AAB0"/><circle cx="196.9" cy="238.0" r="1.8" fill="#A5AAB0"/><circle cx="192.3" cy="229.0" r="1.8" fill="#A5AAB0"/><circle cx="188.7" cy="219.7" r="1.8" fill="#A5AAB0"/><circle cx="186.1" cy="210.0" r="1.8" fill="#A5AAB0"/><circle cx="184.5" cy="200.0" r="1.8" fill="#A5AAB0"/><circle cx="184.0" cy="190.0" r="1.8" fill="#A5AAB0"/><circle cx="184.5" cy="180.0" r="1.8" fill="#A5AAB0"/><circle cx="186.1" cy="170.0" r="1.8" fill="#A5AAB0"/><circle cx="188.7" cy="160.3" r="1.8" fill="#A5AAB0"/><circle cx="192.3" cy="151.0" r="1.8" fill="#A5AAB0"/><circle cx="196.9" cy="142.0" r="1.8" fill="#A5AAB0"/><circle cx="202.3" cy="133.6" r="1.8" fill="#A5AAB0"/><circle cx="208.7" cy="125.8" r="1.8" fill="#A5AAB0"/><circle cx="215.8" cy="118.7" r="1.8" fill="#A5AAB0"/><circle cx="223.6" cy="112.3" r="1.8" fill="#A5AAB0"/><circle cx="232.0" cy="106.9" r="1.8" fill="#A5AAB0"/><circle cx="241.0" cy="102.3" r="1.8" fill="#A5AAB0"/><circle cx="250.3" cy="98.7" r="1.8" fill="#A5AAB0"/><circle cx="260.0" cy="96.1" r="1.8" fill="#A5AAB0"/><circle cx="270.0" cy="94.5" r="1.8" fill="#A5AAB0"/><circle cx="280.0" cy="62.0" r="2.0" fill="#8E9399"/><circle cx="290.0" cy="62.4" r="2.0" fill="#8E9399"/><circle cx="300.0" cy="63.6" r="2.0" fill="#8E9399"/><circle cx="309.9" cy="65.5" r="2.0" fill="#8E9399"/><circle cx="319.6" cy="68.3" r="2.0" fill="#8E9399"/><circle cx="329.0" cy="71.7" r="2.0" fill="#8E9399"/><circle cx="338.1" cy="76.0" r="2.0" fill="#8E9399"/><circle cx="346.9" cy="80.9" r="2.0" fill="#8E9399"/><circle cx="355.2" cy="86.4" r="2.0" fill="#8E9399"/><circle cx="363.1" cy="92.7" r="2.0" fill="#8E9399"/><circle cx="370.5" cy="99.5" r="2.0" fill="#8E9399"/><circle cx="377.3" cy="106.9" r="2.0" fill="#8E9399"/><circle cx="383.6" cy="114.8" r="2.0" fill="#8E9399"/><circle cx="389.1" cy="123.1" r="2.0" fill="#8E9399"/><circle cx="394.0" cy="131.9" r="2.0" fill="#8E9399"/><circle cx="398.3" cy="141.0" r="2.0" fill="#8E9399"/><circle cx="401.7" cy="150.4" r="2.0" fill="#8E9399"/><circle cx="404.5" cy="160.1" r="2.0" fill="#8E9399"/><circle cx="406.4" cy="170.0" r="2.0" fill="#8E9399"/><circle cx="407.6" cy="180.0" r="2.0" fill="#8E9399"/><circle cx="408.0" cy="190.0" r="2.0" fill="#8E9399"/><circle cx="407.6" cy="200.0" r="2.0" fill="#8E9399"/><circle cx="406.4" cy="210.0" r="2.0" fill="#8E9399"/><circle cx="404.5" cy="219.9" r="2.0" fill="#8E9399"/><circle cx="401.7" cy="229.6" r="2.0" fill="#8E9399"/><circle cx="398.3" cy="239.0" r="2.0" fill="#8E9399"/><circle cx="394.0" cy="248.1" r="2.0" fill="#8E9399"/><circle cx="389.1" cy="256.9" r="2.0" fill="#8E9399"/><circle cx="383.6" cy="265.2" r="2.0" fill="#8E9399"/><circle cx="377.3" cy="273.1" r="2.0" fill="#8E9399"/><circle cx="370.5" cy="280.5" r="2.0" fill="#8E9399"/><circle cx="363.1" cy="287.3" r="2.0" fill="#8E9399"/><circle cx="355.2" cy="293.6" r="2.0" fill="#8E9399"/><circle cx="346.9" cy="299.1" r="2.0" fill="#8E9399"/><circle cx="338.1" cy="304.0" r="2.0" fill="#8E9399"/><circle cx="329.0" cy="308.3" r="2.0" fill="#8E9399"/><circle cx="319.6" cy="311.7" r="2.0" fill="#8E9399"/><circle cx="309.9" cy="314.5" r="2.0" fill="#8E9399"/><circle cx="300.0" cy="316.4" r="2.0" fill="#8E9399"/><circle cx="290.0" cy="317.6" r="2.0" fill="#8E9399"/><circle cx="280.0" cy="318.0" r="2.0" fill="#8E9399"/><circle cx="270.0" cy="317.6" r="2.0" fill="#8E9399"/><circle cx="260.0" cy="316.4" r="2.0" fill="#8E9399"/><circle cx="250.1" cy="314.5" r="2.0" fill="#8E9399"/><circle cx="240.4" cy="311.7" r="2.0" fill="#8E9399"/><circle cx="231.0" cy="308.3" r="2.0" fill="#8E9399"/><circle cx="221.9" cy="304.0" r="2.0" fill="#8E9399"/><circle cx="213.1" cy="299.1" r="2.0" fill="#8E9399"/><circle cx="204.8" cy="293.6" r="2.0" fill="#8E9399"/><circle cx="196.9" cy="287.3" r="2.0" fill="#8E9399"/><circle cx="189.5" cy="280.5" r="2.0" fill="#8E9399"/><circle cx="182.7" cy="273.1" r="2.0" fill="#8E9399"/><circle cx="176.4" cy="265.2" r="2.0" fill="#8E9399"/><circle cx="170.9" cy="256.9" r="2.0" fill="#8E9399"/><circle cx="166.0" cy="248.1" r="2.0" fill="#8E9399"/><circle cx="161.7" cy="239.0" r="2.0" fill="#8E9399"/><circle cx="158.3" cy="229.6" r="2.0" fill="#8E9399"/><circle cx="155.5" cy="219.9" r="2.0" fill="#8E9399"/><circle cx="153.6" cy="210.0" r="2.0" fill="#8E9399"/><circle cx="152.4" cy="200.0" r="2.0" fill="#8E9399"/><circle cx="152.0" cy="190.0" r="2.0" fill="#8E9399"/><circle cx="152.4" cy="180.0" r="2.0" fill="#8E9399"/><circle cx="153.6" cy="170.0" r="2.0" fill="#8E9399"/><circle cx="155.5" cy="160.1" r="2.0" fill="#8E9399"/><circle cx="158.3" cy="150.4" r="2.0" fill="#8E9399"/><circle cx="161.7" cy="141.0" r="2.0" fill="#8E9399"/><circle cx="166.0" cy="131.9" r="2.0" fill="#8E9399"/><circle cx="170.9" cy="123.1" r="2.0" fill="#8E9399"/><circle cx="176.4" cy="114.8" r="2.0" fill="#8E9399"/><circle cx="182.7" cy="106.9" r="2.0" fill="#8E9399"/><circle cx="189.5" cy="99.5" r="2.0" fill="#8E9399"/><circle cx="196.9" cy="92.7" r="2.0" fill="#8E9399"/><circle cx="204.8" cy="86.4" r="2.0" fill="#8E9399"/><circle cx="213.1" cy="80.9" r="2.0" fill="#8E9399"/><circle cx="221.9" cy="76.0" r="2.0" fill="#8E9399"/><circle cx="231.0" cy="71.7" r="2.0" fill="#8E9399"/><circle cx="240.4" cy="68.3" r="2.0" fill="#8E9399"/><circle cx="250.1" cy="65.5" r="2.0" fill="#8E9399"/><circle cx="260.0" cy="63.6" r="2.0" fill="#8E9399"/><circle cx="270.0" cy="62.4" r="2.0" fill="#8E9399"/><circle cx="299.9" cy="31.2" r="2.4" fill="#0E0F10"/><circle cx="309.7" cy="32.8" r="2.4" fill="#0E0F10"/><circle cx="319.4" cy="34.9" r="2.4" fill="#0E0F10"/><circle cx="329.0" cy="37.7" r="2.4" fill="#0E0F10"/><circle cx="338.3" cy="41.0" r="2.4" fill="#0E0F10"/><circle cx="347.5" cy="44.9" r="2.4" fill="#0E0F10"/><circle cx="356.4" cy="49.4" r="2.4" fill="#0E0F10"/><circle cx="365.0" cy="54.4" r="2.4" fill="#0E0F10"/><circle cx="373.2" cy="60.0" r="2.4" fill="#0E0F10"/><circle cx="381.1" cy="66.0" r="2.4" fill="#0E0F10"/><circle cx="388.7" cy="72.6" r="2.4" fill="#0E0F10"/><circle cx="395.7" cy="79.5" r="2.4" fill="#0E0F10"/><circle cx="402.4" cy="86.9" r="2.4" fill="#0E0F10"/><circle cx="408.6" cy="94.8" r="2.4" fill="#0E0F10"/><circle cx="428.1" cy="129.3" r="2.4" fill="#0E0F10"/><circle cx="431.5" cy="138.7" r="2.4" fill="#0E0F10"/><circle cx="434.4" cy="148.2" r="2.4" fill="#0E0F10"/><circle cx="436.7" cy="157.9" r="2.4" fill="#0E0F10"/><circle cx="438.4" cy="167.7" r="2.4" fill="#0E0F10"/><circle cx="439.5" cy="177.6" r="2.4" fill="#0E0F10"/><circle cx="440.0" cy="187.5" r="2.4" fill="#0E0F10"/><circle cx="439.8" cy="197.5" r="2.4" fill="#0E0F10"/><circle cx="439.1" cy="207.4" r="2.4" fill="#0E0F10"/><circle cx="437.7" cy="217.2" r="2.4" fill="#0E0F10"/><circle cx="435.7" cy="227.0" r="2.4" fill="#0E0F10"/><circle cx="433.1" cy="236.6" r="2.4" fill="#0E0F10"/><circle cx="429.9" cy="246.0" r="2.4" fill="#0E0F10"/><circle cx="426.1" cy="255.2" r="2.4" fill="#0E0F10"/><circle cx="411.5" cy="281.2" r="2.4" fill="#0E0F10"/><circle cx="405.5" cy="289.2" r="2.4" fill="#0E0F10"/><circle cx="399.1" cy="296.8" r="2.4" fill="#0E0F10"/><circle cx="392.3" cy="304.0" r="2.4" fill="#0E0F10"/><circle cx="384.9" cy="310.8" r="2.4" fill="#0E0F10"/><circle cx="377.2" cy="317.1" r="2.4" fill="#0E0F10"/><circle cx="369.1" cy="322.9" r="2.4" fill="#0E0F10"/><circle cx="360.7" cy="328.1" r="2.4" fill="#0E0F10"/><circle cx="352.0" cy="332.9" r="2.4" fill="#0E0F10"/><circle cx="342.9" cy="337.1" r="2.4" fill="#0E0F10"/><circle cx="333.7" cy="340.7" r="2.4" fill="#0E0F10"/><circle cx="324.2" cy="343.8" r="2.4" fill="#0E0F10"/><circle cx="314.6" cy="346.2" r="2.4" fill="#0E0F10"/><circle cx="304.8" cy="348.1" r="2.4" fill="#0E0F10"/><circle cx="294.9" cy="349.3" r="2.4" fill="#0E0F10"/><circle cx="265.1" cy="349.3" r="2.4" fill="#0E0F10"/><circle cx="255.2" cy="348.1" r="2.4" fill="#0E0F10"/><circle cx="245.4" cy="346.2" r="2.4" fill="#0E0F10"/><circle cx="235.8" cy="343.8" r="2.4" fill="#0E0F10"/><circle cx="226.3" cy="340.7" r="2.4" fill="#0E0F10"/><circle cx="217.1" cy="337.1" r="2.4" fill="#0E0F10"/><circle cx="208.0" cy="332.9" r="2.4" fill="#0E0F10"/><circle cx="199.3" cy="328.1" r="2.4" fill="#0E0F10"/><circle cx="190.9" cy="322.9" r="2.4" fill="#0E0F10"/><circle cx="182.8" cy="317.1" r="2.4" fill="#0E0F10"/><circle cx="175.1" cy="310.8" r="2.4" fill="#0E0F10"/><circle cx="167.7" cy="304.0" r="2.4" fill="#0E0F10"/><circle cx="160.9" cy="296.8" r="2.4" fill="#0E0F10"/><circle cx="154.5" cy="289.2" r="2.4" fill="#0E0F10"/><circle cx="148.5" cy="281.2" r="2.4" fill="#0E0F10"/><circle cx="133.9" cy="255.2" r="2.4" fill="#0E0F10"/><circle cx="130.1" cy="246.0" r="2.4" fill="#0E0F10"/><circle cx="126.9" cy="236.6" r="2.4" fill="#0E0F10"/><circle cx="124.3" cy="227.0" r="2.4" fill="#0E0F10"/><circle cx="122.3" cy="217.2" r="2.4" fill="#0E0F10"/><circle cx="120.9" cy="207.4" r="2.4" fill="#0E0F10"/><circle cx="120.2" cy="197.5" r="2.4" fill="#0E0F10"/><circle cx="120.0" cy="187.5" r="2.4" fill="#0E0F10"/><circle cx="120.5" cy="177.6" r="2.4" fill="#0E0F10"/><circle cx="121.6" cy="167.7" r="2.4" fill="#0E0F10"/><circle cx="123.3" cy="157.9" r="2.4" fill="#0E0F10"/><circle cx="125.6" cy="148.2" r="2.4" fill="#0E0F10"/><circle cx="128.5" cy="138.7" r="2.4" fill="#0E0F10"/><circle cx="131.9" cy="129.3" r="2.4" fill="#0E0F10"/><circle cx="151.4" cy="94.8" r="2.4" fill="#0E0F10"/><circle cx="157.6" cy="86.9" r="2.4" fill="#0E0F10"/><circle cx="164.3" cy="79.5" r="2.4" fill="#0E0F10"/><circle cx="171.3" cy="72.6" r="2.4" fill="#0E0F10"/><circle cx="178.9" cy="66.0" r="2.4" fill="#0E0F10"/><circle cx="186.8" cy="60.0" r="2.4" fill="#0E0F10"/><circle cx="195.0" cy="54.4" r="2.4" fill="#0E0F10"/><circle cx="203.6" cy="49.4" r="2.4" fill="#0E0F10"/><circle cx="212.5" cy="44.9" r="2.4" fill="#0E0F10"/><circle cx="221.7" cy="41.0" r="2.4" fill="#0E0F10"/><circle cx="231.0" cy="37.7" r="2.4" fill="#0E0F10"/><circle cx="240.6" cy="34.9" r="2.4" fill="#0E0F10"/><circle cx="250.3" cy="32.8" r="2.4" fill="#0E0F10"/><circle cx="260.1" cy="31.2" r="2.4" fill="#0E0F10"/><circle class="cp-ping" cx="280" cy="190" r="14" fill="none" stroke="var(--ac)" stroke-width="2"/><circle class="cp-halo" cx="280" cy="190" r="22" fill="var(--ac)" fill-opacity=".28"/><circle cx="280" cy="190" r="11" fill="var(--ac)"/><rect class="cp-node" x="272.0" y="22.0" width="16" height="16" rx="4" fill="#0E0F10"/><rect class="cp-node" x="410.6" y="102.0" width="16" height="16" rx="4" fill="#0E0F10"/><rect class="cp-node" x="410.6" y="262.0" width="16" height="16" rx="4" fill="#0E0F10"/><rect class="cp-node" x="272.0" y="342.0" width="16" height="16" rx="4" fill="#0E0F10"/><rect class="cp-node" x="133.4" y="262.0" width="16" height="16" rx="4" fill="#0E0F10"/><rect class="cp-node" x="133.4" y="102.0" width="16" height="16" rx="4" fill="#0E0F10"/><text class="cp-lbl" x="280.0" y="10.0" text-anchor="middle">01</text><text class="cp-lbl" x="439.3" y="102.0" text-anchor="start">02</text><text class="cp-lbl" x="439.3" y="286.0" text-anchor="start">03</text><text class="cp-lbl" x="280.0" y="378.0" text-anchor="middle">04</text><text class="cp-lbl" x="120.7" y="286.0" text-anchor="end">05</text><text class="cp-lbl" x="120.7" y="102.0" text-anchor="end">06</text><path d="M290 181 L338 132 H362" fill="none" stroke="#0E0F10" stroke-width="1.2"/><text class="cp-lbl cp-lead" x="368" y="136">PROFESOR</text><path d="M184 190 L152 224 H120" fill="none" stroke="#0E0F10" stroke-width="1.2"/><text class="cp-lbl cp-lead" x="114" y="228" text-anchor="end">RED LOCAL</text></svg>
+          <hr>
+          <dl class="cp-stats">
+            <div><dt class="mono">Profesor</dt><dd class="font-display">1</dd></div>
+            <div><dt class="mono">Alumnos</dt><dd class="font-display">6</dd></div>
+            <div><dt class="mono">Videobeam</dt><dd class="font-display">1</dd></div>
+          </dl>
+        </article>
+     
+      </div>
+
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  const el = document.getElementById('concepto'); if (!el) return;
+  if (!('IntersectionObserver' in window)) { el.classList.add('in', 'live'); return; }
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) el.classList.add('in'); el.classList.toggle('live', e.isIntersecting); }), { threshold: 0.15 }).observe(el);
+})();
+</script>
+
+
+
+
+      <!-- ================================================================= -->
+      <!-- ================================================================= -->
+      <!-- SECCIÓN 02 — EL KIT AULA TECH: CARDS EXPANSIBLES                  -->
+      <!-- ================================================================= -->
+      <section id="el-kit" class="py-16 lg:py-24 ">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <p class="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.14em] text-[#52635F] sm:text-sm">KIT</p>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#344F73] leading-[1.08] [text-wrap:balance]">Tecnología preparada para llegar y conectar.</h2>
+            <p class="mt-10 text-2xl text-slate-600  max-w-2xl">Explora los componentes que llevamos hasta el aula y cómo trabajan juntos durante la clase.</p>
+          </div>
+
+          <div id="kit-cards" class="mt-10 flex flex-col md:flex-row gap-4 md:min-h-[390px]" aria-label="Componentes del kit Aula Tech">
+            <article data-kit-card="0" class="kit-expand-card is-active md:flex-[3] flex-1 min-w-0 rounded-2xl bg-[#F0F0F5] p-6 sm:p-8 transition-all duration-500 ease-in-out overflow-hidden">
+              <button type="button" class="kit-expand-trigger w-full h-full text-left flex flex-col" aria-expanded="true" aria-controls="kit-detail-0">
+                <div class="flex items-start justify-between gap-4"><span class="text-xs sm:text-sm font-semibold text-[#08454C]">01 / Equipo docente</span><i class="ti ti-device-laptop text-3xl sm:text-4xl text-[#08454C]" aria-hidden="true"></i></div>
+                <h3 class="mt-8 font-display text-2xl sm:text-3xl font-semibold leading-tight text-[#344F73]">La laptop principal</h3>
+                <p class="kit-card-summary mt-4 text-base sm:text-lg font-medium leading-relaxed text-slate-700">El punto desde donde el profesor dirige y comparte su explicación.</p>
+                <div id="kit-detail-0" class="kit-expand-detail mt-6 pt-5 border-t border-[#344F73]/15"><p class="text-sm sm:text-base leading-relaxed text-slate-600">La laptop llega con la herramienta de escritorio preparada y funciona como equipo principal del sistema local. El docente puede compartir el contenido de su pantalla con los estudiantes. El kit incluye además un videobeam para proyectar al grupo.</p></div>
+                <span class="kit-expand-hint mt-auto pt-6 flex items-center gap-2 text-sm font-semibold text-[#08454C]"><span>Explorar componente</span><i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+              </button>
+            </article>
+            <article data-kit-card="1" class="kit-expand-card md:flex-[1] flex-1 min-w-0 rounded-2xl bg-[#E9E5F8] p-6 sm:p-8 transition-all duration-500 ease-in-out overflow-hidden">
+              <button type="button" class="kit-expand-trigger w-full h-full text-left flex flex-col" aria-expanded="false" aria-controls="kit-detail-1">
+                <div class="flex items-start justify-between gap-4"><span class="text-xs sm:text-sm font-semibold text-[#08454C]">02 / Puestos de alumnos</span><i class="ti ti-devices text-3xl sm:text-4xl text-[#08454C]" aria-hidden="true"></i></div>
+                <h3 class="mt-8 font-display text-2xl sm:text-3xl font-semibold leading-tight text-[#344F73]">Seis equipos listos</h3>
+                <p class="kit-card-summary mt-4 text-base sm:text-lg font-medium leading-relaxed text-slate-700">Cada estudiante sigue la clase desde su propio puesto.</p>
+                <div id="kit-detail-1" class="kit-expand-detail mt-6 pt-5 border-t border-[#344F73]/15 hidden"><p class="text-sm sm:text-base leading-relaxed text-slate-600">El kit incluye seis PCs para alumnos con antenas Wi-Fi y el software previamente preparado. Los estudiantes no necesitan descargar ni instalar aplicaciones.</p></div>
+                <span class="kit-expand-hint mt-auto pt-6 flex items-center gap-2 text-sm font-semibold text-[#08454C]"><span>Explorar componente</span><i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+              </button>
+            </article>
+            <article data-kit-card="2" class="kit-expand-card md:flex-[1] flex-1 min-w-0 rounded-2xl bg-[#DDF3F5] p-6 sm:p-8 transition-all duration-500 ease-in-out overflow-hidden">
+              <button type="button" class="kit-expand-trigger w-full h-full text-left flex flex-col" aria-expanded="false" aria-controls="kit-detail-2">
+                <div class="flex items-start justify-between gap-4"><span class="text-xs sm:text-sm font-semibold text-[#08454C]">03 / Conexión local</span><i class="ti ti-access-point text-3xl sm:text-4xl text-[#08454C]" aria-hidden="true"></i></div>
+                <h3 class="mt-8 font-display text-2xl sm:text-3xl font-semibold leading-tight text-[#344F73]">Un sistema conectado</h3>
+                <p class="kit-card-summary mt-4 text-base sm:text-lg font-medium leading-relaxed text-slate-700">Los equipos se comunican dentro del aula preparada.</p>
+                <div id="kit-detail-2" class="kit-expand-detail mt-6 pt-5 border-t border-[#344F73]/15 hidden"><p class="text-sm sm:text-base leading-relaxed text-slate-600">Aula Tech prepara una conexión local y cerrada entre la laptop principal y los equipos del kit. También se puede compartir desde un teléfono Android mediante la APK proporcionada.</p></div>
+                <span class="kit-expand-hint mt-auto pt-6 flex items-center gap-2 text-sm font-semibold text-[#08454C]"><span>Explorar componente</span><i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          <!-- SECCIÓN 05 — DOS FORMAS DE COMPARTIR                              -->
+      <!-- Presentación visual asimétrica, sin tarjetas repetidas            -->
+      <!-- ================================================================= -->
+      <section id="formas-compartir" class="py-16 lg:py-24 ">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 ">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <!-- Columna de contenido + selector interactivo -->
+            <div class="lg:col-span-5">
+              <p class="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.14em] text-[#52635F] sm:text-sm">DOS FORMAS DE COMPARTIR</p>
+              <h2 class="font-display  text-3xl sm:text-4xl lg:text-5xl font-medium  tracking-tight text-[#344F73] leading-[1.12] [text-wrap:balance]">
+                Elige cómo transmitir tu clase en cada momento.
+              </h2>
+
+              <!-- Selector segmentado funcional -->
+              <div class="mt-8 inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/70" role="tablist" aria-label="Alternativas para compartir pantalla">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-share-mode="laptop"
+                  class="share-tab px-4 py-2.5 text-sm font-semibold rounded-lg bg-white text-[#344F73] shadow-sm transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#344F73]"
+                >
+                  Desde el computador
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-share-mode="phone"
+                  class="share-tab px-4 py-2.5 text-sm font-semibold rounded-lg text-slate-600 hover:text-[#344F73] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#344F73]"
+                >
+                  Desde el teléfono
+                </button>
+              </div>
+
+              <!-- Descripción comparativa directa -->
+              <div class="mt-8 divide-y divide-slate-200 border-t border-slate-200">
+                <div
+                  id="share-copy-laptop"
+                  class="py-6 transition-opacity duration-300 opacity-100"
+                >
+                  <div class="flex items-center gap-3">
+                    <i class="ti ti-device-laptop text-2xl text-[#344F73]" aria-hidden="true"></i>
+                    <h3 class="font-display text-xl font-bold text-[#344F73]">
+                      Desde el computador
+                    </h3>
+                  </div>
+                  <p class="mt-2.5 text-slate-600 leading-relaxed">
+                    El profesor comparte su explicación utilizando la herramienta de escritorio desde la laptop principal del kit.
+                  </p>
+                </div>
+
+                <div
+                  id="share-copy-phone"
+                  class="py-6 transition-opacity duration-300 opacity-55"
+                >
+                  <div class="flex items-center gap-3">
+                    <i class="ti ti-device-mobile text-2xl text-[#344F73]" aria-hidden="true"></i>
+                    <h3 class="font-display text-xl font-bold text-[#344F73]">
+                      Desde el teléfono
+                    </h3>
+                  </div>
+                  <p class="mt-2.5 text-slate-600 leading-relaxed">
+                    El profesor puede utilizar su teléfono Android con la APK proporcionada por Aula Tech para compartir su explicación directamente a los equipos del aula.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna visual protagonista -->
+        <div class="lg:col-span-7 p-7">
+  <!-- Contenedor principal (Fondo con aurora) - Se mantiene igual -->
+  <div class="relative aspect-[4/3] rounded-3xl overflow-hidden bg-slate-300 bg-cover bg-center bg-[url('./assets/images/aurora-1200.webp')] border border-slate-200/80">
+    
+    <!-- IMAGEN LAPTOP (Flotante, centrada y más pequeña) -->
+    <img
+      id="share-img-laptop"
+      src="./assets/images/northstar-750.webp"
+      alt="Profesor compartiendo su explicación desde la laptop principal en el aula"
+      referrerpolicy="no-referrer"
+     
+      class="absolute inset-0 m-auto w-3/4 h-3/4 object-contain ring-4 ring-white/50 shadow-2xl rounded-xl transition-opacity duration-500 opacity-100"
+      onerror="this.classList.add('hidden');"
+    />
+
+    <!-- IMAGEN TELÉFONO (Flotante, centrada y más pequeña) -->
+    <img
+      id="share-img-phone"
+      src="./assets/images/compartir_telefono_1795791780005.jpg"
+      alt="Profesor compartiendo una explicación desde su teléfono Android con la APK de Aula Tech"
+      referrerpolicy="no-referrer"
+
+      class="absolute inset-0 m-auto w-3/4 h-3/4 object-contain ring-4 ring-white/50 shadow-2xl rounded-xl transition-opacity duration-500 opacity-0 pointer-events-none"
+      onerror="this.classList.add('hidden');"
+    />
+  
+  </div>
+</div>
+          </div>
+        </div>
+      </section>
+
+
+    
+<!-- ================================================================= -->
+<!-- SECCIÓN 03 — CÓMO FUNCIONA                                        -->
+<!-- ================================================================= -->
+
+
+
+    
+<!-- ================================================================= -->
+<!-- SECCIÓN 04 — PARA QUIÉN ES AULA TECH                              -->
+<!-- ================================================================= -->
+<section
+  id="para-quien"
+  class="scroll-mt-8  py-20 sm:py-24 lg:py-28"
+>
+  <div class="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+
+    <!-- Encabezado -->
+    <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+
+      <div class="max-w-2xl">
+
+        <p class="mb-3 text-sm font-medium uppercase tracking-[0.12em] text-slate-500">
+         PARA QUIÉN ES 
+        </p>
+
+        <h2 class="font-medium  leading-[-1] tracking-[-0.01em] text-[#344F73] text-3xl sm:text-4xl lg:text-5xl">
+          Tecnología preparada para cada forma de enseñar.
+        </h2>
+
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          Colegios, universidades, academias, empresas y docentes: cualquier clase que necesite equipos listos y conectados.
+        </p>
+
+      </div>
+
+      <!-- Controles del carrusel -->
+      <div class="flex shrink-0 items-center gap-3">
+
+        <span
+          id="price-slide-status"
+          class="text-sm font-medium tabular-nums text-slate-500"
+          aria-live="polite"
+        >
+          01–02 / 04
+        </span>
+
+        <button
+          type="button"
+          id="price-prev"
+          aria-label="Ver perfiles anteriores"
+          class="inline-flex size-11 items-center justify-center rounded-full border border-slate-200 bg-white text-[#344F73] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-35"
+        >
+          <i class="ti ti-arrow-left text-xl" aria-hidden="true"></i>
+        </button>
+
+        <button
+          type="button"
+          id="price-next"
+          aria-label="Ver siguientes perfiles"
+          class="inline-flex size-11 items-center justify-center rounded-full border border-slate-200 bg-white text-[#344F73] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-35"
+        >
+          <i class="ti ti-arrow-right text-xl" aria-hidden="true"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- Carrusel de perfiles -->
+    <div class="mt-10 overflow-hidden sm:mt-12">
+
+      <div
+        id="price-carousel"
+        class="flex items-stretch gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        tabindex="0"
+        aria-label="Perfiles para los que está pensado Aula Tech"
+      >
+
+        <!-- CARD 01 — COLEGIOS -->
+        <article
+          data-price-card
+          class="flex w-full shrink-0 snap-start flex-col rounded-[20px] bg-[#EAE4FA] p-6 text-[#191919] sm:w-[calc(50%-10px)] sm:p-8 lg:p-10"
+        >
+
+          <div class="flex items-start justify-between">
+
+            <span class="text-sm font-medium tabular-nums text-black/50">
+              [01]
+            </span>
+
+            <div class="flex size-14 items-center justify-center rounded-full bg-white/50 sm:size-16">
+              <i class="ti ti-school text-3xl sm:text-4xl" aria-hidden="true"></i>
+            </div>
+
+          </div>
+
+          <div class="mt-10 flex-1">
+
+            <h3 class="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Colegios
+            </h3>
+
+            <p class="mt-5 max-w-md text-base leading-relaxed text-black/75 sm:text-lg">
+              Sesiones prácticas donde los estudiantes siguen guías visuales
+              y ejemplos paso a paso desde sus propios puestos.
+            </p>
+
+          </div>
+
+          <div class="mt-10 border-t border-[#D0CFDE] pt-5">
+
+            <p class="text-sm font-medium text-black/65">
+              Ideal para
+            </p>
+
+            <p class="mt-2 font-display text-lg font-medium leading-snug sm:text-xl">
+              Clases prácticas y actividades guiadas
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- CARD 02 — UNIVERSIDADES -->
+        <article
+          data-price-card
+          class="flex w-full shrink-0 snap-start flex-col rounded-[20px] bg-[#E9E9E9] p-6 text-[#191919] sm:w-[calc(50%-10px)] sm:p-8 lg:p-10"
+        >
+
+          <div class="flex items-start justify-between">
+
+            <span class="text-sm font-medium tabular-nums text-black/50">
+              [02]
+            </span>
+
+            <div class="flex size-14 items-center justify-center rounded-full bg-white/50 sm:size-16">
+              <i class="ti ti-building-community text-3xl sm:text-4xl" aria-hidden="true"></i>
+            </div>
+
+          </div>
+
+          <div class="mt-10 flex-1">
+
+            <h3 class="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Universidades
+            </h3>
+
+            <p class="mt-5 max-w-md text-base leading-relaxed text-black/75 sm:text-lg">
+              Talleres especializados, seminarios y grupos de laboratorio
+              que requieren equipamiento preparado sin depender del aula fija.
+            </p>
+
+          </div>
+
+          <div class="mt-10 border-t border-[#D0D0D0] pt-5">
+
+            <p class="text-sm font-medium text-black/65">
+              Ideal para
+            </p>
+
+            <p class="mt-2 font-display text-lg font-medium leading-snug sm:text-xl">
+              Talleres, seminarios y laboratorios
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- CARD 03 — ACADEMIAS -->
+        <article
+          data-price-card
+          class="flex w-full shrink-0 snap-start flex-col rounded-[20px] bg-[#DDF3F5] p-6 text-[#191919] sm:w-[calc(50%-10px)] sm:p-8 lg:p-10"
+        >
+
+          <div class="flex items-start justify-between">
+
+            <span class="text-sm font-medium tabular-nums text-black/50">
+              [03]
+            </span>
+
+            <div class="flex size-14 items-center justify-center rounded-full bg-white/50 sm:size-16">
+              <i class="ti ti-certificate text-3xl sm:text-4xl" aria-hidden="true"></i>
+            </div>
+
+          </div>
+
+          <div class="mt-10 flex-1">
+
+            <h3 class="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Academias
+            </h3>
+
+            <p class="mt-5 max-w-md text-base leading-relaxed text-black/75 sm:text-lg">
+              Capacitaciones presenciales y cursos intensivos que necesitan
+              un entorno conectado inmediato para grupos de trabajo.
+            </p>
+
+          </div>
+
+          <div class="mt-10 border-t border-[#BBDADD] pt-5">
+
+            <p class="text-sm font-medium text-black/65">
+              Ideal para
+            </p>
+
+            <p class="mt-2 font-display text-lg font-medium leading-snug sm:text-xl">
+              Cursos intensivos y capacitaciones
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- CARD 04 — DOCENTES PARTICULARES -->
+        <article
+          data-price-card
+          class="flex w-full shrink-0 snap-start flex-col rounded-[20px] bg-[#F7E8D9] p-6 text-[#191919] sm:w-[calc(50%-10px)] sm:p-8 lg:p-10"
+        >
+
+          <div class="flex items-start justify-between">
+
+            <span class="text-sm font-medium tabular-nums text-black/50">
+              [04]
+            </span>
+
+            <div class="flex size-14 items-center justify-center rounded-full bg-white/50 sm:size-16">
+              <i class="ti ti-chalkboard-user text-3xl sm:text-4xl" aria-hidden="true"></i>
+            </div>
+
+          </div>
+
+          <div class="mt-10 flex-1">
+
+            <h3 class="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Docentes particulares
+            </h3>
+
+            <p class="mt-5 max-w-md text-base leading-relaxed text-black/75 sm:text-lg">
+              Clases personalizadas o grupos reducidos donde el profesor
+              prefiere contar con los equipos listos en el lugar elegido.
+            </p>
+
+          </div>
+
+          <div class="mt-10 border-t border-[#E6D2C0] pt-5">
+
+            <p class="text-sm font-medium text-black/65">
+              Ideal para
+            </p>
+
+            <p class="mt-2 font-display text-lg font-medium leading-snug sm:text-xl">
+              Clases personalizadas y grupos reducidos
+            </p>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+
+    
+
+  </div>
+</section>
+
+      <!-- ================================================================= -->
+      <!-- SECCIÓN 06 — PREGUNTAS FRECUENTES                                -->
+      <!-- ================================================================= -->
+      <section id="preguntas" class="scroll-mt-8  pb-20 sm:pb-24 lg:pb-28">
+        <div class="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+          
+          <div class="mt-8 grid gap-8 rounded-3xl bg-white p-16 lg:mt-12 lg:grid-cols-[minmax(260px,348px)_minmax(0,1fr)] lg:gap-12 ">
+            <div>
+              <h2 class="font-display text-3xl leading-[1.02] tracking-tight text-[#344F73] sm:text-4xl lg:text-5xl">Antes de<br />preparar tu<br />clase.</h2>
+              <p class="mt-6 text-lg font-medium leading-relaxed text-slate-700 sm:text-xl">Qué incluye, cuánto cuesta y qué necesitas para empezar.</p>
+              <div class="mt-6 flex aspect-[348/230] w-full items-center justify-center rounded-xl bg-[#DDF3F5] text-[#08454C]" role="img" aria-label="Ilustración de un aula conectada"><i class="ti ti-chalkboard text-7xl" aria-hidden="true"></i></div>
+            </div>
+            <div class="divide-y divide-[#344F73]/15">
+              <details open class="faq-item group">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#344F73] [&::-webkit-details-marker]:hidden">¿Qué incluye el kit?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-slate-600">El kit incluye 6 equipos para alumnos, 1 laptop para el profesor, 1 videobeam y el sistema local de pantalla compartida.</p>
+              </details>
+              <details class="faq-item group">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#344F73] [&::-webkit-details-marker]:hidden">¿Cuánto cuesta?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-slate-600">Cotizamos según la fecha, el lugar y el número de alumnos. Escríbenos por WhatsApp y te respondemos con el precio.</p>
+              </details>
+              <details class="faq-item group">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#344F73] [&::-webkit-details-marker]:hidden">¿En qué zonas trabajan?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-slate-600">Atendemos Los Altos Mirandinos y Caracas. Si tu clase es en otra zona, escríbenos y revisamos si podemos llegar.</p>
+              </details>
+              <details class="faq-item group">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#344F73] [&::-webkit-details-marker]:hidden">¿Necesitamos Internet?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-slate-600">No para compartir la pantalla: los equipos del kit se conectan mediante una red local preparada por Aula Tech. Si tu clase necesita acceder a sitios o recursos en Internet, coméntalo al coordinar para confirmar los requisitos de conexión.</p>
+              </details>
+              <details class="faq-item group">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#344F73] [&::-webkit-details-marker]:hidden">¿Hay que crear cuentas?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-slate-600">El software del kit se prepara previamente y los alumnos no tienen que descargar ni instalar aplicaciones. Si la actividad requiere cuentas de alguna plataforma externa, conviene revisarlo al coordinar la clase.</p>
+              </details>
+              <details class="faq-item group">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#344F73] [&::-webkit-details-marker]:hidden">¿Y si participan más de 6 personas?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-slate-600">El kit contempla 6 equipos para alumnos. Si tu grupo es más grande, indícalo al solicitar el servicio para revisar contigo la distribución y las posibilidades disponibles.</p>
+              </details>
+              <details class="faq-item group">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#344F73] [&::-webkit-details-marker]:hidden">¿Se graban las clases?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-slate-600">La descripción del servicio contempla compartir la pantalla del profesor con los equipos del aula; no se ha definido una función de grabación. Si necesitas grabar, consúltalo al coordinar.</p>
+              </details>
+              <details class="faq-item group">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#344F73] [&::-webkit-details-marker]:hidden">¿Hay que instalar algo?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-slate-600">No en los equipos de los estudiantes: el software del kit está preparado previamente. Para compartir desde un teléfono Android, se utiliza la APK proporcionada por Aula Tech.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SECCIÓN 07 — CTA FINAL DE CONTACTO                                     -->
+      <!-- Fondo azul profundo #344F73                                       -->
+      <!-- ================================================================= -->
+ 
+<!-- ================================================================= -->
+<!-- SECCIÓN FINAL — CTA AULA TECH                                     -->
+<!-- ================================================================= -->
+<section
+  id="solicitar"class="pb-16 pt-10 lg:pb-24">
+  <div class="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+
+    <!-- Módulo CTA -->
+    <div
+      class="relative overflow-hidden rounded-3xl bg-[#EAE4FA] px-6 py-12 text-[#344F73] sm:px-10 sm:py-16 lg:rounded-[32px] lg:px-16 lg:py-20"
+    >
+
+      <!-- Decoración -->
+      <div
+        class="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-white/30 blur-3xl sm:size-96"
+        aria-hidden="true"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute -bottom-32 -left-20 size-64 rounded-full bg-[#CFC2F2]/50 blur-3xl"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Contenido -->
+      <div class="relative mx-auto max-w-4xl text-center">
+
+        
+
+        <h2
+          class="font-display text-4xl font-medium leading-[1.08] tracking-tight [text-wrap:balance] sm:text-5xl lg:text-6xl"
+        >
+          ¿Tu próxima clase
+          <span>puede ser diferente?</span>
+        </h2>
+       
+
+        <!-- Botón -->
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+
+          <a
+            id="closing-cta"
+            href="https://wa.me/58XXXXXXXXXX?text=Hola%2C%20me%20gustar%C3%ADa%20conocer%20m%C3%A1s%20sobre%20Aula%20Tech%20y%20su%20servicio%20de%20aula%20conectada."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-3 rounded-full bg-[#344F73] px-7 py-4 text-sm font-semibold text-white  transition duration-300 hover:-translate-y-1 hover:bg-[#14345C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#344F73] focus-visible:ring-offset-2 focus-visible:ring-offset-[#EAE4FA]"
+          >
+            <i class="ti ti-brand-whatsapp text-xl" aria-hidden="true"></i>
+            <span>Solicitar Aula Tech</span>
+            <i class="ti ti-arrow-up-right text-lg" aria-hidden="true"></i>
+          </a>
+
+        </div>
+
+        <p class="mt-5 text-2xl text-[#6F7183]">
+          Cuéntanos qué necesitas y coordinamos tu próxima clase.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- PIE DE PÁGINA                                                       -->
+    <!-- =================================================================== -->
+    <!-- FOOTER -->
+  <footer id="contacto" class="scroll-mt-8   text-ink">
+       <div class="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-page px-6 py-10 xl:px-0">
+      <div class="flex flex-col gap-7 sm:flex-row sm:items-center sm:gap-6">
+        <a href="#inicio" aria-label="Aula Tech, volver al inicio" class="shrink-0">
+          <img
+            src="assets/images/logo_aula_tech.svg"
+            alt="Aula Tech"
+            width="191"
+            height="72"
+            class="h-auto w-[191px] "
+          />
+        </a>
+
+        <p class="text-[26px] font-medium leading-[1.08]">
+          <span class="text-gray-400/65">Tú preparas la clase.</span><br />
+          Nosotros, el aula.
+        </p>
+      </div>
+
+      <div
+        class="mt-7 flex flex-col gap-5  pt-7 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <!-- Sustituir por enlaces reales a redes sociales -->
+        <ul aria-label="Redes sociales" class="flex gap-3">
+          <li>
+            <a href="https://www.instagram.com/aulatech905/" target="_blank" rel="noopener" aria-label="Aula Tech en Instagram" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#C3C3C3] text-xs transition hover:bg-[#344F73] hover:text-white">
+              <i class="ti ti-brand-instagram text-base" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+
+        <a href="mailto:info@aulatech.com" class="text-sm hover:underline">
+          info@aulatech.com
+        </a>
+      </div>
+
+      <div
+        class="mt-7 flex flex-col gap-5  pt-6 text-xs text-[#676873] md:flex-row md:items-center md:justify-between"
+      >
+        <p>© 2026 Aula Tech. Todos los derechos reservados.</p>
+
+        <nav aria-label="Enlaces del pie" class="flex flex-wrap gap-x-7 gap-y-3">
+          <!-- Cambiar por los destinos definitivos -->
+          <a href="#el-kit" class="hover:text-ink">El kit</a>
+          <a href="#como-funciona" class="hover:text-ink">Cómo funciona</a>
+          <a href="#preguntas" class="hover:text-ink">Preguntas</a>
+          <a href="#solicitar" class="hover:text-ink">Contacto</a>
+        </nav>
+      </div>
+    </div>
+      </div>
+  </footer>
+    <!-- =================================================================== -->
+    <!-- LÓGICA VANILLA JAVASCRIPT                                           -->
+    <!-- =================================================================== -->
+    <script>
+      (function () {
+        // 1. Menú móvil accesible
+        const menuToggle = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        if (menuToggle && mobileMenu) {
+          menuToggle.addEventListener('click', function () {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            menuToggle.setAttribute('aria-expanded', String(isHidden));
+          });
+
+          mobileLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+              mobileMenu.classList.add('hidden');
+              menuToggle.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        // 2. Aparición suave al hacer scroll (respetando prefers-reduced-motion)
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const revealBlocks = document.querySelectorAll('.reveal-block');
+
+        if (prefersReduced) {
+          revealBlocks.forEach(function (el) {
+            el.classList.remove('opacity-0', 'translate-y-6');
+            el.classList.add('opacity-100', 'translate-y-0');
+          });
+        } else if ('IntersectionObserver' in window) {
+          // Hide only after JS is running. If JS fails, the section remains visible.
+          revealBlocks.forEach(function (el) {
+            el.classList.add('opacity-0', 'translate-y-6');
+          });
+          const revealObserver = new IntersectionObserver(
+            function (entries, observer) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.remove('opacity-0', 'translate-y-6');
+                  entry.target.classList.add('opacity-100', 'translate-y-0');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.15 }
+          );
+
+          revealBlocks.forEach(function (el) {
+            revealObserver.observe(el);
+          });
+        }
+
+        // 3. Sección 03 — El kit Aula Tech (sincronización por clic y scroll)
+        // Cards del kit: se expanden en su sitio, sin reordenarse.
+        const kitCards = Array.from(document.querySelectorAll('[data-kit-card]'));
+        function setActiveKitCard(activeIndex) {
+          kitCards.forEach(function (card, index) {
+            const active = index === activeIndex;
+            const trigger = card.querySelector('.kit-expand-trigger');
+            const detail = card.querySelector('.kit-expand-detail');
+            card.classList.toggle('is-active', active);
+            card.classList.toggle('md:flex-[3]', active);
+            card.classList.toggle('md:flex-[1]', !active);
+            if (trigger) trigger.setAttribute('aria-expanded', String(active));
+            if (detail) detail.classList.toggle('hidden', !active);
+          });
+        }
+        kitCards.forEach(function (card, index) {
+          const trigger = card.querySelector('.kit-expand-trigger');
+          if (trigger) trigger.addEventListener('click', function () { setActiveKitCard(index); });
+        });
+        if (kitCards.length) setActiveKitCard(0);
+
+        // Interacción de cards de “Cómo funciona” retirada: ahora son pasos informativos.
+        // 4. Sección 04 — Cómo funciona: tres tarjetas expandibles
+        // 5. Sección 05 — Dos formas de compartir
+        const shareTabs = document.querySelectorAll('.share-tab');
+        const copyLaptop = document.getElementById('share-copy-laptop');
+        const copyPhone = document.getElementById('share-copy-phone');
+        const imgLaptop = document.getElementById('share-img-laptop');
+        const imgPhone = document.getElementById('share-img-phone');
+        const shareOverlayLabel = document.getElementById('share-overlay-label');
+        const shareOverlayText = document.getElementById('share-overlay-text');
+
+        function setShareMode(mode) {
+          const isLaptop = mode === 'laptop';
+
+          shareTabs.forEach(function (tab) {
+            const active = tab.getAttribute('data-share-mode') === mode;
+            tab.setAttribute('aria-selected', String(active));
+            tab.classList.toggle('bg-white', active);
+            tab.classList.toggle('text-[#344F73]', active);
+            tab.classList.toggle('shadow-sm', active);
+            tab.classList.toggle('text-slate-600', !active);
+          });
+
+          if (copyLaptop) {
+            copyLaptop.classList.toggle('opacity-100', isLaptop);
+            copyLaptop.classList.toggle('opacity-55', !isLaptop);
+          }
+          if (copyPhone) {
+            copyPhone.classList.toggle('opacity-100', !isLaptop);
+            copyPhone.classList.toggle('opacity-55', isLaptop);
+          }
+          if (imgLaptop) {
+            imgLaptop.classList.toggle('opacity-100', isLaptop);
+            imgLaptop.classList.toggle('opacity-0', !isLaptop);
+          }
+          if (imgPhone) {
+            imgPhone.classList.toggle('opacity-100', !isLaptop);
+            imgPhone.classList.toggle('opacity-0', isLaptop);
+          }
+          if (shareOverlayLabel) {
+            shareOverlayLabel.textContent = isLaptop
+              ? 'Herramienta de escritorio'
+              : 'APK Android proporcionada por Aula Tech';
+          }
+          if (shareOverlayText) {
+            shareOverlayText.textContent = isLaptop
+              ? 'Transmisión directa desde la laptop principal hacia los seis equipos de alumnos.'
+              : 'Transmisión directa desde el teléfono Android del profesor hacia los equipos del aula.';
+          }
+        }
+
+        shareTabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            setShareMode(tab.getAttribute('data-share-mode'));
+          });
+        });
+
+        // Carrusel de precios: desplazamiento por tarjeta con controles accesibles.
+        const priceCarousel = document.getElementById('price-carousel');
+        const priceCards = Array.from(document.querySelectorAll('[data-price-card]'));
+        const pricePrev = document.getElementById('price-prev');
+        const priceNext = document.getElementById('price-next');
+        const priceStatus = document.getElementById('price-slide-status');
+
+        function getPriceStep() {
+          if (!priceCarousel || !priceCards.length) return 0;
+          const card = priceCards[0];
+          const styles = window.getComputedStyle(priceCarousel);
+          const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+          return card.getBoundingClientRect().width + gap;
+        }
+        function updatePriceControls() {
+          if (!priceCarousel || !priceCards.length) return;
+          const step = getPriceStep();
+          const index = step ? Math.round(priceCarousel.scrollLeft / step) : 0;
+          const visibleCount = window.matchMedia('(min-width: 640px)').matches ? 2 : 1;
+          const first = Math.min(index + 1, priceCards.length);
+          const last = Math.min(index + visibleCount, priceCards.length);
+          if (priceStatus) priceStatus.textContent = String(first).padStart(2, '0') + '–' + String(last).padStart(2, '0') + ' / ' + String(priceCards.length).padStart(2, '0');
+          if (pricePrev) pricePrev.disabled = priceCarousel.scrollLeft <= 2;
+          if (priceNext) priceNext.disabled = priceCarousel.scrollLeft + priceCarousel.clientWidth >= priceCarousel.scrollWidth - 2;
+        }
+        if (priceCarousel && priceCards.length) {
+          if (pricePrev) pricePrev.addEventListener('click', function () { priceCarousel.scrollBy({ left: -getPriceStep(), behavior: prefersReduced ? 'auto' : 'smooth' }); });
+          if (priceNext) priceNext.addEventListener('click', function () { priceCarousel.scrollBy({ left: getPriceStep(), behavior: prefersReduced ? 'auto' : 'smooth' }); });
+          priceCarousel.addEventListener('scroll', updatePriceControls, { passive: true });
+          window.addEventListener('resize', updatePriceControls);
+          updatePriceControls();
+        }
+
+        // FAQ: mantener solo un símbolo visual consistente al abrir/cerrar.
+        document.querySelectorAll('.faq-item').forEach(function (item) {
+          const summary = item.querySelector('summary');
+          const symbol = item.querySelector('.faq-symbol');
+          function syncFaqSymbol() { if (symbol) symbol.textContent = item.open ? '−' : '+'; }
+          if (summary) summary.addEventListener('click', function () { window.setTimeout(syncFaqSymbol, 0); });
+          syncFaqSymbol();
+        });
+
+        // 6. Sección 06 — Para quién es Aula Tech (contexto interactivo)
+        const audienceContexts = {
+          colegios:
+            'En colegios, el kit permite trabajar en cualquier salón sin trasladar a los alumnos a una sala de cómputo fija.',
+          universidades:
+            'En universidades, facilita sesiones prácticas y seminarios en aulas regulares con equipamiento previamente listo.',
+          academias:
+            'En academias, permite dictar talleres y cursos presenciales con seis equipos conectados desde el primer minuto.',
+          docentes:
+            'Para docentes particulares, ofrece un aula conectada móvil sin tener que comprar, configurar ni mantener equipos propios.',
+        };
+
+        const audienceButtons = document.querySelectorAll('.audience-btn');
+        const audienceContextEl = document.getElementById('audience-context');
+
+        audienceButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const key = btn.getAttribute('data-audience');
+            audienceButtons.forEach(function (other) {
+              other.classList.toggle('bg-white', other === btn);
+            });
+            if (audienceContextEl && audienceContexts[key]) {
+              audienceContextEl.textContent = audienceContexts[key];
+            }
+          });
+        });
+
+        // La solicitud y el contacto se realizan mediante los enlaces de WhatsApp del prototipo.
+      })();
+    </script>
+
+
+    <script>
+      
+
+(() => {
+  const header = document.getElementById("site-header");
+  const shell = document.getElementById("header-shell");
+  const logo = document.getElementById("header-logo");
+  const nav = document.getElementById("header-nav");
+  const cta = document.getElementById("header-cta");
+
+  if (!header || !shell) return;
+
+  let compact = false;
+  let ticking = false;
+
+  const setCompact = (active) => {
+    if (compact === active) return;
+    compact = active;
+
+    // Header exterior
+    header.classList.toggle("pt-3", !active);
+    header.classList.toggle("pt-6", active);
+    header.classList.toggle("px-4", !active);
+    header.classList.toggle("px-2", active);
+
+    // Cápsula principal
+    shell.classList.toggle("max-w-screen-2xl", !active);
+    shell.classList.toggle("max-w-[1200px]", active);
+
+    shell.classList.toggle("rounded-2xl", !active);
+    shell.classList.toggle("rounded-xl", active);
+
+    shell.classList.toggle("border-transparent", !active);
+    shell.classList.toggle("border-slate-200/80", active);
+
+    shell.classList.toggle("bg-transparent", !active);
+    shell.classList.toggle("bg-white/90", active);
+    shell.classList.toggle("backdrop-blur-xl", active);
+
+    shell.classList.toggle("shadow-sm", active);
+
+    shell.classList.toggle("px-3", !active);
+    shell.classList.toggle("px-2", active);
+    shell.classList.toggle("py-5", !active);
+    shell.classList.toggle("py-2", active);
+
+    // Logo
+    if (logo) {
+      logo.classList.toggle("h-9", !active);
+      logo.classList.toggle("h-7", active);
+    }
+
+    // Navegación
+    if (nav) {
+      nav.classList.toggle("gap-7", !active);
+      nav.classList.toggle("gap-5", active);
+    }
+
+    // Botón
+    if (cta) {
+      cta.classList.toggle("px-5", !active);
+      cta.classList.toggle("px-4", active);
+      cta.classList.toggle("py-3", !active);
+      cta.classList.toggle("py-2", active);
+    }
+
+    // Movimiento de la cápsula
+    shell.classList.toggle("scale-[0.98]", active);
+    shell.classList.toggle("-translate-y-1", active);
+  };
+
+  const update = () => {
+    setCompact(window.scrollY > 60);
+    ticking = false;
+  };
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      window.requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  update();
+})();
+
+
+    </script>
+  
+<script>
+/* HERO: palabra final rotativa (5 palabras, letra a letra, fondo e ícono cambian) */
+(() => {
+  const WORDS = [
+    { t: 'enseñar',   icon: 'ti-chalkboard',    bg: '#70DDF4' },
+    { t: 'conectar',  icon: 'ti-network',       bg: '#7EE8AE' },
+    { t: 'compartir', icon: 'ti-screen-share',  bg: '#B9B8FF' },
+    { t: 'explicar',  icon: 'ti-presentation',  bg: '#FFD36E' },
+    { t: 'aprender',  icon: 'ti-bulb',          bg: '#FFB4A2' }
+  ];
+  const HOLD = 2200;      // ms que se queda la palabra completa
+  const LOOP = true;      // false = se detiene en la última palabra
+
+  const pill = document.getElementById('rotPill');
+  const icon = document.getElementById('rotIcon');
+  const word = document.getElementById('rotWord');
+  const letters = document.getElementById('rotLetters');
+  if (!pill || !icon || !word || !letters) return;
+  const glyph = icon.querySelector('i');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let current = null;
+
+  function build(text) {
+    letters.classList.remove('out');
+    letters.innerHTML = '';
+    [...text].forEach((c, i) => {
+      const s = document.createElement('span');
+      s.className = 'ch';
+      s.style.setProperty('--i', i);
+      s.textContent = c;
+      letters.appendChild(s);
+    });
+  }
+  const fit = () => { word.style.width = letters.getBoundingClientRect().width + 'px'; };
+
+  async function show(i) {
+    const w = WORDS[i];
+    current = w;
+    pill.style.setProperty('--pill-bg', w.bg);
+    glyph.className = 'ti ' + w.icon;
+    icon.classList.remove('pop'); void icon.offsetWidth; icon.classList.add('pop');
+    build(w.t);
+    fit();
+    await sleep(w.t.length * 55 + 550 + HOLD);
+  }
+  async function hide() {
+    letters.classList.add('out');
+    await sleep(letters.children.length * 18 + 340);
+  }
+
+  window.addEventListener('resize', () => { if (current) fit(); });
+
+  (async () => {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    if (reduce) { await show(0); return; }
+    let i = 0;
+    while (true) {
+      await show(i);
+      if (!LOOP && i === WORDS.length - 1) return;
+      await hide();
+      i = (i + 1) % WORDS.length;
+    }
+  })();
+})();
+</script>
+
+<script>
+/* v9: aparición escalonada y diagrama de conexión */
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const groups = ['#instituciones li', '#concepto article', '#preguntas details'];
+  if (!reduce && 'IntersectionObserver' in window) {
+    groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => {
+      el.classList.add('rv');
+      el.style.setProperty('--rv-d', (i % 6) * 90 + 'ms');
+    }));
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+        setTimeout(() => e.target.style.setProperty('--rv-d', '0ms'), 1400);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+    const con = document.getElementById('conexion');
+    if (con) new IntersectionObserver(es => es.forEach(e => con.classList.toggle('live', e.isIntersecting)), { threshold: 0.25 }).observe(con);
+  } else {
+    document.documentElement.classList.remove('js');
+  }
+  window.__rvReady = true;
+})();
+</script>
+</body>
+</html>

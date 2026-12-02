@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aula Tech · Módulo Concepto</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ctext y='8.5' font-size='9'%3E📡%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{display:['Inter','system-ui','sans-serif']}}}}</script>
+<style>
+:root{--pg:#E9EDF1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#0c1520}}
+:root[data-theme="dark"]{--pg:#0c1520}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--pg);font-family:Inter,system-ui,sans-serif}
+#concepto svg text{font-family:Inter,system-ui,sans-serif}
+#concepto .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+/* Conexiones animadas: un pulso viaja de etapa en etapa (ciclo de 4.8 s) */
+#concepto .base{fill:none;stroke:#B9C2CD;stroke-width:1.4}
+#concepto .fl{fill:none;stroke:#344F73;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:12 88;opacity:0;animation:4.8s linear infinite paused}
+#concepto .s1{animation-name:f1}#concepto .s2{animation-name:f2}#concepto .s3{animation-name:f3}
+@keyframes f1{0%{stroke-dashoffset:12;opacity:1}30%{stroke-dashoffset:-88;opacity:1}31%,100%{stroke-dashoffset:-88;opacity:0}}
+@keyframes f2{0%,30%{stroke-dashoffset:12;opacity:0}31%{opacity:1}60%{stroke-dashoffset:-88;opacity:1}61%,100%{stroke-dashoffset:-88;opacity:0}}
+@keyframes f3{0%,60%{stroke-dashoffset:12;opacity:0}61%{opacity:1}90%{stroke-dashoffset:-88;opacity:1}91%,100%{stroke-dashoffset:-88;opacity:0}}
+#concepto .cd{animation:cdp 4.8s linear infinite paused}
+@keyframes cdp{0%,26%,42%,100%{stroke:#D9DDE2}33%{stroke:#344F73}}
+#concepto .wv{animation:wv 2s ease-in-out infinite paused}
+@keyframes wv{0%,100%{opacity:.3}40%{opacity:1}}
+#concepto .ping{transform-box:fill-box;transform-origin:center;animation:pg 3s ease-out infinite paused}
+@keyframes pg{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(4.2);opacity:0}}
+#concepto .sc{animation:sc 14.4s cubic-bezier(.65,0,.35,1) infinite paused}
+@keyframes sc{0%,13.3%{transform:translateY(0)}16.67%,30%{transform:translateY(-70px)}33.33%,46.6%{transform:translateY(-140px)}50%,63.3%{transform:translateY(-210px)}66.67%,80%{transform:translateY(-280px)}83.33%,96.6%{transform:translateY(-350px)}100%{transform:translateY(-420px)}}
+#concepto.live .fl,#concepto.live .cd,#concepto.live .wv,#concepto.live .ping,#concepto.live .sc{animation-play-state:running}
+#concepto .cp-n{transition:background-color .4s,color .4s,border-color .4s;transition-delay:calc(var(--n)*.45s + .3s)}
+#concepto.in .cp-n{background:#344F73;color:#fff;border-color:#344F73}
+.js #concepto .cp-copy,.js #concepto .cp-card{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.js #concepto .cp-card{transition-delay:.12s}
+.js #concepto.in .cp-copy,.js #concepto.in .cp-card{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#concepto .fl,#concepto .cd,#concepto .wv,#concepto .ping,#concepto .sc{animation:none}#concepto .cp-n{transition:none}.js #concepto .cp-copy,.js #concepto .cp-card{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<section id="concepto" class="scroll-mt-8 py-10 lg:py-20">
+ <div class="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+  <div class="rounded-[32px] bg-white p-5 sm:p-7 lg:p-9">
+
+   <div class="cp-copy grid gap-8 px-2 py-3 lg:grid-cols-[5fr_7fr] lg:gap-12">
+    <div class="flex flex-col">
+     <p class="mb-5 flex items-center gap-3 text-[13px] font-medium uppercase tracking-[.14em] text-[#52635F]"><i class="size-2 rounded-full bg-[#7EE8AE]"></i>Concepto</p>
+     <h2 class="font-display text-3xl font-medium leading-[1.08] tracking-tight text-[#344F73] [text-wrap:balance] sm:text-4xl lg:text-5xl">Tu clase necesita un espacio. <span class="text-[#08454C]">Nosotros llevamos la tecnología.</span></h2>
+     <a href="https://wa.me/58XXXXXXXXXX?text=Hola%2C%20quisiera%20coordinar%20el%20servicio%20de%20Aula%20Tech%20para%20una%20clase." target="_blank" rel="noopener noreferrer" class="group mt-7 inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#08454C]"><span>Coordinar mi clase</span><svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+    <div id="como-funciona" class="scroll-mt-24 lg:pt-2">
+     <p class="text-[14px] uppercase leading-normal tracking-[.04em] text-[#6B7075]">Cómo funciona</p>
+     <ol class="m-0 mt-4 grid list-none gap-5 p-0 sm:grid-cols-3">
+      <li class="flex items-start gap-3.5" style="--n:0"><span class="cp-n mono flex size-8 flex-none items-center justify-center rounded-full border-2 border-[#344F73]/20 bg-white text-[11px] text-[#344F73]" style="--n:0" aria-hidden="true">01</span><div><h3 class="pt-1 font-display text-base font-semibold text-[#344F73]">Cuéntanos tu clase</h3><p class="mt-0.5 text-sm leading-[1.45] text-[#5D6B67]">Fecha, lugar y número de alumnos.</p></div></li>
+      <li class="flex items-start gap-3.5"><span class="cp-n mono flex size-8 flex-none items-center justify-center rounded-full border-2 border-[#344F73]/20 bg-white text-[11px] text-[#344F73]" style="--n:1" aria-hidden="true">02</span><div><h3 class="pt-1 font-display text-base font-semibold text-[#344F73]">Coordinamos y preparamos</h3><p class="mt-0.5 text-sm leading-[1.45] text-[#5D6B67]">Confirmamos disponibilidad y llevamos todo instalado.</p></div></li>
+      <li class="flex items-start gap-3.5"><span class="cp-n mono flex size-8 flex-none items-center justify-center rounded-full border-2 border-[#344F73]/20 bg-white text-[11px] text-[#344F73]" style="--n:2" aria-hidden="true">03</span><div><h3 class="pt-1 font-display text-base font-semibold text-[#344F73]">Comienza la clase</h3><p class="mt-0.5 text-sm leading-[1.45] text-[#5D6B67]">Conectamos los equipos y todos te siguen.</p></div></li>
+     </ol>
+    </div>
+   </div>
+
+   <article class="cp-card mt-6 min-w-0 overflow-x-auto rounded-3xl bg-[#F7F8F9] p-4 sm:p-6">
+    <svg id="flow" class="mx-auto block h-auto w-full min-w-[900px]" viewBox="0 0 1190 400" role="img" aria-label="La pantalla del profesor se transmite como cuatro pantallas a través de la red local de Aula Tech y llega al mismo tiempo a los 6 equipos de los alumnos"></svg>
+   </article>
+
+  </div>
+ </div>
+</section>
+<script>
+(() => {
+ const el = document.getElementById('concepto'), svg = document.getElementById('flow');
+ document.documentElement.classList.add('js');
+ const pill = (x, label, dot, d) => `<g filter="url(#ds)"><rect x="${x}" y="176" width="130" height="48" rx="14" fill="#fff" stroke="#344F73" stroke-width="1.5"/></g><circle cx="${x+26}" cy="200" r="5" fill="${dot}"/><circle class="ping" style="animation-delay:${d}s" cx="${x+26}" cy="200" r="5" fill="none" stroke="${dot}" stroke-width="1.5"/><text x="${x+42}" y="205.5" font-size="15" font-weight="500" fill="#1B2B45">${label}</text>`;
+ const layer = (tx, ty, t, rows) => `<g transform="matrix(.87 -.5 0 1 ${tx} ${ty})" filter="url(#ds)"><rect width="130" height="170" rx="14" fill="#F4F5F7" stroke="#D3D8DE" stroke-width="1.5"/><text x="14" y="34" font-size="13" font-weight="600" fill="#344F73">${t}</text><path d="M20 72V132" stroke="#C5D3C8" stroke-width="1.5"/>${rows.map((r, i) => { const y = 72 + i * 30; return `<circle cx="20" cy="${y}" r="8" fill="#fff" stroke="#2E9B5F" stroke-width="1.6"${i == 2 ? ' stroke-dasharray="14 40"' : ''}/>` + (i < 2 ? `<path d="M16 ${y}l3 3 6-7" fill="none" stroke="#2E9B5F" stroke-width="1.8"/>` : '') + `<text x="38" y="${y+4}" font-size="12" fill="#8A95A3">${r}</text>`; }).join('')}</g>`;
+ const T = [['Escritorio', 'En vivo', 58], ['Presentación', 'Lista', 46], ['Video', 'HD', 36], ['Pizarra', 'Activa', 54]];
+ let paths = '', cards = '';
+ T.forEach(([l, t, w], i) => {
+  const y = 54 + i * 80, c = y + 26, a = `M150 200C200 200 200 ${c} 250 ${c}`, b = `M450 ${c}C495 ${c} 495 200 528 200`, dl = (i * .06).toFixed(2);
+  paths += `<path class="base" d="${a}"/><path class="fl s1" pathLength="100" style="animation-delay:${dl}s" d="${a}"/><path class="base" d="${b}"/><path class="fl s2" pathLength="100" style="animation-delay:${dl}s" d="${b}"/>`;
+  cards += `<g filter="url(#ds)"><rect class="cd" style="animation-delay:${dl}s" x="250" y="${y}" width="200" height="52" rx="14" fill="#fff" stroke="#D9DDE2" stroke-width="1.4"/></g><text x="268" y="${c+5}" font-size="14" fill="#6B7580">${l}</text><rect x="${438-w}" y="${c-12}" width="${w}" height="24" rx="12" fill="#E3F4E7"/><text x="${438-w/2}" y="${c+4}" font-size="12" font-weight="500" text-anchor="middle" fill="#1E6B3A">${t}</text>`;
+ });
+ let stu = '';
+ for (let i = 0; i < 14; i++) { const y = 172 + (i - 3) * 70; stu += `<rect x="995" y="${y}" width="180" height="56" rx="14" fill="#fff" stroke="#D9DDE2" stroke-width="1.4"/><text x="1013" y="${y+33}" font-size="14" fill="#6B7580">PC ${i % 6 + 1}</text><rect x="1099" y="${y+16}" width="64" height="24" rx="12" fill="#E3F4E7"/><text x="1131" y="${y+32}" font-size="12" font-weight="500" text-anchor="middle" fill="#1E6B3A">En vivo</text>`; }
+ const cap = (x, t) => `<text class="mono" x="${x}" y="388" font-size="11" letter-spacing=".5" text-anchor="middle" fill="#6B7580">${t}</text>`;
+ svg.innerHTML = `<defs>
+ <linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E649A"/><stop offset="1" stop-color="#08454C"/></linearGradient>
+ <linearGradient id="sh" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <mask id="mk" maskUnits="userSpaceOnUse" x="980" y="0" width="210" height="400"><rect x="980" width="210" height="400" fill="url(#fd)"/></mask>
+ <filter id="ds" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#344F73" flood-opacity=".13"/></filter></defs>
+ ${paths}${cards}
+ ${layer(530, 115, 'Captura', ['Pantalla', 'Audio', 'Video'])}${layer(585, 125, 'Envío', ['Red local', 'Sincroniza', 'Cifrado'])}
+ <g transform="matrix(.87 -.5 0 1 640 140)"><rect x="-9" y="3" width="130" height="170" rx="16" fill="#1D3552"/><g filter="url(#ds)"><rect width="130" height="170" rx="16" fill="url(#tg)"/></g><rect width="130" height="170" rx="16" fill="url(#sh)"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path class="wv" style="animation-delay:.6s" d="M48 64A48 48 0 0 1 96 112"/><path class="wv" style="animation-delay:.3s" d="M48 84A28 28 0 0 1 76 112"/></g><circle cx="48" cy="112" r="8" fill="#fff"/></g>
+ <path class="base" d="M753 200H995"/><path class="fl s3" pathLength="100" d="M753 200H995"/><circle cx="762" cy="200" r="4" fill="#344F73"/>
+ ${pill(20, 'Profesor', '#FF6F7D', 0)}${pill(820, 'Alumnos', '#2E9B5F', 1.2)}
+ <g mask="url(#mk)"><g class="sc">${stu}</g></g>
+ <rect x="991" y="168" width="188" height="64" rx="16" fill="none" stroke="#344F73" stroke-width="1.6"/>
+ ${cap(85, 'PROFESOR')}${cap(350, 'PANTALLAS TRANSMITIDAS')}${cap(650, 'RED LOCAL AULA TECH')}${cap(1085, '6 ALUMNOS')}`;
+ if (!('IntersectionObserver' in window)) { el.classList.add('in', 'live'); return; }
+ new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) el.classList.add('in'); el.classList.toggle('live', e.isIntersecting); }), { threshold: 0.15 }).observe(el);
+})();
+</script>
+</body>
+</html>

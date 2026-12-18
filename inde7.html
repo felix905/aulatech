@@ -1,0 +1,1653 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Aula Tech — Servicio de aula conectada móvil</title>
+    <meta
+      name="description"
+      content="Llevamos un sistema de aula conectada móvil con equipos preparados para que el profesor comparta sus explicaciones y los alumnos sigan la clase desde sus puestos."
+    />
+    <meta property="og:title" content="Aula Tech — Servicio de aula conectada móvil" />
+    <meta
+      property="og:description"
+      content="Llevamos un sistema de aula conectada móvil con equipos preparados para que el profesor comparta sus explicaciones y los alumnos sigan la clase desde sus puestos."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Tipografías editoriales: Plus Jakarta Sans (Display) + DM Sans (Cuerpo) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@100;200;500;600;700;800&display=swap"
+  rel="stylesheet"
+/>
+
+    <!-- Tabler Icons vía CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"
+    />
+
+    <!-- Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            },
+            colors: {
+              navy: '#495B6B',
+              cyanTech: '#68D6E8',
+              mintAccent: '#70D8A0',
+            },
+          },
+        },
+      };
+    </script>
+  
+<style>
+/* ===== Texto "escrito por teclado" dentro de la card de la gráfica ===== */
+.cp-type{font-family:'JetBrains Mono',ui-monospace,monospace;--tc:#FF6F7D}
+.cp-type-label{display:flex;align-items:center;gap:8px;min-height:26px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.15;color:#495B6B}
+.cp-type-label::before{content:"";flex:none;width:11px;height:11px;border-radius:0;background:var(--tc)}
+.cp-type-body{margin-top:6px;min-height:3.1em;font-size:14px;line-height:1.5;color:#495B6B}
+.cp-caret{display:inline-block;width:8px;height:15px;margin-left:2px;vertical-align:-3px;background:#495B6B;animation:cpblink 1s steps(1) infinite}
+@keyframes cpblink{50%{opacity:0}}
+@media (min-width:768px){.cp-type-body{font-size:15px}.cp-type-label{font-size:21px}}
+@media (prefers-reduced-motion:reduce){.cp-caret{animation:none}}
+/* ===== HERO: palabra final rotativa ===== */
+.rot-line{display:block;margin-top:.3em}
+.rot-word{display:inline-block;white-space:nowrap;min-width:.1em}
+.rot-caret{display:inline-block;width:.06em;height:.82em;margin-left:.05em;vertical-align:-.06em;background:#495B6B;animation:rotBlink 1s steps(1) infinite}
+@keyframes rotBlink{50%{opacity:0}}
+
+/* Móvil: la palabra rotativa comparte línea con "Lista para" (título más bajo) */
+.rot-line{white-space:nowrap}
+@media (max-width:639px){
+  .rot-line{margin-top:.4em}
+  #header-cta{padding:.55rem .85rem!important;font-size:13px;gap:.35rem}
+  #header-cta i{font-size:1rem}
+  #header-shell{gap:.5rem}
+}
+
+@media (prefers-reduced-motion:reduce){.rot-caret{animation:none}}
+</style>
+<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__rvReady)document.documentElement.classList.remove("js")},5000);</script>
+
+<style>
+/* ===== v9: aparición al hacer scroll ===== */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--rv-d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ===== v9: diagrama de conexión ===== */
+#conexion .pulse{fill:none;stroke:#68D6E8;stroke-width:3;stroke-linecap:round;stroke-dasharray:10 26;animation:flow 1.4s linear infinite;animation-play-state:paused}
+#conexion .bar{opacity:.12;animation:screenOn 5s ease-in-out infinite;animation-delay:calc(var(--i,0) * .28s);animation-play-state:paused}
+#conexion g[style] .bar{animation-delay:calc(var(--i,0) * .28s)}
+#conexion.live .pulse,#conexion.live .bar{animation-play-state:running}
+@keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-36}}
+@keyframes screenOn{0%,10%{opacity:.12}28%,82%{opacity:1}100%{opacity:.12}}
+
+@media (prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none;transition:none}
+  #conexion .pulse{animation:none;stroke-dasharray:none;opacity:.6}
+  #conexion .bar{animation:none;opacity:1}
+}
+</style>
+
+<style>
+/* ===== Conexiones: esquinas rectas, línea punteada y cruz (+) en cada vértice ===== */
+.cx{--cx-i:12px;--cx-c:rgba(73,91,107,.5);--cx-p:#495B6B;position:relative;border-radius:0!important;border-color:transparent!important}
+.cx-t{--cx-i:8px}
+.cx-dark{--cx-c:rgba(255,255,255,.55);--cx-p:#fff}
+.cx-sq{border-radius:0!important}
+.cx::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:
+    /* cruces en las cuatro esquinas */
+    linear-gradient(var(--cx-p),var(--cx-p)) left calc(var(--cx-i) - 5px) top calc(var(--cx-i) - .5px)/11px 2px no-repeat,
+    linear-gradient(var(--cx-p),var(--cx-p)) left calc(var(--cx-i) - .5px) top calc(var(--cx-i) - 5px)/2px 11px no-repeat,
+    linear-gradient(var(--cx-p),var(--cx-p)) right calc(var(--cx-i) - 5px) top calc(var(--cx-i) - .5px)/11px 2px no-repeat,
+    linear-gradient(var(--cx-p),var(--cx-p)) right calc(var(--cx-i) - .5px) top calc(var(--cx-i) - 5px)/2px 11px no-repeat,
+    linear-gradient(var(--cx-p),var(--cx-p)) left calc(var(--cx-i) - 5px) bottom calc(var(--cx-i) - .5px)/11px 2px no-repeat,
+    linear-gradient(var(--cx-p),var(--cx-p)) left calc(var(--cx-i) - .5px) bottom calc(var(--cx-i) - 5px)/2px 11px no-repeat,
+    linear-gradient(var(--cx-p),var(--cx-p)) right calc(var(--cx-i) - 5px) bottom calc(var(--cx-i) - .5px)/11px 2px no-repeat,
+    linear-gradient(var(--cx-p),var(--cx-p)) right calc(var(--cx-i) - .5px) bottom calc(var(--cx-i) - 5px)/2px 11px no-repeat,
+    /* líneas punteadas que cruzan toda la tarjeta */
+    linear-gradient(90deg,var(--cx-c) 2px,transparent 0) left 0 top var(--cx-i)/6px 1px repeat-x,
+    linear-gradient(90deg,var(--cx-c) 2px,transparent 0) left 0 bottom var(--cx-i)/6px 1px repeat-x,
+    linear-gradient(180deg,var(--cx-c) 2px,transparent 0) left var(--cx-i) top 0/1px 6px repeat-y,
+    linear-gradient(180deg,var(--cx-c) 2px,transparent 0) right var(--cx-i) top 0/1px 6px repeat-y}
+@media (min-width:640px){.cx{--cx-i:14px}.cx-t{--cx-i:10px}}
+</style>
+
+<style>
+/* ===== Cuadrícula continua: módulos pegados que comparten líneas, cruces en cada cruce ===== */
+:root{--cx-c:rgba(73,91,107,.55);--cx-p:#495B6B}
+main{position:relative;--gp:16px}
+@media(min-width:640px){main{--gp:24px}}
+@media(min-width:1024px){main{--gp:32px}}
+/* línea punteada entre secciones, de borde a borde */
+.gs{position:relative;border-top:1px dotted var(--cx-c)}
+.gl{border-top:1px dotted var(--cx-c)}
+/* grupo de módulos pegados: el contenedor cierra derecha y abajo y pone las cruces exteriores */
+.cxg{position:relative;border-right:1px dotted var(--cx-c);border-bottom:1px dotted var(--cx-c)}
+.cxg-s{border:0}
+.cxg::before{content:"";position:absolute;inset:-6px;pointer-events:none;z-index:4;
+  background:
+    linear-gradient(var(--cx-p),var(--cx-p)) left 0 top 5px/12px 2px no-repeat,linear-gradient(var(--cx-p),var(--cx-p)) left 5px top 0/2px 12px no-repeat,
+    linear-gradient(var(--cx-p),var(--cx-p)) right 0 top 5px/12px 2px no-repeat,linear-gradient(var(--cx-p),var(--cx-p)) right 5px top 0/2px 12px no-repeat,
+    linear-gradient(var(--cx-p),var(--cx-p)) left 0 bottom 5px/12px 2px no-repeat,linear-gradient(var(--cx-p),var(--cx-p)) left 5px bottom 0/2px 12px no-repeat,
+    linear-gradient(var(--cx-p),var(--cx-p)) right 0 bottom 5px/12px 2px no-repeat,linear-gradient(var(--cx-p),var(--cx-p)) right 5px bottom 0/2px 12px no-repeat}
+/* módulo: conserva su color, esquinas rectas, líneas arriba e izquierda y cuartos de cruz en sus vértices */
+.cxc{position:relative;border-radius:0!important;border-top:1px dotted var(--cx-c);border-left:1px dotted var(--cx-c)}
+.cxc::before{content:"";position:absolute;inset:-1px;pointer-events:none;z-index:3;
+  background:
+    linear-gradient(var(--cx-p),var(--cx-p)) left -5px top -1px/11px 2px no-repeat,linear-gradient(var(--cx-p),var(--cx-p)) left -1px top -5px/2px 11px no-repeat,
+    linear-gradient(var(--cx-p),var(--cx-p)) right -5px top -1px/11px 2px no-repeat,linear-gradient(var(--cx-p),var(--cx-p)) right -1px top -5px/2px 11px no-repeat,
+    linear-gradient(var(--cx-p),var(--cx-p)) left -5px bottom -1px/11px 2px no-repeat,linear-gradient(var(--cx-p),var(--cx-p)) left -1px bottom -5px/2px 11px no-repeat,
+    linear-gradient(var(--cx-p),var(--cx-p)) right -5px bottom -1px/11px 2px no-repeat,linear-gradient(var(--cx-p),var(--cx-p)) right -1px bottom -5px/2px 11px no-repeat}
+#price-carousel>.cxc{border-bottom:1px dotted var(--cx-c)}
+#price-carousel>.cxc:last-child{border-right:1px dotted var(--cx-c)}
+</style>
+
+
+
+
+
+<style>
+/* ===== Hero: mosaico de formas que se abren y se cierran, con iconos de tecnología y educación ===== */
+.mz{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px dotted var(--cx-c);border-left:1px dotted var(--cx-c)}
+.mz>:nth-child(n+19){display:none}
+@media(min-width:640px){.mz{grid-template-columns:repeat(8,1fr)}.mz>:nth-child(n+19){display:block}.mz>:nth-child(n+25){display:none}}
+@media(min-width:1024px){.mz{grid-template-columns:repeat(10,1fr)}.mz>:nth-child(n+25){display:block}}
+.mt,.mt-e{display:block;aspect-ratio:1}
+.mt{background:var(--c);animation:var(--k) var(--t,7s) cubic-bezier(.65,0,.35,1) var(--d,0s) infinite}
+.k-t{--k:mwt}.k-r{--k:mwr}.k-b{--k:mwb}.k-l{--k:mwl}
+@keyframes mwt{0%,4%{clip-path:inset(0 0 100% 0)}18%,72%{clip-path:inset(0)}86%,100%{clip-path:inset(0 0 100% 0)}}
+@keyframes mwr{0%,4%{clip-path:inset(0 0 0 100%)}18%,72%{clip-path:inset(0)}86%,100%{clip-path:inset(0 0 0 100%)}}
+@keyframes mwb{0%,4%{clip-path:inset(100% 0 0 0)}18%,72%{clip-path:inset(0)}86%,100%{clip-path:inset(100% 0 0 0)}}
+@keyframes mwl{0%,4%{clip-path:inset(0 100% 0 0)}18%,72%{clip-path:inset(0)}86%,100%{clip-path:inset(0 100% 0 0)}}
+.s-ic{display:grid;place-items:center;color:#495B6B;font-size:clamp(20px,3.6vw,44px)}
+.mz-lab{display:flex;justify-content:space-between;padding:12px 0;font:500 11px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#6A7A7C}
+@media(prefers-reduced-motion:reduce){.mt{animation:none;clip-path:none}}
+</style>
+
+<style>
+/* ===== Hero: encabezado tipo especificación, con guías verticales punteadas ===== */
+.hero-eyebrow{font:500 11px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#6A7A7C;margin:0 0 22px}
+.hero-g{position:relative}
+.hero-g::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(73,91,107,.22) 0 1px,transparent 1px calc(100% / 6));
+  -webkit-mask-image:repeating-linear-gradient(180deg,#000 0 6px,transparent 6px 12px);mask-image:repeating-linear-gradient(180deg,#000 0 6px,transparent 6px 12px)}
+@media(min-width:1024px){.hero-g::before{background:repeating-linear-gradient(90deg,rgba(73,91,107,.22) 0 1px,transparent 1px calc(100% / 12))}}
+</style>
+</head>
+
+  <body class="bg-[#F7F6F4] text-[#495B6B] font-sans antialiased selection:bg-[#68D6E8]/40 selection:text-[#495B6B] overflow-x-hidden pb-28 md:pb-0">
+    <!-- =================================================================== -->
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR (3 ZONAS)                              -->
+    <!-- =================================================================== -->
+   
+
+<!-- HEADER AULA TECH — EXPANDIDO / COMPACTO -->
+<header
+  id="site-header"
+  class="sticky top-0 z-50 px-4 pt-3 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-6"
+>
+  <div
+    id="header-shell"
+    class="mx-auto flex w-full max-w-screen-2xl items-center justify-between gap-4 rounded-2xl border border-transparent px-2 py-2 transition-all sm:py-6 duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-4"
+  >
+
+    <!-- Logo -->
+    <a href="#inicio" class="flex shrink-0 items-center">
+       <img
+          src="assets/images/logo_aula_tech.svg"
+          alt="Aula Tech"
+          width="152"
+          height="57"
+          class="h-auto w-28 sm:w-32 md:w-[140px]"
+        />
+    </a>
+
+    <!-- Navegación -->
+    <nav
+      id="header-nav"
+      class="hidden items-center gap-7 transition-all duration-500 md:flex"
+    >
+      <a href="#concepto" class="text-md font-medium text-[#6A7A7C] transition hover:text-[#495B6B]">
+        Concepto
+      </a>
+
+      <a href="#el-kit" class="text-md font-medium text-[#6A7A7C] transition hover:text-[#495B6B]">
+       El kit
+      </a>
+
+   
+      <a href="#para-quien" class="text-md font-medium text-[#6A7A7C] transition hover:text-[#495B6B]">
+        Para quién es
+      </a>
+
+      <a href="#preguntas" class="text-md font-medium text-[#6A7A7C] transition hover:text-[#495B6B]">
+        Preguntas
+      </a>
+    </nav>
+
+    <!-- CTA -->
+    <a
+      id="header-cta"
+      href="#solicitar"
+      class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#495B6B] px-5 py-3 text-sm font-semibold text-white transition-all duration-500 hover:bg-[#6A7A7C]"
+    >
+      <span>Solicitar<span class="hidden sm:inline"> información</span></span>
+      <i class="ti ti-arrow-up-right text-lg" aria-hidden="true"></i>
+    </a>
+
+  </div>
+</header>
+
+
+
+    <main>
+      <!-- ================================================================= -->
+      <!-- SECCIÓN 01 — HERO PRINCIPAL                                       -->
+      <!-- Copy centrado en la parte superior + imagen panorámica debajo     -->
+      <!-- ================================================================= -->
+      <section id="inicio" class="pt-3 pb-12 sm:pt-14 lg:pt-16 lg:pb-20">
+        <div class="mx-auto max-w-none px-4 sm:px-6 lg:px-8 text-left">
+        <div class="hero-g grid gap-10 lg:grid-cols-[1fr_minmax(260px,23%)] lg:gap-0">
+          <div class="relative z-[1] pt-2 lg:pr-10">
+            <p class="hero-eyebrow">§ 00 — Aula Tech</p>
+            <h1 class="max-w-5xl font-display text-[2.6rem] sm:text-6xl lg:text-[5.75rem] font-medium tracking-[-0.05em] text-[#495B6B] leading-[1.08] [text-wrap:balance]">
+            <span class="sr-only">Tecnología que llega a tu aula. Lista para enseñar, conectar, compartir, explicar y aprender.</span>
+            <span aria-hidden="true">
+              <span class="max-sm:font-medium">Tecnología que llega a tu aula.</span>
+              <span class="rot-line">
+                <span class="rot-lead">Lista para</span>
+                <span class="rot-word" id="rotWord"><span id="rotText"></span><i class="rot-caret"></i></span><span class="rot-dot">.</span>
+              </span>
+            </span>
+          </h1>
+            <h2 class="mt-6 font-display text-2xl font-medium leading-[1.1] tracking-[-0.04em] text-[#495B6B] sm:mt-8 sm:text-4xl lg:text-5xl [text-wrap:balance]">Equipos preparados. Una clase conectada.</h2>
+          </div>
+          <aside class="relative z-[1] lg:border-l lg:border-[#495B6B]/25 lg:pl-6 lg:pt-16">
+            <p class="hero-eyebrow">Resumen</p>
+            <p class="mt-3 max-w-sm text-sm leading-relaxed text-[#495B6B] sm:text-[15px]">Aula Tech lleva a tu aula un kit con 6 equipos para alumnos, la laptop del profesor y el videobeam, conectados por una red local para compartir la pantalla de la clase.</p>
+          </aside>
+        </div>
+        <div class="mz-wrap mt-12 lg:mt-16" aria-hidden="true">
+          <div class="mz-lab"><span>Equipos</span><span>Red local</span></div>
+          <div class="cxg"><div class="mz"><i class="mt k-t" style="--c:#70D8A0;--t:6.0s;--d:-0.0s"></i><i class="mt k-l" style="--c:#A9B9C9;--t:7.6s;--d:-5.8s"></i><i class="mt k-b" style="--c:#F3E6A0;--t:9.2s;--d:-4.9s"></i><i class="mt s-ic k-r" style="--c:#C9C9F0;--t:6.8s;--d:-2.0s"><b class="ti ti-device-laptop"></b></i><i class="mt k-t" style="--c:#EA98CA;--t:8.4s;--d:-0.5s"></i><i class="mt k-l" style="--c:#BFE9F3;--t:6.0s;--d:-4.9s"></i><i class="mt-e"></i><i class="mt k-r" style="--c:#A9B9C9;--t:9.2s;--d:-3.2s"></i><i class="mt s-ic k-t" style="--c:#F3E6A0;--t:6.8s;--d:-0.8s"><b class="ti ti-school"></b></i><i class="mt k-l" style="--c:#C9C9F0;--t:8.4s;--d:-7.4s"></i><i class="mt k-l" style="--c:#F3E6A0;--t:6.0s;--d:-3.9s"></i><i class="mt k-b" style="--c:#C9C9F0;--t:7.6s;--d:-3.1s"></i><i class="mt s-ic k-r" style="--c:#EA98CA;--t:9.2s;--d:-1.6s"><b class="ti ti-wifi"></b></i><i class="mt k-t" style="--c:#BFE9F3;--t:6.8s;--d:-6.4s"></i><i class="mt k-l" style="--c:#70D8A0;--t:8.4s;--d:-5.9s"></i><i class="mt s-ic k-b" style="--c:#A9B9C9;--t:6.0s;--d:-2.8s"><b class="ti ti-book-2"></b></i><i class="mt k-r" style="--c:#F3E6A0;--t:7.6s;--d:-1.8s"></i><i class="mt-e"></i><i class="mt k-l" style="--c:#EA98CA;--t:6.8s;--d:-5.2s"></i><i class="mt k-b" style="--c:#BFE9F3;--t:8.4s;--d:-4.4s"></i><i class="mt k-b" style="--c:#EA98CA;--t:6.0s;--d:-1.8s"></i><i class="mt s-ic k-r" style="--c:#BFE9F3;--t:7.6s;--d:-0.4s"><b class="ti ti-device-mobile"></b></i><i class="mt k-t" style="--c:#70D8A0;--t:9.2s;--d:-7.6s"></i><i class="mt k-l" style="--c:#A9B9C9;--t:6.8s;--d:-4.0s"></i><i class="mt-e"></i><i class="mt k-r" style="--c:#C9C9F0;--t:6.0s;--d:-0.7s"></i><i class="mt s-ic k-t" style="--c:#EA98CA;--t:7.6s;--d:-6.7s"><b class="ti ti-pencil"></b></i><i class="mt k-l" style="--c:#BFE9F3;--t:9.2s;--d:-6.0s"></i><i class="mt k-b" style="--c:#70D8A0;--t:6.8s;--d:-2.8s"></i><i class="mt k-r" style="--c:#A9B9C9;--t:8.4s;--d:-1.5s"></i></div></div>
+          <div class="mz-lab"><span>Tecnología</span><span>Educación</span></div>
+        </div>
+        </div>
+
+     
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SECCIÓN — CÓMO FUNCIONA (flujo de la herramienta)                 -->
+      <!-- ================================================================= -->
+      <section id="como-funciona" class="gs scroll-mt-8 py-16 lg:py-24">
+        <div class="mx-auto max-w-none px-4 sm:px-6 lg:px-8">
+          <div class="cxg grid grid-cols-1 gap-0 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="cxc p-6 sm:col-span-2 lg:col-span-4 lg:p-10">
+              <p class="mb-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6A7A7C] sm:text-sm">CÓMO FUNCIONA</p>
+              <h2 class="max-w-3xl font-display text-3xl font-medium leading-[1.1] tracking-tight text-[#495B6B] sm:text-4xl lg:text-5xl [text-wrap:balance]">Del kit a tu clase, en cuatro pasos.</h2>
+            </div>
+            <article class="cxc bg-[#E7E7FB] p-6 lg:p-8">
+              <div class="flex items-center justify-between"><span class="font-mono text-sm text-[#495B6B]">01</span><i class="ti ti-package text-3xl text-[#495B6B]" aria-hidden="true"></i></div>
+              <h3 class="mt-10 font-display text-xl font-semibold text-[#495B6B]">Llegamos con el kit</h3>
+              <p class="mt-3 leading-relaxed text-[#6A7A7C]">Llevamos 6 equipos para alumnos, la laptop del profesor y el videobeam, ya preparados.</p>
+            </article>
+            <article class="cxc bg-[#FDF7DA] p-6 lg:p-8">
+              <div class="flex items-center justify-between"><span class="font-mono text-sm text-[#495B6B]">02</span><i class="ti ti-wifi text-3xl text-[#495B6B]" aria-hidden="true"></i></div>
+              <h3 class="mt-10 font-display text-xl font-semibold text-[#495B6B]">Armamos la red del aula</h3>
+              <p class="mt-3 leading-relaxed text-[#6A7A7C]">Los equipos se conectan entre sí con una red local de Aula Tech. No necesita Internet para compartir pantalla.</p>
+            </article>
+            <article class="cxc bg-[#DEF6FA] p-6 lg:p-8">
+              <div class="flex items-center justify-between"><span class="font-mono text-sm text-[#495B6B]">03</span><i class="ti ti-presentation text-3xl text-[#495B6B]" aria-hidden="true"></i></div>
+              <h3 class="mt-10 font-display text-xl font-semibold text-[#495B6B]">El profesor comparte</h3>
+              <p class="mt-3 leading-relaxed text-[#6A7A7C]">Desde el computador o desde el teléfono, el profesor muestra su explicación.</p>
+            </article>
+            <article class="cxc bg-[#FAE8F3] p-6 lg:p-8">
+              <div class="flex items-center justify-between"><span class="font-mono text-sm text-[#495B6B]">04</span><i class="ti ti-school text-3xl text-[#495B6B]" aria-hidden="true"></i></div>
+              <h3 class="mt-10 font-display text-xl font-semibold text-[#495B6B]">Los alumnos la ven</h3>
+              <p class="mt-3 leading-relaxed text-[#6A7A7C]">Cada alumno sigue la clase en su equipo, sin descargar ni instalar nada.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+
+
+ 
+<!-- ================================================================= -->
+<!-- SECCIÓN 01 — EL CONCEPTO                                          -->
+<!-- ================================================================= -->
+
+
+<style>
+:root{--pg:#F5F7FB;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--pg);font-family:Inter,system-ui,sans-serif}
+#concepto svg text{font-family:Inter,system-ui,sans-serif}
+#concepto .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+/* Conexiones animadas: un pulso viaja de etapa en etapa (ciclo de 4.8 s) */
+#concepto .base{fill:none;stroke:#B8C6D8;stroke-width:1.6;stroke-opacity:.45;stroke-dasharray:100;stroke-dashoffset:100}
+.cp-track{height:440vh}.cp-stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center}
+@media (prefers-reduced-motion:reduce){.cp-track{height:auto}.cp-stick{position:static;height:auto}}
+#concepto .ol{stroke-dasharray:100;stroke-dashoffset:100}
+#concepto .fl{visibility:hidden}#concepto.done .fl{visibility:visible}
+#concepto .b1{stroke:#68D6E8}#concepto .b2{stroke:#9290ED}#concepto .b3{stroke:#F5DB58}#concepto .b4{stroke:#70D8A0}
+#concepto .fl{fill:none;stroke:#495B6B;stroke-width:3;stroke-linecap:round;stroke-dasharray:12 88;opacity:0;animation:4.8s linear infinite paused}
+#concepto .s1{animation-name:f1;stroke:#68D6E8}#concepto .s2{animation-name:f2;stroke:#9290ED}#concepto .s3{animation-name:f3;stroke:#F5DB58}#concepto .s4{animation-name:f4;stroke:#70D8A0}
+#concepto .k0{stroke:#68D6E8}#concepto .k1{stroke:#9290ED}#concepto .k2{stroke:#EA98CA}#concepto .k3{stroke:#F5DB58}#concepto .k4{stroke:#70D8A0}
+@keyframes f1{0%{stroke-dashoffset:12;opacity:1}30%{stroke-dashoffset:-88;opacity:1}31%,100%{stroke-dashoffset:-88;opacity:0}}
+@keyframes f2{0%,30%{stroke-dashoffset:12;opacity:0}31%{opacity:1}60%{stroke-dashoffset:-88;opacity:1}61%,100%{stroke-dashoffset:-88;opacity:0}}
+@keyframes f3{0%,60%{stroke-dashoffset:12;opacity:0}61%{opacity:1}73%{stroke-dashoffset:-88;opacity:1}74%,100%{stroke-dashoffset:-88;opacity:0}}
+@keyframes f4{0%,74%{stroke-dashoffset:12;opacity:0}75%{opacity:1}92%{stroke-dashoffset:-88;opacity:1}93%,100%{stroke-dashoffset:-88;opacity:0}}
+#concepto .cd{animation:cdp 4.8s linear infinite paused}
+@keyframes cdp{0%,26%,42%,100%{stroke:#D5DEEA}33%{stroke:#495B6B}}
+#concepto .wv{animation:wv 2s ease-in-out infinite paused}
+@keyframes wv{0%,100%{opacity:.3}40%{opacity:1}}
+#concepto .ping{transform-box:fill-box;transform-origin:center;animation:pg 3s ease-out infinite paused}
+@keyframes pg{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(4.2);opacity:0}}
+#concepto .pc{animation:pcp 4.8s linear infinite paused}
+@keyframes pcp{0%,82%,98%,100%{stroke:#D5DEEA}90%{stroke:#495B6B}}
+#concepto .pv{transform-box:fill-box;transform-origin:left;animation:pv 4.8s linear infinite paused}
+@keyframes pv{0%{transform:scaleX(.04)}100%{transform:scaleX(1)}}
+#concepto .ping2{transform-box:fill-box;transform-origin:center;animation:pg2 3s ease-out infinite paused}
+@keyframes pg2{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(1.9);opacity:0}}
+#concepto.live .fl,#concepto.live .cd,#concepto.live .wv,#concepto.live .ping,#concepto.live .ping2,#concepto.live .pc,#concepto.live .pv{animation-play-state:running}
+#concepto .cp-n{transition:background-color .4s,color .4s,border-color .4s;transition-delay:calc(var(--n)*.45s + .3s)}
+#concepto.in .cp-n{background:#495B6B;color:#fff;border-color:#495B6B}
+.js #concepto .cp-copy,.js #concepto .cp-card{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.js #concepto .cp-card{transition-delay:.12s}
+.js #concepto.in .cp-copy,.js #concepto.in .cp-card{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#concepto .fl,#concepto .cd,#concepto .wv,#concepto .ping,#concepto .ping2,#concepto .pc,#concepto .pv{animation:none}#concepto .cp-n{transition:none}.js #concepto .cp-copy,.js #concepto .cp-card{opacity:1;transform:none;transition:none}}
+</style>
+
+
+
+
+
+
+
+<section id="concepto" class="gl scroll-mt-8 pt-12 lg:pt-20">
+<div class="cp-track"><div class="cp-stick">
+ <div class="mx-auto w-full max-w-none px-4 sm:px-6 lg:px-8">
+ <div class="cp-copy mb-4 grid gap-2 sm:mb-6 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-10">
+  <div>
+   <h2 class="font-display text-2xl font-medium leading-[1.1] tracking-tight text-[#495B6B] sm:text-3xl lg:text-4xl [text-wrap:balance]">Así viaja tu clase, del profesor al aula.</h2>
+   <p class="mt-2 max-w-3xl text-sm leading-relaxed text-[#6A7A7C] sm:text-base">La pantalla sale de la laptop o del teléfono del profesor, pasa por la red local de Aula Tech y llega al mismo tiempo a los 6 equipos de los alumnos.</p>
+  </div>
+  <p class="hidden text-sm text-[#6A7A7C] lg:block">Desplázate para seguir el recorrido.</p>
+ </div>
+
+   <article class="cx cx-t cp-card relative mt-0 min-w-0 overflow-x-auto rounded-3xl border border-white/60 bg-white/80 p-4 backdrop-blur-sm sm:p-6 rv in">
+    <div class="cp-type mb-3 min-h-[6.4rem] md:absolute md:left-6 md:top-5 md:z-10 md:mb-0 md:min-h-0 md:max-w-[310px]" aria-hidden="true">
+      <div class="cp-type-label" id="cpTypeLabel"></div>
+      <p class="cp-type-body"><span id="cpTypeBody"></span><i class="cp-caret"></i></p>
+    </div>
+    <p class="sr-only">Equipo docente: la laptop del profesor inicia y controla la clase. Computador o celular: se comparte desde la laptop o el teléfono Android. Sistema Aula Tech: una red local y cerrada conecta todo el aula. Equipos de alumnos: 6 PC reciben la clase en vivo.</p>
+
+    <svg id="flowV" style="max-height:calc(100svh - 27rem)" class="mx-auto block h-auto w-full max-w-[400px] md:hidden" viewBox="0 0 360 724" role="img" aria-label="La pantalla del profesor, desde un computador o un celular, viaja por el sistema de Aula Tech y llega al mismo tiempo a las 6 PC de los alumnos"></svg>
+      <svg id="flow" class="mx-auto hidden h-auto w-full min-w-[900px] md:block" viewBox="0 0 1190 400" role="img" aria-label="La pantalla del profesor, desde un computador o un celular, viaja por el sistema de Aula Tech y llega al mismo tiempo a las 6 PC de los alumnos"></svg>
+   </article>
+
+ 
+ </div>
+</div></div>
+</section>
+
+<script>
+(() => {
+ const el = document.getElementById('concepto'), svg = document.getElementById('flow');
+ document.documentElement.classList.add('js');
+ const IC = {
+  laptop: '<path d="M3 19h18"/><path d="M5 6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6z"/>',
+  desk: '<path d="M3 5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5z"/><path d="M7 20h10M9 16v4M15 16v4"/>',
+  mob: '<path d="M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5z"/><path d="M11 4h2M12 17v.01"/>',
+  user: '<path d="M8 7a4 4 0 1 0 8 0 4 4 0 0 0-8 0M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>',
+  users: '<path d="M5 7a4 4 0 1 0 8 0 4 4 0 0 0-8 0M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/>'
+ };
+ const ico = (n, x, y, sz) => `<g transform="translate(${x} ${y}) scale(${sz / 24})" fill="none" stroke="#495B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n].replace(/<path /g, '<path class="ol" pathLength="100" ')}</g>`;
+
+ const f3 = n => (+n).toFixed(3);
+ const A = (s0, e0, k, h, o = 'center') => `<g data-a="${f3(s0)},${f3(e0)},${k}" style="transform-box:fill-box;transform-origin:${o}">${h}</g>`;
+ const frame = (x, y, w, h, rx, b0, d, cls = '') => A(b0 + d * .35, b0 + d * .85, 'n', `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="0" fill="#fff"/>`) + A(b0, b0 + d * .75, 'o', `<rect class="ol ${cls}" pathLength="100" x="${x}" y="${y}" width="${w}" height="${h}" rx="0" fill="none" stroke="#D5DEEA" stroke-width="1.4"/>`);
+ const cap = (x, t) => `<text class="mono" x="${x}" y="388" font-size="11" letter-spacing=".5" text-anchor="middle" fill="#6A7A7C">${t}</text>`;
+ // Tarjeta cuadrada (Profesor / Alumnos), se arma por partes
+ const sqA = (cx, y, label, dot, tint, ic, d0, b0) => frame(cx - 48, y, 96, 96, 12, b0, .06)
+  + A(b0 + .04, b0 + .085, 'p', `<circle cx="${cx}" cy="${y+36}" r="22" fill="${tint}"/>`)
+  + A(b0 + .08, b0 + .1, 'n', `<circle class="ping2" style="animation-delay:${d0}s" cx="${cx}" cy="${y+36}" r="22" fill="none" stroke="${dot}" stroke-width="1.5"/>`)
+  + A(b0 + .06, b0 + .11, 'o', ico(ic, cx - 9, y + 27, 18))
+  + A(b0 + .085, b0 + .13, 't', `<text x="${cx}" y="${y+80}" font-size="13" font-weight="500" text-anchor="middle" fill="#495B6B">${label}</text>`);
+ const sqVA = (cx, y, label, dot, tint, ic, d0, b0) => frame(cx - 38, y, 76, 76, 16, b0, .06)
+  + A(b0 + .04, b0 + .085, 'p', `<circle cx="${cx}" cy="${y+28}" r="18" fill="${tint}"/>`)
+  + A(b0 + .08, b0 + .1, 'n', `<circle class="ping2" style="animation-delay:${d0}s" cx="${cx}" cy="${y+28}" r="18" fill="none" stroke="${dot}" stroke-width="1.5"/>`)
+  + A(b0 + .06, b0 + .11, 'o', ico(ic, cx - 7, y + 21, 14))
+  + A(b0 + .085, b0 + .13, 't', `<text x="${cx}" y="${y+64}" font-size="11" font-weight="500" text-anchor="middle" fill="#495B6B">${label}</text>`);
+ // Tarjeta técnica (Computador / Celular)
+ const techA = (x, y, w, h, tile, tx, l, ic, fs, b0) => { const c = y + h / 2; return frame(x, y, w, h, 14, b0, .05, 'cd')
+  + A(b0 + .03, b0 + .06, 'p', `<rect x="${x+tile.dx}" y="${c-tile.s/2}" width="${tile.s}" height="${tile.s}" rx="0" fill="#EBEFF5"/>`)
+  + A(b0 + .04, b0 + .075, 'o', ico(ic, x + tile.dx + (tile.s - tile.i) / 2, c - tile.i / 2, tile.i))
+  + A(b0 + .055, b0 + .09, 't', `<text x="${x+tx}" y="${c+5.5}" font-size="${fs}" font-weight="500" fill="#495B6B">${l}</text>`); };
+ // Capas isométricas (desktop)
+ const layerA = (tx, ty, b0) => A(b0, b0 + .08, 't', `<g transform="matrix(.87 -.5 0 1 ${tx} ${ty})"><rect width="130" height="170" rx="0" fill="#F3F6FA" stroke="#D5DEEA" stroke-width="1.5"/>${A(b0 + .04, b0 + .07, 'x', '<rect x="14" y="24" width="52" height="8" rx="0" fill="#D5DEEA"/>', 'left')}${[0, 1, 2].map(i => { const y = 72 + i * 30; return A(b0 + .05 + i * .012, b0 + .08 + i * .012, 'p', `<circle cx="20" cy="${y}" r="7" fill="#E1E8F0"/>`) + A(b0 + .06 + i * .012, b0 + .09 + i * .012, 'x', `<rect x="36" y="${y-4}" width="${[70, 54, 62][i]}" height="8" rx="0" fill="#E1E8F0"/>`, 'left'); }).join('')}</g>`);
+ const bigA = (b0) => A(b0, b0 + .08, 't', `<g transform="matrix(.87 -.5 0 1 640 140)"><rect width="130" height="170" rx="0" fill="#F3F6FA" stroke="#D5DEEA" stroke-width="1.5"/>`
+  + A(b0 + .05, b0 + .09, 'n', '<rect x="14" y="16" width="102" height="84" rx="0" fill="#E1E8F0"/>')
+  + A(b0 + .07, b0 + .13, 'p', '<circle cx="65" cy="58" r="20" fill="#495B6B"/><polygon points="59,48 59,68 76,58" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>')
+  + A(b0 + .12, b0 + .14, 'n', '<circle class="ping2" style="animation-delay:.4s" cx="65" cy="58" r="20" fill="none" stroke="#495B6B" stroke-width="1.6"/>')
+  + A(b0 + .10, b0 + .14, 'x', '<rect x="14" y="116" width="102" height="6" rx="0" fill="#D5DEEA"/>', 'left')
+  + A(b0 + .12, b0 + .18, 'x', '<rect class="pv" x="14" y="116" width="102" height="6" rx="0" fill="#495B6B"/>', 'left')
+  + A(b0 + .14, b0 + .18, 'x', '<rect x="14" y="136" width="70" height="8" rx="0" fill="#E1E8F0"/>', 'left')
+  + A(b0 + .16, b0 + .2, 'x', '<rect x="14" y="152" width="48" height="8" rx="0" fill="#E1E8F0"/>', 'left') + '</g>');
+ const T = [['Computador', 'desk'], ['Celular', 'mob']];
+ let pa = '', pb = '', cards = '', pcs = '';
+ T.forEach(([l, ic], i) => {
+  const y = 118 + i * 100, c = y + 32, a = `M150 200C200 200 200 ${c} 250 ${c}`, b = `M450 ${c}C495 ${c} 495 200 528 200`, dl = (i * .06).toFixed(2);
+  pa += A(.10 + i * .015, .24 + i * .015, 'l', `<path class="base b1" pathLength="100" d="${a}"/><path class="fl s1" pathLength="100" style="animation-delay:${dl}s" d="${a}"/>`);
+  pb += A(.30 + i * .015, .44 + i * .015, 'l', `<path class="base b2" pathLength="100" d="${b}"/><path class="fl s2" pathLength="100" style="animation-delay:${dl}s" d="${b}"/>`);
+  cards += techA(250, y, 200, 64, { s: 36, i: 24, dx: 16 }, 66, l, ic, 15, .20 + i * .035);
+ });
+ for (let i = 0; i < 6; i++) {
+  const y = 43 + i * 54, cy = y + 22, f = `M950 200C985 200 985 ${cy} 1010 ${cy}`, b0 = .82 + i * .02;
+  pcs += A(.80 + i * .02, .86 + i * .02, 'l', `<path class="base b4 k${i%5}" pathLength="100" d="${f}"/><path class="fl s4 k${i%5}" pathLength="100" d="${f}"/>`)
+   + frame(1010, y, 170, 44, 12, b0, .04, 'pc')
+   + A(b0 + .025, b0 + .045, 'o', ico('desk', 1024, cy - 10, 20))
+   + A(b0 + .03, b0 + .05, 't', `<text x="1054" y="${cy+5}" font-size="14" fill="#6A7A7C">PC ${i + 1}</text>`)
+   + A(b0 + .04, b0 + .065, 'x', `<rect x="1110" y="${cy-11}" width="60" height="22" rx="0" fill="#E3F4E7"/>`, 'left')
+   + A(b0 + .055, b0 + .07, 'n', `<text x="1140" y="${cy+4}" font-size="11" font-weight="500" text-anchor="middle" fill="#1E6B3A">En vivo</text>`);
+ }
+ svg.innerHTML = `${pa}${pb}${cards}${A(.30, .36, 'n', cap(350, 'COMPUTADOR O CELULAR'))}
+ ${layerA(530, 115, .44)}${layerA(585, 125, .47)}${bigA(.50)}${A(.62, .68, 'n', cap(650, 'SISTEMA AULA TECH'))}
+ ${A(.68, .74, 'l', '<path class="base b3" pathLength="100" d="M753 200H854"/><path class="fl s3" pathLength="100" d="M753 200H854"/>')}${A(.72, .76, 'p', '<circle cx="762" cy="200" r="4" fill="#F5DB58"/>')}
+ ${sqA(102, 152, 'Profesor', '#FF6F7D', '#FFE6E9', 'laptop', 0, 0)}${A(.1, .14, 'n', cap(102, 'PROFESOR'))}${sqA(902, 152, 'Alumnos', '#2E9B5F', '#E3F4E7', 'users', 1.2, .72)}
+ ${pcs}${A(.95, 1, 'n', cap(1095, '6 PC DE ALUMNOS'))}`;
+ const svgV = document.getElementById('flowV');
+ if (svgV) {
+  const layA = (x, y, b0) => A(b0, b0 + .08, 't', `<rect x="${x}" y="${y}" width="160" height="140" rx="0" fill="#F3F6FA" stroke="#D5DEEA" stroke-width="1.5"/>${A(b0 + .04, b0 + .07, 'x', `<rect x="${x+14}" y="${y+16}" width="56" height="8" rx="0" fill="#D5DEEA"/>`, 'left')}${[0, 1, 2].map(i => A(b0 + .05 + i * .012, b0 + .08 + i * .012, 'p', `<circle cx="${x+22}" cy="${y+54+i*28}" r="7" fill="#E1E8F0"/>`) + A(b0 + .06 + i * .012, b0 + .09 + i * .012, 'x', `<rect x="${x+38}" y="${y+50+i*28}" width="${[90, 70, 80][i]}" height="8" rx="0" fill="#E1E8F0"/>`, 'left')).join('')}`);
+  const bigV = (b0) => A(b0, b0 + .08, 't', '<rect x="100" y="292" width="160" height="140" rx="0" fill="#F3F6FA" stroke="#D5DEEA" stroke-width="1.5"/>'
+   + A(b0 + .05, b0 + .09, 'n', '<rect x="112" y="304" width="136" height="70" rx="0" fill="#E1E8F0"/>')
+   + A(b0 + .07, b0 + .13, 'p', '<circle cx="180" cy="339" r="18" fill="#495B6B"/><polygon points="174,330 174,348 190,339" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>')
+   + A(b0 + .12, b0 + .14, 'n', '<circle class="ping2" style="animation-delay:.4s" cx="180" cy="339" r="18" fill="none" stroke="#495B6B" stroke-width="1.6"/>')
+   + A(b0 + .10, b0 + .14, 'x', '<rect x="112" y="384" width="136" height="6" rx="0" fill="#D5DEEA"/>', 'left')
+   + A(b0 + .12, b0 + .18, 'x', '<rect class="pv" x="112" y="384" width="136" height="6" rx="0" fill="#495B6B"/>', 'left')
+   + A(b0 + .14, b0 + .18, 'x', '<rect x="112" y="404" width="96" height="8" rx="0" fill="#E1E8F0"/>', 'left')
+   + A(b0 + .16, b0 + .2, 'x', '<rect x="112" y="420" width="66" height="8" rx="0" fill="#E1E8F0"/>', 'left'));
+  const mt = (x, y, t, an) => `<text class="mono" x="${x}" y="${y}" font-size="10" letter-spacing=".5" text-anchor="${an}" fill="#6A7A7C">${t}</text>`;
+  let pa2 = '', pb2 = '', c2 = '', q2 = '';
+  T.forEach(([l, ic], i) => {
+   const x = 20 + i * 170, cx = x + 75, dl = (i * .06).toFixed(2), a = `M180 90C180 104 ${cx} 102 ${cx} 118`, b = `M${cx} 182C${cx} 226 180 226 180 272`;
+   pa2 += A(.10 + i * .015, .24 + i * .015, 'l', `<path class="base b1" pathLength="100" d="${a}"/><path class="fl s1" pathLength="100" style="animation-delay:${dl}s" d="${a}"/>`);
+   pb2 += A(.30 + i * .015, .44 + i * .015, 'l', `<path class="base b2" pathLength="100" d="${b}"/><path class="fl s2" pathLength="100" style="animation-delay:${dl}s" d="${b}"/>`);
+   c2 += techA(x, 118, 150, 64, { s: 34, i: 22, dx: 10 }, 54, l, ic, 14, .20 + i * .035);
+  });
+  for (let i = 0; i < 6; i++) {
+   const col = i % 2, x = col ? 198 : 10, y = 548 + Math.floor(i / 2) * 54, cy = y + 22, f = `M180 538V${cy}H${col ? 198 : 162}`, b0 = .82 + i * .02;
+   q2 += A(.80 + i * .02, .86 + i * .02, 'l', `<path class="base b4 k${i%5}" pathLength="100" d="${f}"/><path class="fl s4 k${i%5}" pathLength="100" d="${f}"/>`)
+    + frame(x, y, 152, 44, 12, b0, .04, 'pc')
+    + A(b0 + .025, b0 + .045, 'o', ico('desk', x + 12, cy - 9, 18))
+    + A(b0 + .03, b0 + .05, 't', `<text x="${x+38}" y="${cy+5}" font-size="14" fill="#6A7A7C">PC ${i + 1}</text>`)
+    + A(b0 + .04, b0 + .065, 'x', `<rect x="${x+94}" y="${cy-11}" width="50" height="22" rx="0" fill="#E3F4E7"/>`, 'left')
+    + A(b0 + .055, b0 + .07, 'n', `<text x="${x+119}" y="${cy+4}" font-size="11" font-weight="500" text-anchor="middle" fill="#1E6B3A">En vivo</text>`);
+  }
+  svgV.innerHTML = `${pa2}${pb2}${c2}
+ ${layA(88, 272, .44)}${layA(94, 282, .47)}${bigV(.50)}${A(.62, .68, 'n', mt(272, 360, 'SISTEMA', 'start') + mt(272, 373, 'AULA TECH', 'start'))}
+ ${A(.68, .74, 'l', '<path class="base b3" pathLength="100" d="M180 432V462"/><path class="fl s3" pathLength="100" d="M180 432V462"/>')}${A(.72, .76, 'p', '<circle cx="180" cy="441" r="4" fill="#F5DB58"/>')}
+ ${sqVA(180, 14, 'Profesor', '#FF6F7D', '#FFE6E9', 'laptop', 0, 0)}${sqVA(180, 462, 'Alumnos', '#2E9B5F', '#E3F4E7', 'users', 1.2, .72)}
+ ${q2}${A(.95, 1, 'n', mt(180, 718, '6 PC DE ALUMNOS', 'middle'))}`;
+ }
+
+ // Armado progresivo con el scroll: cada pieza se construye sola (contorno, ícono, texto, estado…)
+ const items = Array.from(el.querySelectorAll('[data-a]')).map(n => {
+  const [a0, b0, t] = n.getAttribute('data-a').split(',');
+  const sv = n.ownerSVGElement;
+  const it = { n, sv, s: +a0, e: +b0, t, vert: sv && sv.id === 'flowV', ol: null, bases: null, dots: null };
+  if (t === 'o') it.ol = Array.from(n.querySelectorAll('.ol'));
+  if (t === 'l') { it.bases = Array.from(n.querySelectorAll('.base')); it.dots = []; }
+  return it;
+ });
+ const track = el.querySelector('.cp-track');
+ const eo = x => 1 - Math.pow(1 - x, 3);
+ const eb = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+ const NS = 'http://www.w3.org/2000/svg';
+ function dotFor(it, path) {
+  let d = it.dots.find(o => o.path === path);
+  if (!d) { const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '4.5'); c.setAttribute('fill', getComputedStyle(path).stroke); c.style.pointerEvents = 'none'; it.sv.appendChild(c); d = { path, c, L: 0 }; it.dots.push(d); }
+  return d;
+ }
+ function render(p) {
+  const vis = new Map();
+  [svg, document.getElementById('flowV')].forEach(sv => { if (sv) vis.set(sv, sv.getClientRects().length > 0); });
+  items.forEach(it => {
+   const raw = Math.min(1, Math.max(0, (p - it.s) / (it.e - it.s)));
+   const t = eo(raw), n = it.n;
+   switch (it.t) {
+    case 'l':
+     it.bases.forEach(b => {
+      b.style.strokeDashoffset = String(100 * (1 - t));
+      if (vis.get(it.sv)) {
+       const d = dotFor(it, b);
+       if (raw > 0 && raw < 1) { if (!d.L) d.L = b.getTotalLength(); const pt = b.getPointAtLength(d.L * t); d.c.setAttribute('cx', pt.x); d.c.setAttribute('cy', pt.y); d.c.style.opacity = '1'; }
+       else d.c.style.opacity = '0';
+      }
+     }); break;
+    case 'o': it.ol.forEach(o => { o.style.strokeDashoffset = String(100 * (1 - t)); }); break;
+    case 'p': { const k = eb(raw); n.style.opacity = String(Math.min(1, raw * 2)); n.style.transform = `scale(${.35 + .65 * k})`; break; }
+    case 'x': n.style.opacity = String(Math.min(1, raw * 4)); n.style.transform = `scaleX(${Math.max(.001, t)})`; break;
+    case 't': n.style.opacity = String(t); n.style.transform = `translateY(${(1 - t) * 14}px)`; break;
+    default: n.style.opacity = String(t); n.style.transform = it.vert ? `translateY(${(1 - t) * -14}px)` : `translateX(${(1 - t) * -14}px)`;
+   }
+  });
+  el.classList.toggle('done', p >= .98);
+  typeUpdate(p);
+ }
+
+ // Texto tecleado (esquina superior izquierda de la card), sincronizado con el scroll
+ const COPIES = [
+  { l: '01 · Equipo docente', b: 'La laptop del profesor inicia y controla la clase.', c: '#FF6F7D', ts: .01, te: .13, es: .16, ee: .19 },
+  { l: '02 · Computador o celular', b: 'Se comparte desde la laptop o el teléfono Android.', c: '#68D6E8', ts: .20, te: .35, es: .38, ee: .41 },
+  { l: '03 · Sistema Aula Tech', b: 'Una red local y cerrada conecta todo el aula.', c: '#9290ED', ts: .44, te: .60, es: .64, ee: .67 },
+  { l: '04 · Equipos de alumnos', b: '6 PC reciben la clase en vivo.', c: '#70D8A0', ts: .70, te: .88, es: 0, ee: 0 }
+ ];
+ const tLabel = document.getElementById('cpTypeLabel'), tBody = document.getElementById('cpTypeBody'), tBox = tLabel && tLabel.parentElement;
+ let tKey = '';
+ function typeUpdate(p) {
+  if (!tLabel) return;
+  let idx = -1, n = 0;
+  COPIES.forEach((c, i) => {
+   const len = c.l.length + c.b.length; let v = 0;
+   if (p >= c.ts) {
+    if (p < c.te) v = Math.round(len * (p - c.ts) / (c.te - c.ts));
+    else if (!c.es || p < c.es) v = len;
+    else if (p < c.ee) v = Math.round(len * (1 - (p - c.es) / (c.ee - c.es)));
+   }
+   if (v > 0) { idx = i; n = v; }
+  });
+  const key = idx + ':' + n;
+  if (key === tKey) return;
+  tKey = key;
+  if (idx < 0) { tLabel.textContent = ''; tBody.textContent = ''; return; }
+  const c = COPIES[idx];
+  tBox.style.setProperty('--tc', c.c);
+  tLabel.textContent = c.l.slice(0, Math.min(n, c.l.length));
+  tBody.textContent = n > c.l.length ? c.b.slice(0, n - c.l.length) : '';
+ }
+ const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function update() {
+  if (reduce) return render(1);
+  const r = track.getBoundingClientRect(), vh = window.innerHeight;
+  const raw = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+  render(Math.min(1, raw / .92)); // termina de armarse un poco antes de soltar la sección
+ }
+
+ // Acerca la gráfica al hero: reduce a la mitad el espacio vacío entre los botones y la card
+ const stick = el.querySelector('.cp-stick'), cardEl = el.querySelector('.cp-card'), hero = document.getElementById('como-funciona');
+ function tighten() {
+  if (!stick || !cardEl || !hero) return;
+  track.style.marginTop = '0px'; track.style.marginBottom = '0px';
+  const last = hero.querySelector('.cxg');
+  if (!last) return;
+  const off = Math.max(0, (stick.clientHeight - cardEl.offsetHeight) / 2);
+  const gap = (track.getBoundingClientRect().top + window.scrollY + off) - (last.getBoundingClientRect().bottom + window.scrollY);
+  if (gap > 0) {
+   // no subir tanto que el título quede pegado o por encima de la línea de la sección
+   const h2 = el.querySelector('h2');
+   const rel = h2 ? h2.getBoundingClientRect().top - stick.getBoundingClientRect().top : 0;
+   const pad = parseFloat(getComputedStyle(el).paddingTop) || 0;
+   track.style.marginTop = Math.max(-gap / 2, 56 - pad - rel) + 'px';
+  }
+  const below = Math.max(0, stick.getBoundingClientRect().bottom - cardEl.getBoundingClientRect().bottom);
+  track.style.marginBottom = (48 - below) + 'px'; // el siguiente módulo (y su línea) queda 48 px debajo de la card // el siguiente módulo empieza justo debajo de la card
+ }
+ let tick = false;
+ window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; update(); }); } }, { passive: true });
+ window.addEventListener('resize', () => { tighten(); update(); });
+ window.addEventListener('load', () => { tighten(); update(); });
+ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { tighten(); update(); });
+ tighten();
+ update();
+ if (!('IntersectionObserver' in window)) { el.classList.add('in', 'live'); return; }
+ new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) el.classList.add('in'); el.classList.toggle('live', e.isIntersecting); }), { threshold: 0 }).observe(el);
+})();
+</script>
+
+
+
+      <!-- ================================================================= -->
+      <!-- ================================================================= -->
+      <!-- SECCIÓN 02 — EL KIT AULA TECH: CARDS EXPANSIBLES                  -->
+      <!-- ================================================================= -->
+      <section id="el-kit" class="gs py-16 lg:py-24 ">
+        <div class="max-w-none mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <p class="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.14em] text-[#6A7A7C] sm:text-sm">KIT</p>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#495B6B] leading-[1.08] [text-wrap:balance]">Tecnología preparada para llegar y conectar.</h2>
+            <p class="mt-10 text-2xl text-[#6A7A7C]  max-w-2xl">Explora los componentes que llevamos hasta el aula y cómo trabajan juntos durante la clase.</p>
+          </div>
+
+          <div id="kit-cards" class="cxg mt-10 flex flex-col md:flex-row gap-0 md:min-h-[470px]" aria-label="Componentes del kit Aula Tech">
+
+            <article data-kit-card="0" class="cxc kit-expand-card is-active md:flex-[3] flex-1 min-w-0 rounded-2xl bg-[#E7E7FB] p-6 sm:p-8 transition-all duration-500 ease-in-out overflow-hidden">
+              <button type="button" class="kit-expand-trigger w-full h-full text-left flex flex-col" aria-expanded="true" aria-controls="kit-detail-0">
+                <div class="flex items-start justify-between gap-4"><span class="text-xs sm:text-sm font-semibold text-[#495B6B]">01 / Sistema Aula Tech</span><i class="ti ti-access-point text-3xl sm:text-4xl text-[#495B6B]" aria-hidden="true"></i></div>
+                <h3 class="mt-8 font-display text-2xl sm:text-3xl font-semibold leading-tight text-[#495B6B]">Un sistema conectado</h3>
+                <p class="kit-card-summary mt-4 text-base sm:text-lg font-medium leading-relaxed text-[#495B6B]">Los equipos se comunican dentro del aula preparada.</p>
+                <div id="kit-detail-0" class="kit-expand-detail mt-6 pt-5 border-t border-[#495B6B]/15"><p class="text-sm sm:text-base leading-relaxed text-[#6A7A7C]">Aula Tech prepara una conexión local y cerrada entre la laptop principal y los equipos del kit. También se puede compartir desde un teléfono Android mediante la APK proporcionada.</p></div>
+              </button>
+            </article>
+
+            <article data-kit-card="1" class="cxc kit-expand-card md:flex-[1] flex-1 min-w-0 rounded-2xl bg-[#FDF7DA] p-6 sm:p-8 transition-all duration-500 ease-in-out overflow-hidden">
+              <button type="button" class="kit-expand-trigger w-full h-full text-left flex flex-col" aria-expanded="false" aria-controls="kit-detail-1">
+                <div class="flex items-start justify-between gap-4"><span class="text-xs sm:text-sm font-semibold text-[#495B6B]">02 / Equipo docente</span><i class="ti ti-device-laptop text-3xl sm:text-4xl text-[#495B6B]" aria-hidden="true"></i></div>
+                <h3 class="mt-8 font-display text-2xl sm:text-3xl font-semibold leading-tight text-[#495B6B]">La laptop principal</h3>
+                <p class="kit-card-summary mt-4 text-base sm:text-lg font-medium leading-relaxed text-[#495B6B]">El punto desde donde el profesor dirige y comparte su explicación.</p>
+                <div id="kit-detail-1" class="kit-expand-detail mt-6 pt-5 border-t border-[#495B6B]/15 hidden"><div class="flex flex-col gap-6 xl:flex-row xl:items-start"><div class="order-2 min-w-0 flex-1 xl:order-1"><p class="mb-4 text-sm sm:text-base leading-relaxed text-[#6A7A7C]">La laptop llega con la herramienta de escritorio preparada y funciona como equipo principal del sistema local. El docente puede compartir el contenido de su pantalla con los estudiantes. </p><div class="flex items-center justify-between gap-3 border-b border-[#495B6B]/10 py-2.5 last:border-0"><div class="min-w-0"><p class="text-[11px] uppercase tracking-[.06em] text-[#6A7A7C]">Equipo</p><p class="text-sm font-semibold text-[#495B6B]">Laptop del profesor</p></div><span class="flex-none rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-[#495B6B] ring-1 ring-[#495B6B]/15">ASUS</span></div><div class="flex items-center justify-between gap-3 border-b border-[#495B6B]/10 py-2.5 last:border-0"><div class="min-w-0"><p class="text-[11px] uppercase tracking-[.06em] text-[#6A7A7C]">Función</p><p class="text-sm font-semibold text-[#495B6B]">Dirige y comparte la clase</p></div></div><div class="flex items-center justify-between gap-3 border-b border-[#495B6B]/10 py-2.5 last:border-0">
+
+                 </div><!-- Añade aquí modelo, procesador y memoria de la ASUS cuando los tengas --></div>
+
+
+                 <div class="order-1 xl:order-2">
+
+                  <div class="cx-sq relative aspect-square w-full max-w-[240px] flex-none overflow-hidden rounded-2xl bg-gradient-to-br from-white to-[#DEF6FA] ring-1 ring-[#495B6B]/10 xl:w-[240px]"><div class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-[#495B6B]/50"><i class="ti ti-device-laptop text-5xl" aria-hidden="true"></i><span class="text-xs font-medium">Foto 1:1</span></div><img src="assets/images/kit-laptop-asus.jpg" alt="Laptop ASUS del profesor" loading="lazy" onerror="this.remove()" class="absolute inset-0 h-full w-full object-cover"></div>
+
+               </div>
+
+               </div></div>
+                <span class="kit-expand-hint mt-auto pt-6 flex items-center gap-2 text-sm font-semibold text-[#495B6B]"><span>Explorar componente</span><i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+              </button>
+            </article>
+            <article data-kit-card="2" class="cxc kit-expand-card md:flex-[1] flex-1 min-w-0 rounded-2xl bg-[#DEF6FA] p-6 sm:p-8 transition-all duration-500 ease-in-out overflow-hidden">
+              <button type="button" class="kit-expand-trigger w-full h-full text-left flex flex-col" aria-expanded="false" aria-controls="kit-detail-2">
+                <div class="flex items-start justify-between gap-4"><span class="text-xs sm:text-sm font-semibold text-[#495B6B]">03 / Equipos de alumnos</span><i class="ti ti-devices text-3xl sm:text-4xl text-[#495B6B]" aria-hidden="true"></i></div>
+                <h3 class="mt-8 font-display text-2xl sm:text-3xl font-semibold leading-tight text-[#495B6B]">Seis equipos listos</h3>
+                <p class="kit-card-summary mt-4 text-base sm:text-lg font-medium leading-relaxed text-[#495B6B]">Cada estudiante sigue la clase desde su propio puesto.</p>
+                <div id="kit-detail-2" class="kit-expand-detail mt-6 pt-5 border-t border-[#495B6B]/15 hidden"><div class="flex flex-col gap-6 xl:flex-row xl:items-start"><div class="order-2 min-w-0 flex-1 xl:order-1"><p class="mb-4 text-sm sm:text-base leading-relaxed text-[#6A7A7C]">El kit incluye seis PCs para alumnos con antenas Wi-Fi y el software previamente preparado. Los estudiantes no necesitan descargar ni instalar aplicaciones.</p><div class="flex items-center justify-between gap-3 border-b border-[#495B6B]/10 py-2.5 last:border-0"><div class="min-w-0"><p class="text-[11px] uppercase tracking-[.06em] text-[#6A7A7C]">Procesador</p><p class="text-sm font-semibold text-[#495B6B]">Core i5-3470</p></div><span class="flex-none rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-[#495B6B] ring-1 ring-[#495B6B]/15">Intel</span></div><div class="flex items-center justify-between gap-3 border-b border-[#495B6B]/10 py-2.5 last:border-0"><div class="min-w-0"><p class="text-[11px] uppercase tracking-[.06em] text-[#6A7A7C]">Memoria RAM</p><p class="text-sm font-semibold text-[#495B6B]">DDR3 · 4 GB</p></div></div><div class="flex items-center justify-between gap-3 border-b border-[#495B6B]/10 py-2.5 last:border-0"><div class="min-w-0"><p class="text-[11px] uppercase tracking-[.06em] text-[#6A7A7C]">Almacenamiento</p><p class="text-sm font-semibold text-[#495B6B]">SSD · 120 GB</p></div></div><div class="flex items-center justify-between gap-3 border-b border-[#495B6B]/10 py-2.5 last:border-0"><div class="min-w-0"><p class="text-[11px] uppercase tracking-[.06em] text-[#6A7A7C]">Tarjeta madre</p><p class="text-sm font-semibold text-[#495B6B]">H61M</p></div><span class="flex-none rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-[#495B6B] ring-1 ring-[#495B6B]/15">Biostar</span></div><div class="flex items-center justify-between gap-3 border-b border-[#495B6B]/10 py-2.5 last:border-0"><div class="min-w-0"><p class="text-[11px] uppercase tracking-[.06em] text-[#6A7A7C]">Software</p><p class="text-sm font-semibold text-[#495B6B]">Windows 10 y Office 2013</p></div><span class="flex-none rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-[#495B6B] ring-1 ring-[#495B6B]/15">Microsoft</span></div></div><div class="order-1 xl:order-2"><div class="cx-sq relative aspect-square w-full max-w-[240px] flex-none overflow-hidden rounded-2xl bg-gradient-to-br from-white to-[#DEF6FA] ring-1 ring-[#495B6B]/10 xl:w-[240px]"><div class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-[#495B6B]/50"><i class="ti ti-device-desktop text-5xl" aria-hidden="true"></i><span class="text-xs font-medium">Foto 1:1</span></div><img src="assets/images/kit-pc-alumno.jpg" alt="PC de escritorio para alumnos" loading="lazy" onerror="this.remove()" class="absolute inset-0 h-full w-full object-cover"></div></div></div></div>
+                <span class="kit-expand-hint mt-auto pt-6 flex items-center gap-2 text-sm font-semibold text-[#495B6B]"><span>Explorar componente</span><i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          <!-- SECCIÓN 05 — DOS FORMAS DE COMPARTIR                              -->
+      <!-- Presentación visual asimétrica, sin tarjetas repetidas            -->
+      <!-- ================================================================= -->
+      <section id="formas-compartir" class="gs hidden py-16 md:block lg:py-24">
+        <div class="max-w-none mx-auto px-4 sm:px-6 lg:px-8 ">
+          <div class="cxg grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
+            <!-- Columna de contenido + selector interactivo -->
+            <div class="cxc lg:col-span-5 p-6 lg:p-10">
+              <p class="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.14em] text-[#6A7A7C] sm:text-sm">DOS FORMAS DE COMPARTIR</p>
+              <h2 class="font-display  text-3xl sm:text-4xl lg:text-5xl font-medium  tracking-tight text-[#495B6B] leading-[1.12] [text-wrap:balance]">
+                Elige cómo transmitir tu clase en cada momento.
+              </h2>
+
+              <!-- Selector segmentado funcional -->
+              <div class="mt-8 border-t border-dotted border-[#495B6B]/40"></div>
+              <div class="mt-6 inline-flex p-1 rounded-xl bg-[#EBEFF5] border border-[#D5DEEA]/70" role="tablist" aria-label="Alternativas para compartir pantalla">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-share-mode="laptop"
+                  class="share-tab px-4 py-2.5 text-sm font-semibold rounded-lg bg-white text-[#495B6B] shadow-sm transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#495B6B]"
+                >
+                  Desde el computador
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-share-mode="phone"
+                  class="share-tab px-4 py-2.5 text-sm font-semibold rounded-lg text-[#6A7A7C] hover:text-[#495B6B] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#495B6B]"
+                >
+                  Desde el teléfono
+                </button>
+              </div>
+
+              <!-- Descripción comparativa directa -->
+              <div class="mt-6 divide-y divide-dotted divide-[#495B6B]/40 border-t border-dotted border-[#495B6B]/40">
+                <div
+                  id="share-copy-laptop"
+                  class="py-6 transition-opacity duration-300 opacity-100"
+                >
+                  <div class="flex items-center gap-3">
+                    <i class="ti ti-device-laptop text-2xl text-[#495B6B]" aria-hidden="true"></i>
+                    <h3 class="font-display text-xl font-bold text-[#495B6B]">
+                      Desde el computador
+                    </h3>
+                  </div>
+                  <p class="mt-2.5 text-[#6A7A7C] leading-relaxed">
+                    El profesor comparte su explicación utilizando la herramienta de escritorio desde la laptop principal del kit.
+                  </p>
+                </div>
+
+                <div
+                  id="share-copy-phone"
+                  class="py-6 transition-opacity duration-300 opacity-55"
+                >
+                  <div class="flex items-center gap-3">
+                    <i class="ti ti-device-mobile text-2xl text-[#495B6B]" aria-hidden="true"></i>
+                    <h3 class="font-display text-xl font-bold text-[#495B6B]">
+                      Desde el teléfono
+                    </h3>
+                  </div>
+                  <p class="mt-2.5 text-[#6A7A7C] leading-relaxed">
+                    El profesor puede utilizar su teléfono Android con la APK proporcionada por Aula Tech para compartir su explicación directamente a los equipos del aula.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna visual protagonista -->
+        <div class="cxc lg:col-span-7 p-6 lg:p-10">
+  <!-- Contenedor principal (Fondo con aurora) - Se mantiene igual -->
+  <div class="cx-sq relative aspect-[4/3] rounded-3xl overflow-hidden bg-[#D5DEEA] bg-cover bg-center bg-[url('./assets/images/aurora-1200.webp')] border border-[#D5DEEA]/80">
+    
+<style>
+.shsvg svg{font-family:Inter,system-ui,sans-serif}.shsvg .shm{font-family:'JetBrains Mono',ui-monospace,monospace}
+.shsvg .shb{transform-box:fill-box;transform-origin:bottom;animation:shbar 3s ease-in-out infinite}
+.shsvg .shf{stroke-dasharray:12 88;stroke-dashoffset:12;animation:shfl 3s linear infinite}
+.shsvg .shw{opacity:0;animation:shw 1.8s ease-in-out infinite}
+.shsvg .shr{transform-box:fill-box;transform-origin:center;animation:shr 1.75s ease-out infinite}
+.shsvg .shd{animation:shd 1.4s ease-in-out infinite}
+.shsvg .shpg{animation:shpg 10s cubic-bezier(.65,0,.35,1) infinite}
+.shsvg .shdraw{stroke-dasharray:100;animation:shdraw 10s linear infinite}
+.shsvg .shtap{opacity:0;animation:shtap 10s ease-in-out infinite}
+.shsvg .shdot{animation:shdot 10s linear infinite}.shsvg .shdot.a{animation-name:shda}.shsvg .shdot.b{animation-name:shdb}.shsvg .shdot.c{animation-name:shdc}
+@keyframes shpg{0%,22%{transform:translateX(0)}25%,47%{transform:translateX(-100px)}50%,72%{transform:translateX(-200px)}75%,99.9%{transform:translateX(-300px)}100%{transform:translateX(0)}}
+@keyframes shdraw{0%,50%{stroke-dashoffset:100}64%,100%{stroke-dashoffset:0}}
+@keyframes shtap{0%,19%{opacity:0;transform:translateX(34px)}20%{opacity:.35;transform:translateX(34px)}25%{opacity:.35;transform:translateX(-34px)}26%{opacity:0;transform:translateX(-34px)}44%{opacity:0;transform:translateX(34px)}45%{opacity:.35;transform:translateX(34px)}50%{opacity:.35;transform:translateX(-34px)}51%{opacity:0;transform:translateX(-34px)}69%{opacity:0;transform:translateX(34px)}70%{opacity:.35;transform:translateX(34px)}75%{opacity:.35;transform:translateX(-34px)}76%,100%{opacity:0;transform:translateX(-34px)}}
+@keyframes shda{0%,22%{opacity:1}25%,72%{opacity:.25}75%,100%{opacity:1}}
+@keyframes shdb{0%,22%{opacity:.25}25%,47%{opacity:1}50%,100%{opacity:.25}}
+@keyframes shdc{0%,47%{opacity:.25}50%,72%{opacity:1}75%,100%{opacity:.25}}
+@keyframes shbar{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+@keyframes shfl{0%{stroke-dashoffset:12;opacity:0}10%{opacity:1}90%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes shw{0%{opacity:0}35%{opacity:1}100%{opacity:0}}
+@keyframes shr{0%{transform:scale(.25);opacity:.8}100%{transform:scale(1);opacity:0}}
+@keyframes shd{0%,100%{opacity:1}50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.shsvg .shb,.shsvg .shf,.shsvg .shw,.shsvg .shr,.shsvg .shd,.shsvg .shpg,.shsvg .shdraw,.shsvg .shtap,.shsvg .shdot{animation:none}.shsvg .shdraw{stroke-dashoffset:0}.shsvg .shtap{opacity:0}.shsvg .shw{opacity:1}.shsvg .shf{opacity:0}}
+</style>
+    <div class="cx-sq shsvg absolute inset-4 overflow-hidden rounded-2xl border border-white/60 bg-white/80 backdrop-blur-sm sm:inset-6">
+      <div id="share-img-laptop" class="absolute inset-0 p-3 transition-opacity duration-500 opacity-100"><svg class="h-full w-full" viewBox="0 0 640 480" role="img" aria-label="Un profesor transmite su clase desde la laptop principal hacia tres equipos de alumnos"><path d="M300 236C370 236 370 90 440 90" pathLength="100" fill="none" stroke="#68D6E8" stroke-width="2" stroke-opacity=".45"/><path class="shf" style="animation-delay:0.0s" d="M300 236C370 236 370 90 440 90" pathLength="100" fill="none" stroke="#68D6E8" stroke-width="3.2" stroke-linecap="round"/><path d="M300 236C370 236 370 240 440 240" pathLength="100" fill="none" stroke="#9290ED" stroke-width="2" stroke-opacity=".45"/><path class="shf" style="animation-delay:0.4s" d="M300 236C370 236 370 240 440 240" pathLength="100" fill="none" stroke="#9290ED" stroke-width="3.2" stroke-linecap="round"/><path d="M300 236C370 236 370 390 440 390" pathLength="100" fill="none" stroke="#EA98CA" stroke-width="2" stroke-opacity=".45"/><path class="shf" style="animation-delay:0.8s" d="M300 236C370 236 370 390 440 390" pathLength="100" fill="none" stroke="#EA98CA" stroke-width="3.2" stroke-linecap="round"/><circle cx="300" cy="236" r="4.5" fill="#F5DB58"/><rect x="24" y="150" width="270" height="166" rx="12" fill="#fff" stroke="#495B6B" stroke-width="1.5"/><rect x="36" y="162" width="246" height="142" rx="5" fill="#F3F6FA"/><rect x="55.7" y="179.0" width="83.6" height="10.7" rx="2" fill="#495B6B"/><rect x="55.7" y="200.3" width="123.0" height="6.4" rx="2" fill="#D5DEEA"/><rect x="55.7" y="211.7" width="93.5" height="6.4" rx="2" fill="#D5DEEA"/><circle cx="95.0" cy="258.6" r="22.7" fill="none" stroke="#E1E8F0" stroke-width="9.9"/><circle cx="95.0" cy="258.6" r="22.7" fill="none" stroke="#EA98CA" stroke-width="9.9" stroke-dasharray="92.8 142.8" transform="rotate(-90 95.0 258.6)"/><rect class="shb" style="animation-delay:0.0s" x="163.9" y="255.7" width="19.7" height="31.2" rx="2" fill="#68D6E8"/><rect class="shb" style="animation-delay:0.35s" x="191.0" y="238.7" width="19.7" height="48.3" rx="2" fill="#F5DB58"/><rect class="shb" style="animation-delay:0.7s" x="218.0" y="247.2" width="19.7" height="39.8" rx="2" fill="#9290ED"/><rect class="shb" style="animation-delay:1.0499999999999998s" x="245.1" y="224.5" width="19.7" height="62.5" rx="2" fill="#70D8A0"/><rect x="214" y="168" width="62" height="18" rx="9" fill="#E3F4E7"/><circle class="shd" cx="226" cy="177" r="3" fill="#2E9B5F"/><text x="251" y="180.5" font-size="10" font-weight="500" text-anchor="middle" fill="#1E6B3A">En vivo</text><rect x="8" y="316" width="302" height="10" rx="5" fill="#D5DEEA"/><rect x="135" y="316" width="48" height="5" rx="2.5" fill="#B8C6D8"/><g transform="translate(70 196)"><animateMotion dur="7s" repeatCount="indefinite" path="M0 0C50 -12 120 -22 150 8C172 40 110 74 60 62C20 50 -12 30 0 0Z"/><circle class="shr" r="14" fill="none" stroke="#495B6B" stroke-width="1.5"/><polygon points="0,0 0,17 4.6,12.8 8,20 11.2,18.5 7.8,11.6 13.5,11.6" fill="#495B6B" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></g><text class="shm" x="159" y="352" font-size="10" letter-spacing=".5" text-anchor="middle" fill="#6A7A7C">LAPTOP DEL PROFESOR</text><rect x="440" y="38" width="176" height="104" rx="12" fill="#fff" stroke="#D5DEEA" stroke-width="1.4"/><rect x="460.8" y="54.9" width="54.4" height="5.5" rx="2" fill="#495B6B"/><rect x="460.8" y="66.0" width="80.0" height="3.3" rx="2" fill="#D5DEEA"/><rect x="460.8" y="71.9" width="60.8" height="3.3" rx="2" fill="#D5DEEA"/><circle cx="486.4" cy="96.3" r="11.8" fill="none" stroke="#E1E8F0" stroke-width="5.2"/><circle cx="486.4" cy="96.3" r="11.8" fill="none" stroke="#EA98CA" stroke-width="5.2" stroke-dasharray="48.4 74.4" transform="rotate(-90 486.4 96.3)"/><rect class="shb" style="animation-delay:0.0s" x="531.2" y="94.8" width="12.8" height="16.3" rx="2" fill="#68D6E8"/><rect class="shb" style="animation-delay:0.35s" x="548.8" y="86.0" width="12.8" height="25.2" rx="2" fill="#F5DB58"/><rect class="shb" style="animation-delay:0.7s" x="566.4" y="90.4" width="12.8" height="20.7" rx="2" fill="#9290ED"/><rect class="shb" style="animation-delay:1.0499999999999998s" x="584.0" y="78.6" width="12.8" height="32.6" rx="2" fill="#70D8A0"/><text x="452" y="134" font-size="10.5" fill="#6A7A7C">PC 1</text><rect x="548" y="122" width="58" height="16" rx="8" fill="#E3F4E7"/><text x="577" y="133.5" font-size="9.5" font-weight="500" text-anchor="middle" fill="#1E6B3A">En vivo</text><rect x="440" y="188" width="176" height="104" rx="12" fill="#fff" stroke="#D5DEEA" stroke-width="1.4"/><rect x="460.8" y="204.9" width="54.4" height="5.5" rx="2" fill="#495B6B"/><rect x="460.8" y="216.0" width="80.0" height="3.3" rx="2" fill="#D5DEEA"/><rect x="460.8" y="221.9" width="60.8" height="3.3" rx="2" fill="#D5DEEA"/><circle cx="486.4" cy="246.3" r="11.8" fill="none" stroke="#E1E8F0" stroke-width="5.2"/><circle cx="486.4" cy="246.3" r="11.8" fill="none" stroke="#EA98CA" stroke-width="5.2" stroke-dasharray="48.4 74.4" transform="rotate(-90 486.4 246.3)"/><rect class="shb" style="animation-delay:0.0s" x="531.2" y="244.8" width="12.8" height="16.3" rx="2" fill="#68D6E8"/><rect class="shb" style="animation-delay:0.35s" x="548.8" y="236.0" width="12.8" height="25.2" rx="2" fill="#F5DB58"/><rect class="shb" style="animation-delay:0.7s" x="566.4" y="240.4" width="12.8" height="20.7" rx="2" fill="#9290ED"/><rect class="shb" style="animation-delay:1.0499999999999998s" x="584.0" y="228.6" width="12.8" height="32.6" rx="2" fill="#70D8A0"/><text x="452" y="284" font-size="10.5" fill="#6A7A7C">PC 2</text><rect x="548" y="272" width="58" height="16" rx="8" fill="#E3F4E7"/><text x="577" y="283.5" font-size="9.5" font-weight="500" text-anchor="middle" fill="#1E6B3A">En vivo</text><rect x="440" y="338" width="176" height="104" rx="12" fill="#fff" stroke="#D5DEEA" stroke-width="1.4"/><rect x="460.8" y="354.9" width="54.4" height="5.5" rx="2" fill="#495B6B"/><rect x="460.8" y="366.0" width="80.0" height="3.3" rx="2" fill="#D5DEEA"/><rect x="460.8" y="371.9" width="60.8" height="3.3" rx="2" fill="#D5DEEA"/><circle cx="486.4" cy="396.3" r="11.8" fill="none" stroke="#E1E8F0" stroke-width="5.2"/><circle cx="486.4" cy="396.3" r="11.8" fill="none" stroke="#EA98CA" stroke-width="5.2" stroke-dasharray="48.4 74.4" transform="rotate(-90 486.4 396.3)"/><rect class="shb" style="animation-delay:0.0s" x="531.2" y="394.8" width="12.8" height="16.3" rx="2" fill="#68D6E8"/><rect class="shb" style="animation-delay:0.35s" x="548.8" y="386.0" width="12.8" height="25.2" rx="2" fill="#F5DB58"/><rect class="shb" style="animation-delay:0.7s" x="566.4" y="390.4" width="12.8" height="20.7" rx="2" fill="#9290ED"/><rect class="shb" style="animation-delay:1.0499999999999998s" x="584.0" y="378.6" width="12.8" height="32.6" rx="2" fill="#70D8A0"/><text x="452" y="434" font-size="10.5" fill="#6A7A7C">PC 3</text><rect x="548" y="422" width="58" height="16" rx="8" fill="#E3F4E7"/><text x="577" y="433.5" font-size="9.5" font-weight="500" text-anchor="middle" fill="#1E6B3A">En vivo</text><text class="shm" x="528" y="466" font-size="10" letter-spacing=".5" text-anchor="middle" fill="#6A7A7C">EQUIPOS DE ALUMNOS</text></svg></div>
+      <div id="share-img-phone" class="absolute inset-0 p-3 transition-opacity duration-500 opacity-0 pointer-events-none"><svg class="h-full w-full" viewBox="0 0 640 480" role="img" aria-label="Un profesor desliza entre tres pantallas de una app en su teléfono Android y las tres pantallas de alumnos muestran lo mismo al instante"><path d="M244 240C314 240 314 90 440 90" pathLength="100" fill="none" stroke="#68D6E8" stroke-width="2" stroke-opacity=".45"/><path class="shf" style="animation-delay:0.0s" d="M244 240C314 240 314 90 440 90" pathLength="100" fill="none" stroke="#68D6E8" stroke-width="3.2" stroke-linecap="round"/><path d="M244 240C314 240 314 240 440 240" pathLength="100" fill="none" stroke="#9290ED" stroke-width="2" stroke-opacity=".45"/><path class="shf" style="animation-delay:0.4s" d="M244 240C314 240 314 240 440 240" pathLength="100" fill="none" stroke="#9290ED" stroke-width="3.2" stroke-linecap="round"/><path d="M244 240C314 240 314 390 440 390" pathLength="100" fill="none" stroke="#EA98CA" stroke-width="2" stroke-opacity=".45"/><path class="shf" style="animation-delay:0.8s" d="M244 240C314 240 314 390 440 390" pathLength="100" fill="none" stroke="#EA98CA" stroke-width="3.2" stroke-linecap="round"/><circle cx="244" cy="240" r="4.5" fill="#F5DB58"/><defs><clipPath id="shcp"><rect width="100" height="150" rx="4"/></clipPath></defs><g fill="none" stroke-width="3" stroke-linecap="round"><path class="shw" style="animation-delay:.5s" stroke="#EA98CA" d="M130 46A62 62 0 0 1 210 46"/><path class="shw" style="animation-delay:.25s" stroke="#9290ED" d="M140 56A44 44 0 0 1 200 56"/><path class="shw" stroke="#68D6E8" d="M150 66A28 28 0 0 1 190 66"/></g><circle cx="170" cy="76" r="3.5" fill="#495B6B"/><rect x="100" y="95" width="140" height="290" rx="26" fill="#fff" stroke="#495B6B" stroke-width="1.5"/><rect x="110" y="107" width="120" height="266" rx="18" fill="#F3F6FA"/><rect x="155" y="113" width="30" height="6" rx="3" fill="#D5DEEA"/><g transform="translate(116 126) scale(1.08)"><g clip-path="url(#shcp)"><g class="shpg"><g transform="translate(0 0)"><rect width="100" height="150" fill="#fff"/><rect x="8" y="10" width="38" height="8" rx="3" fill="#495B6B"/><rect x="8" y="24" width="72" height="5" rx="2.5" fill="#D5DEEA"/><rect x="8" y="32" width="50" height="5" rx="2.5" fill="#D5DEEA"/><circle cx="50" cy="70" r="20" fill="none" stroke="#E1E8F0" stroke-width="9"/><circle cx="50" cy="70" r="20" fill="none" stroke="#EA98CA" stroke-width="9" stroke-dasharray="81.7 125.7" transform="rotate(-90 50 70)"/><rect x="12" y="120" width="15" height="20" rx="3" fill="#68D6E8"/><rect x="33" y="106" width="15" height="34" rx="3" fill="#F5DB58"/><rect x="54" y="114" width="15" height="26" rx="3" fill="#9290ED"/><rect x="75" y="100" width="15" height="40" rx="3" fill="#70D8A0"/></g><g transform="translate(100 0)"><rect width="100" height="150" fill="#fff"/><rect x="8" y="10" width="52" height="8" rx="3" fill="#495B6B"/><rect x="8" y="24" width="84" height="5" rx="2.5" fill="#D5DEEA"/><rect x="8" y="32" width="58" height="5" rx="2.5" fill="#D5DEEA"/><rect x="8" y="52" width="84" height="24" rx="8" fill="#fff" stroke="#D5DEEA" stroke-width="1.4"/><circle cx="22" cy="64" r="6.5" fill="#E1E8F0"/><rect x="34" y="61.5" width="44" height="5" rx="2.5" fill="#E1E8F0"/><rect x="8" y="82" width="84" height="24" rx="8" fill="#E3F4E7" stroke="#70D8A0" stroke-width="1.4"/><circle cx="22" cy="94" r="6.5" fill="#70D8A0"/><path d="M18.5 94l2.5 2.6 5-5.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="91.5" width="52" height="5" rx="2.5" fill="#9FD9B8"/><rect x="8" y="112" width="84" height="24" rx="8" fill="#fff" stroke="#D5DEEA" stroke-width="1.4"/><circle cx="22" cy="124" r="6.5" fill="#E1E8F0"/><rect x="34" y="121.5" width="38" height="5" rx="2.5" fill="#E1E8F0"/></g><g transform="translate(200 0)"><rect width="100" height="150" fill="#fff"/><rect x="8" y="10" width="40" height="8" rx="3" fill="#495B6B"/><rect x="8" y="26" width="84" height="98" rx="8" fill="#F3F6FA"/><path class="shdraw" pathLength="100" d="M18 104C28 56 40 112 52 72S76 40 84 58" fill="none" stroke="#68D6E8" stroke-width="3.5" stroke-linecap="round"/><path class="shdraw" style="animation-delay:.25s" pathLength="100" d="M18 88C34 100 46 96 60 104S78 100 84 92" fill="none" stroke="#EA98CA" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="138" r="4.5" fill="#68D6E8"/><circle cx="31" cy="138" r="4.5" fill="#F5DB58"/><circle cx="44" cy="138" r="4.5" fill="#9290ED"/></g><g transform="translate(300 0)"><rect width="100" height="150" fill="#fff"/><rect x="8" y="10" width="38" height="8" rx="3" fill="#495B6B"/><rect x="8" y="24" width="72" height="5" rx="2.5" fill="#D5DEEA"/><rect x="8" y="32" width="50" height="5" rx="2.5" fill="#D5DEEA"/><circle cx="50" cy="70" r="20" fill="none" stroke="#E1E8F0" stroke-width="9"/><circle cx="50" cy="70" r="20" fill="none" stroke="#EA98CA" stroke-width="9" stroke-dasharray="81.7 125.7" transform="rotate(-90 50 70)"/><rect x="12" y="120" width="15" height="20" rx="3" fill="#68D6E8"/><rect x="33" y="106" width="15" height="34" rx="3" fill="#F5DB58"/><rect x="54" y="114" width="15" height="26" rx="3" fill="#9290ED"/><rect x="75" y="100" width="15" height="40" rx="3" fill="#70D8A0"/></g></g></g></g><circle class="shtap" cx="170" cy="230" r="9" fill="#495B6B"/><circle class="shdot a" cx="162" cy="298" r="2.6" fill="#495B6B"/><circle class="shdot b" cx="170" cy="298" r="2.6" fill="#495B6B"/><circle class="shdot c" cx="178" cy="298" r="2.6" fill="#495B6B"/><rect x="122" y="308" width="96" height="26" rx="9" fill="#fff" stroke="#D5DEEA" stroke-width="1.2"/><circle class="shd" cx="136" cy="321" r="4.5" fill="#FF6F7D"/><text x="146" y="324.3" font-size="9" font-weight="500" fill="#495B6B">Transmitiendo</text><rect x="122" y="341" width="96" height="24" rx="12" fill="#495B6B"/><text x="170" y="357" font-size="10.5" font-weight="500" text-anchor="middle" fill="#fff">Detener</text><text class="shm" x="170" y="414" font-size="10" letter-spacing=".5" text-anchor="middle" fill="#6A7A7C">TELÉFONO ANDROID · APK</text><rect x="440" y="38" width="176" height="104" rx="12" fill="#fff" stroke="#D5DEEA" stroke-width="1.4"/><rect x="502" y="47" width="52" height="86" rx="9" fill="#fff" stroke="#495B6B" stroke-width="1.2"/><g transform="translate(505 53) scale(0.46)"><g clip-path="url(#shcp)"><g class="shpg"><g transform="translate(0 0)"><rect width="100" height="150" fill="#fff"/><rect x="8" y="10" width="38" height="8" rx="3" fill="#495B6B"/><rect x="8" y="24" width="72" height="5" rx="2.5" fill="#D5DEEA"/><rect x="8" y="32" width="50" height="5" rx="2.5" fill="#D5DEEA"/><circle cx="50" cy="70" r="20" fill="none" stroke="#E1E8F0" stroke-width="9"/><circle cx="50" cy="70" r="20" fill="none" stroke="#EA98CA" stroke-width="9" stroke-dasharray="81.7 125.7" transform="rotate(-90 50 70)"/><rect x="12" y="120" width="15" height="20" rx="3" fill="#68D6E8"/><rect x="33" y="106" width="15" height="34" rx="3" fill="#F5DB58"/><rect x="54" y="114" width="15" height="26" rx="3" fill="#9290ED"/><rect x="75" y="100" width="15" height="40" rx="3" fill="#70D8A0"/></g><g transform="translate(100 0)"><rect width="100" height="150" fill="#fff"/><rect x="8" y="10" width="52" height="8" rx="3" fill="#495B6B"/><rect x="8" y="24" width="84" height="5" rx="2.5" fill="#D5DEEA"/><rect x="8" y="32" width="58" height="5" rx="2.5" fill="#D5DEEA"/><rect x="8" y="52" width="84" height="24" rx="8" fill="#fff" stroke="#D5DEEA" stroke-width="1.4"/><circle cx="22" cy="64" r="6.5" fill="#E1E8F0"/><rect x="34" y="61.5" width="44" height="5" rx="2.5" fill="#E1E8F0"/><rect x="8" y="82" width="84" height="24" rx="8" fill="#E3F4E7" stroke="#70D8A0" stroke-width="1.4"/><circle cx="22" cy="94" r="6.5" fill="#70D8A0"/><path d="M18.5 94l2.5 2.6 5-5.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="91.5" width="52" height="5" rx="2.5" fill="#9FD9B8"/><rect x="8" y="112" width="84" height="24" rx="8" fill="#fff" stroke="#D5DEEA" stroke-width="1.4"/><circle cx="22" cy="124" r="6.5" fill="#E1E8F0"/><rect x="34" y="121.5" width="38" height="5" rx="2.5" fill="#E1E8F0"/></g><g transform="translate(200 0)"><rect width="100" height="150" fill="#fff"/><rect x="8" y="10" width="40" height="8" rx="3" fill="#495B6B"/><rect x="8" y="26" width="84" height="98" rx="8" fill="#F3F6FA"/><path class="shdraw" pathLength="100" d="M18 104C28 56 40 112 52 72S76 40 84 58" fill="none" stroke="#68D6E8" stroke-width="3.5" stroke-linecap="round"/><path class="shdraw" style="animation-delay:.25s" pathLength="100" d="M18 88C34 100 46 96 60 104S78 100 84 92" fill="none" stroke="#EA98CA" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="138" r="4.5" fill="#68D6E8"/><circle cx="31" cy="138" r="4.5" fill="#F5DB58"/><circle cx="44" cy="138" r="4.5" fill="#9290ED"/></g><g transform="translate(300 0)"><rect width="100" height="150" fill="#fff"/><rect x="8" y="10" width="38" height="8" rx="3" fill="#495B6B"/><rect x="8" y="24" width="72" height="5" rx="2.5" fill="#D5DEEA"/><rect x="8" y="32" width="50" height="5" rx="2.5" fill="#D5DEEA"/><circle cx="50" cy="70" r="20" fill="none" stroke="#E1E8F0" stroke-width="9"/><circle cx="50" cy="70" r="20" fill="none" stroke="#EA98CA" stroke-width="9" stroke-dasharray="81.7 125.7" transform="rotate(-90 50 70)"/><rect x="12" y="120" width="15" height="20" rx="3" fill="#68D6E8"/><rect x="33" y="106" width="15" height="34" rx="3" fill="#F5DB58"/><rect x="54" y="114" width="15" height="26" rx="3" fill="#9290ED"/><rect x="75" y="100" width="15" height="40" rx="3" fill="#70D8A0"/></g></g></g></g><text x="454" y="61" font-size="10.5" fill="#6A7A7C">PC 1</text><rect x="560" y="48" width="50" height="16" rx="8" fill="#E3F4E7"/><text x="585" y="59.5" font-size="9" font-weight="500" text-anchor="middle" fill="#1E6B3A">En vivo</text><rect x="440" y="188" width="176" height="104" rx="12" fill="#fff" stroke="#D5DEEA" stroke-width="1.4"/><rect x="502" y="197" width="52" height="86" rx="9" fill="#fff" stroke="#495B6B" stroke-width="1.2"/><g transform="translate(505 203) scale(0.46)"><g clip-path="url(#shcp)"><g class="shpg"><g transform="translate(0 0)"><rect width="100" height="150" fill="#fff"/><rect x="8" y="10" width="38" height="8" rx="3" fill="#495B6B"/><rect x="8" y="24" width="72" height="5" rx="2.5" fill="#D5DEEA"/><rect x="8" y="32" width="50" height="5" rx="2.5" fill="#D5DEEA"/><circle cx="50" cy="70" r="20" fill="none" stroke="#E1E8F0" stroke-width="9"/><circle cx="50" cy="70" r="20" fill="none" stroke="#EA98CA" stroke-width="9" stroke-dasharray="81.7 125.7" transform="rotate(-90 50 70)"/><rect x="12" y="120" width="15" height="20" rx="3" fill="#68D6E8"/><rect x="33" y="106" width="15" height="34" rx="3" fill="#F5DB58"/><rect x="54" y="114" width="15" height="26" rx="3" fill="#9290ED"/><rect x="75" y="100" width="15" height="40" rx="3" fill="#70D8A0"/></g><g transform="translate(100 0)"><rect width="100" height="150" fill="#fff"/><rect x="8" y="10" width="52" height="8" rx="3" fill="#495B6B"/><rect x="8" y="24" width="84" height="5" rx="2.5" fill="#D5DEEA"/><rect x="8" y="32" width="58" height="5" rx="2.5" fill="#D5DEEA"/><rect x="8" y="52" width="84" height="24" rx="8" fill="#fff" stroke="#D5DEEA" stroke-width="1.4"/><circle cx="22" cy="64" r="6.5" fill="#E1E8F0"/><rect x="34" y="61.5" width="44" height="5" rx="2.5" fill="#E1E8F0"/><rect x="8" y="82" width="84" height="24" rx="8" fill="#E3F4E7" stroke="#70D8A0" stroke-width="1.4"/><circle cx="22" cy="94" r="6.5" fill="#70D8A0"/><path d="M18.5 94l2.5 2.6 5-5.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="91.5" width="52" height="5" rx="2.5" fill="#9FD9B8"/><rect x="8" y="112" width="84" height="24" rx="8" fill="#fff" stroke="#D5DEEA" stroke-width="1.4"/><circle cx="22" cy="124" r="6.5" fill="#E1E8F0"/><rect x="34" y="121.5" width="38" height="5" rx="2.5" fill="#E1E8F0"/></g><g transform="translate(200 0)"><rect width="100" height="150" fill="#fff"/><rect x="8" y="10" width="40" height="8" rx="3" fill="#495B6B"/><rect x="8" y="26" width="84" height="98" rx="8" fill="#F3F6FA"/><path class="shdraw" pathLength="100" d="M18 104C28 56 40 112 52 72S76 40 84 58" fill="none" stroke="#68D6E8" stroke-width="3.5" stroke-linecap="round"/><path class="shdraw" style="animation-delay:.25s" pathLength="100" d="M18 88C34 100 46 96 60 104S78 100 84 92" fill="none" stroke="#EA98CA" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="138" r="4.5" fill="#68D6E8"/><circle cx="31" cy="138" r="4.5" fill="#F5DB58"/><circle cx="44" cy="138" r="4.5" fill="#9290ED"/></g><g transform="translate(300 0)"><rect width="100" height="150" fill="#fff"/><rect x="8" y="10" width="38" height="8" rx="3" fill="#495B6B"/><rect x="8" y="24" width="72" height="5" rx="2.5" fill="#D5DEEA"/><rect x="8" y="32" width="50" height="5" rx="2.5" fill="#D5DEEA"/><circle cx="50" cy="70" r="20" fill="none" stroke="#E1E8F0" stroke-width="9"/><circle cx="50" cy="70" r="20" fill="none" stroke="#EA98CA" stroke-width="9" stroke-dasharray="81.7 125.7" transform="rotate(-90 50 70)"/><rect x="12" y="120" width="15" height="20" rx="3" fill="#68D6E8"/><rect x="33" y="106" width="15" height="34" rx="3" fill="#F5DB58"/><rect x="54" y="114" width="15" height="26" rx="3" fill="#9290ED"/><rect x="75" y="100" width="15" height="40" rx="3" fill="#70D8A0"/></g></g></g></g><text x="454" y="211" font-size="10.5" fill="#6A7A7C">PC 2</text><rect x="560" y="198" width="50" height="16" rx="8" fill="#E3F4E7"/><text x="585" y="209.5" font-size="9" font-weight="500" text-anchor="middle" fill="#1E6B3A">En vivo</text><rect x="440" y="338" width="176" height="104" rx="12" fill="#fff" stroke="#D5DEEA" stroke-width="1.4"/><rect x="502" y="347" width="52" height="86" rx="9" fill="#fff" stroke="#495B6B" stroke-width="1.2"/><g transform="translate(505 353) scale(0.46)"><g clip-path="url(#shcp)"><g class="shpg"><g transform="translate(0 0)"><rect width="100" height="150" fill="#fff"/><rect x="8" y="10" width="38" height="8" rx="3" fill="#495B6B"/><rect x="8" y="24" width="72" height="5" rx="2.5" fill="#D5DEEA"/><rect x="8" y="32" width="50" height="5" rx="2.5" fill="#D5DEEA"/><circle cx="50" cy="70" r="20" fill="none" stroke="#E1E8F0" stroke-width="9"/><circle cx="50" cy="70" r="20" fill="none" stroke="#EA98CA" stroke-width="9" stroke-dasharray="81.7 125.7" transform="rotate(-90 50 70)"/><rect x="12" y="120" width="15" height="20" rx="3" fill="#68D6E8"/><rect x="33" y="106" width="15" height="34" rx="3" fill="#F5DB58"/><rect x="54" y="114" width="15" height="26" rx="3" fill="#9290ED"/><rect x="75" y="100" width="15" height="40" rx="3" fill="#70D8A0"/></g><g transform="translate(100 0)"><rect width="100" height="150" fill="#fff"/><rect x="8" y="10" width="52" height="8" rx="3" fill="#495B6B"/><rect x="8" y="24" width="84" height="5" rx="2.5" fill="#D5DEEA"/><rect x="8" y="32" width="58" height="5" rx="2.5" fill="#D5DEEA"/><rect x="8" y="52" width="84" height="24" rx="8" fill="#fff" stroke="#D5DEEA" stroke-width="1.4"/><circle cx="22" cy="64" r="6.5" fill="#E1E8F0"/><rect x="34" y="61.5" width="44" height="5" rx="2.5" fill="#E1E8F0"/><rect x="8" y="82" width="84" height="24" rx="8" fill="#E3F4E7" stroke="#70D8A0" stroke-width="1.4"/><circle cx="22" cy="94" r="6.5" fill="#70D8A0"/><path d="M18.5 94l2.5 2.6 5-5.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="91.5" width="52" height="5" rx="2.5" fill="#9FD9B8"/><rect x="8" y="112" width="84" height="24" rx="8" fill="#fff" stroke="#D5DEEA" stroke-width="1.4"/><circle cx="22" cy="124" r="6.5" fill="#E1E8F0"/><rect x="34" y="121.5" width="38" height="5" rx="2.5" fill="#E1E8F0"/></g><g transform="translate(200 0)"><rect width="100" height="150" fill="#fff"/><rect x="8" y="10" width="40" height="8" rx="3" fill="#495B6B"/><rect x="8" y="26" width="84" height="98" rx="8" fill="#F3F6FA"/><path class="shdraw" pathLength="100" d="M18 104C28 56 40 112 52 72S76 40 84 58" fill="none" stroke="#68D6E8" stroke-width="3.5" stroke-linecap="round"/><path class="shdraw" style="animation-delay:.25s" pathLength="100" d="M18 88C34 100 46 96 60 104S78 100 84 92" fill="none" stroke="#EA98CA" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="138" r="4.5" fill="#68D6E8"/><circle cx="31" cy="138" r="4.5" fill="#F5DB58"/><circle cx="44" cy="138" r="4.5" fill="#9290ED"/></g><g transform="translate(300 0)"><rect width="100" height="150" fill="#fff"/><rect x="8" y="10" width="38" height="8" rx="3" fill="#495B6B"/><rect x="8" y="24" width="72" height="5" rx="2.5" fill="#D5DEEA"/><rect x="8" y="32" width="50" height="5" rx="2.5" fill="#D5DEEA"/><circle cx="50" cy="70" r="20" fill="none" stroke="#E1E8F0" stroke-width="9"/><circle cx="50" cy="70" r="20" fill="none" stroke="#EA98CA" stroke-width="9" stroke-dasharray="81.7 125.7" transform="rotate(-90 50 70)"/><rect x="12" y="120" width="15" height="20" rx="3" fill="#68D6E8"/><rect x="33" y="106" width="15" height="34" rx="3" fill="#F5DB58"/><rect x="54" y="114" width="15" height="26" rx="3" fill="#9290ED"/><rect x="75" y="100" width="15" height="40" rx="3" fill="#70D8A0"/></g></g></g></g><text x="454" y="361" font-size="10.5" fill="#6A7A7C">PC 3</text><rect x="560" y="348" width="50" height="16" rx="8" fill="#E3F4E7"/><text x="585" y="359.5" font-size="9" font-weight="500" text-anchor="middle" fill="#1E6B3A">En vivo</text><text class="shm" x="528" y="466" font-size="10" letter-spacing=".5" text-anchor="middle" fill="#6A7A7C">EQUIPOS DE ALUMNOS</text></svg></div>
+    </div>
+  
+  </div>
+</div>
+          </div>
+        </div>
+      </section>
+
+
+    
+<!-- ================================================================= -->
+<!-- SECCIÓN 03 — CÓMO FUNCIONA                                        -->
+<!-- ================================================================= -->
+
+
+
+    
+<!-- ================================================================= -->
+<!-- SECCIÓN 04 — PARA QUIÉN ES AULA TECH                              -->
+<!-- ================================================================= -->
+<section
+  id="para-quien"
+  class="gl scroll-mt-8 py-16 lg:py-24"
+>
+  <div class="mx-auto max-w-none px-4 sm:px-6 lg:px-8">
+
+    <!-- Encabezado -->
+    <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+
+      <div class="max-w-2xl">
+
+        <p class="mb-3 text-sm font-medium uppercase tracking-[0.12em] text-[#6A7A7C]">
+         PARA QUIÉN ES 
+        </p>
+
+        <h2 class="font-medium  leading-[-1] tracking-[-0.01em] text-[#495B6B] text-3xl sm:text-4xl lg:text-5xl">
+          Preparados para cada <br>forma de enseñar.
+        </h2>
+
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-[#6A7A7C] sm:text-lg">
+          Colegios, universidades, academias, empresas y docentes: cualquier clase que necesite equipos listos y conectados.
+        </p>
+
+      </div>
+
+      <!-- Controles del carrusel -->
+      <div class="flex shrink-0 items-center gap-3">
+
+        <span
+          id="price-slide-status"
+          class="text-sm font-medium tabular-nums text-[#6A7A7C]"
+          aria-live="polite"
+        >
+          01–02 / 04
+        </span>
+
+        <button
+          type="button"
+          id="price-prev"
+          aria-label="Ver perfiles anteriores"
+          class="inline-flex size-11 items-center justify-center rounded-full border border-[#D5DEEA] bg-white text-[#495B6B] transition hover:bg-[#F4F6FA] disabled:cursor-not-allowed disabled:opacity-35"
+        >
+          <i class="ti ti-arrow-left text-xl" aria-hidden="true"></i>
+        </button>
+
+        <button
+          type="button"
+          id="price-next"
+          aria-label="Ver siguientes perfiles"
+          class="inline-flex size-11 items-center justify-center rounded-full border border-[#D5DEEA] bg-white text-[#495B6B] transition hover:bg-[#F4F6FA] disabled:cursor-not-allowed disabled:opacity-35"
+        >
+          <i class="ti ti-arrow-right text-xl" aria-hidden="true"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- Carrusel de perfiles -->
+    <div class="cxg cxg-s mt-10 sm:mt-12">
+
+      <div
+        id="price-carousel"
+        class="flex items-stretch gap-0 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        tabindex="0"
+        aria-label="Perfiles para los que está pensado Aula Tech"
+      >
+
+        <!-- CARD 01 — COLEGIOS -->
+        <article
+          data-price-card
+          class="cxc flex w-full shrink-0 snap-start flex-col rounded-[20px] bg-[#E7E7FB] p-6 text-[#495B6B] sm:w-1/2 sm:p-8 lg:p-10"
+        >
+
+          <div class="flex items-start justify-between">
+
+            <span class="text-sm font-medium tabular-nums text-black/50">
+              [01]
+            </span>
+
+            <div class="flex size-14 items-center justify-center rounded-full bg-white/50 sm:size-16">
+              <i class="ti ti-school text-3xl sm:text-4xl" aria-hidden="true"></i>
+            </div>
+
+          </div>
+
+          <div class="mt-10 flex-1">
+
+            <h3 class="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Colegios
+            </h3>
+
+            <p class="mt-5 max-w-md text-base leading-relaxed text-black/75 sm:text-lg">
+              Sesiones prácticas donde los estudiantes siguen guías visuales
+              y ejemplos paso a paso desde sus propios puestos.
+            </p>
+
+          </div>
+
+          <div class="mt-10 border-t border-[#D5DEEA] pt-5">
+
+            <p class="text-sm font-medium text-black/65">
+              Ideal para
+            </p>
+
+            <p class="mt-2 font-display text-lg font-medium leading-snug sm:text-xl">
+              Clases prácticas y actividades guiadas
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- CARD 02 — UNIVERSIDADES -->
+        <article
+          data-price-card
+          class="cxc flex w-full shrink-0 snap-start flex-col rounded-[20px] bg-[#E0F6EA] p-6 text-[#495B6B] sm:w-1/2 sm:p-8 lg:p-10"
+        >
+
+          <div class="flex items-start justify-between">
+
+            <span class="text-sm font-medium tabular-nums text-black/50">
+              [02]
+            </span>
+
+            <div class="flex size-14 items-center justify-center rounded-full bg-white/50 sm:size-16">
+              <i class="ti ti-building-community text-3xl sm:text-4xl" aria-hidden="true"></i>
+            </div>
+
+          </div>
+
+          <div class="mt-10 flex-1">
+
+            <h3 class="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Universidades
+            </h3>
+
+            <p class="mt-5 max-w-md text-base leading-relaxed text-black/75 sm:text-lg">
+              Talleres especializados, seminarios y grupos de laboratorio
+              que requieren equipamiento preparado sin depender del aula fija.
+            </p>
+
+          </div>
+
+          <div class="mt-10 border-t border-[#D5DEEA] pt-5">
+
+            <p class="text-sm font-medium text-black/65">
+              Ideal para
+            </p>
+
+            <p class="mt-2 font-display text-lg font-medium leading-snug sm:text-xl">
+              Talleres, seminarios y laboratorios
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- CARD 03 — ACADEMIAS -->
+        <article
+          data-price-card
+          class="cxc flex w-full shrink-0 snap-start flex-col rounded-[20px] bg-[#DEF6FA] p-6 text-[#495B6B] sm:w-1/2 sm:p-8 lg:p-10"
+        >
+
+          <div class="flex items-start justify-between">
+
+            <span class="text-sm font-medium tabular-nums text-black/50">
+              [03]
+            </span>
+
+            <div class="flex size-14 items-center justify-center rounded-full bg-white/50 sm:size-16">
+              <i class="ti ti-certificate text-3xl sm:text-4xl" aria-hidden="true"></i>
+            </div>
+
+          </div>
+
+          <div class="mt-10 flex-1">
+
+            <h3 class="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Academias
+            </h3>
+
+            <p class="mt-5 max-w-md text-base leading-relaxed text-black/75 sm:text-lg">
+              Capacitaciones presenciales y cursos intensivos que necesitan
+              un entorno conectado inmediato para grupos de trabajo.
+            </p>
+
+          </div>
+
+          <div class="mt-10 border-t border-[#D5DEEA] pt-5">
+
+            <p class="text-sm font-medium text-black/65">
+              Ideal para
+            </p>
+
+            <p class="mt-2 font-display text-lg font-medium leading-snug sm:text-xl">
+              Cursos intensivos y capacitaciones
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- CARD 04 — DOCENTES PARTICULARES -->
+        <article
+          data-price-card
+          class="cxc flex w-full shrink-0 snap-start flex-col rounded-[20px] bg-[#FAE8F3] p-6 text-[#495B6B] sm:w-1/2 sm:p-8 lg:p-10"
+        >
+
+          <div class="flex items-start justify-between">
+
+            <span class="text-sm font-medium tabular-nums text-black/50">
+              [04]
+            </span>
+
+            <div class="flex size-14 items-center justify-center rounded-full bg-white/50 sm:size-16">
+              <i class="ti ti-chalkboard-user text-3xl sm:text-4xl" aria-hidden="true"></i>
+            </div>
+
+          </div>
+
+          <div class="mt-10 flex-1">
+
+            <h3 class="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Docentes particulares
+            </h3>
+
+            <p class="mt-5 max-w-md text-base leading-relaxed text-black/75 sm:text-lg">
+              Clases personalizadas o grupos reducidos donde el profesor
+              prefiere contar con los equipos listos en el lugar elegido.
+            </p>
+
+          </div>
+
+          <div class="mt-10 border-t border-[#D5DEEA] pt-5">
+
+            <p class="text-sm font-medium text-black/65">
+              Ideal para
+            </p>
+
+            <p class="mt-2 font-display text-lg font-medium leading-snug sm:text-xl">
+              Clases personalizadas y grupos reducidos
+            </p>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+
+    
+
+  </div>
+</section>
+
+      <!-- ================================================================= -->
+      <!-- SECCIÓN 06 — PREGUNTAS FRECUENTES                                -->
+      <!-- ================================================================= -->
+      <section id="preguntas" class="gs scroll-mt-8 py-16 lg:py-24">
+        <div class="mx-auto max-w-none px-4 sm:px-6 lg:px-8">
+          
+        <div class="cxg mt-8 grid gap-0 lg:grid-cols-[35%_65%]">
+            <div class="cxc p-6 lg:p-10">
+              <h2 class="font-display text-3xl leading-[1.02] tracking-tight text-[#495B6B] sm:text-4xl lg:text-5xl">Antes de preparar<br /> tu clase.</h2>
+              <p class="mt-6 text-lg font-medium leading-relaxed text-[#495B6B] sm:text-xl">Qué incluye, cuánto cuesta y qué necesitas para empezar.</p>
+            
+            </div>
+            <div class="cxc divide-y divide-dotted divide-[#495B6B]/40">
+              <details open class="faq-item group px-6 lg:px-10">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#495B6B] [&::-webkit-details-marker]:hidden">¿Qué incluye el kit?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-[#6A7A7C]">El kit incluye 6 equipos para alumnos, 1 laptop para el profesor, 1 videobeam y el sistema local de pantalla compartida.</p>
+              </details>
+              <details class="faq-item group px-6 lg:px-10">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#495B6B] [&::-webkit-details-marker]:hidden">¿Cuánto cuesta?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-[#6A7A7C]">Cotizamos según la fecha, el lugar y el número de alumnos. Escríbenos por WhatsApp y te respondemos con el precio.</p>
+              </details>
+              <details class="faq-item group px-6 lg:px-10">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#495B6B] [&::-webkit-details-marker]:hidden">¿En qué zonas trabajan?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-[#6A7A7C]">Atendemos Los Altos Mirandinos y Caracas. Si tu clase es en otra zona, escríbenos y revisamos si podemos llegar.</p>
+              </details>
+              <details class="faq-item group px-6 lg:px-10">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#495B6B] [&::-webkit-details-marker]:hidden">¿Necesitamos Internet?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-[#6A7A7C]">No para compartir la pantalla: los equipos del kit se conectan mediante una red local preparada por Aula Tech. Si tu clase necesita acceder a sitios o recursos en Internet, coméntalo al coordinar para confirmar los requisitos de conexión.</p>
+              </details>
+              <details class="faq-item group px-6 lg:px-10">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#495B6B] [&::-webkit-details-marker]:hidden">¿Hay que crear cuentas?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-[#6A7A7C]">El software del kit se prepara previamente y los alumnos no tienen que descargar ni instalar aplicaciones. Si la actividad requiere cuentas de alguna plataforma externa, conviene revisarlo al coordinar la clase.</p>
+              </details>
+              <details class="faq-item group px-6 lg:px-10">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#495B6B] [&::-webkit-details-marker]:hidden">¿Y si participan más de 6 personas?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-[#6A7A7C]">El kit contempla 6 equipos para alumnos. Si tu grupo es más grande, indícalo al solicitar el servicio para revisar contigo la distribución y las posibilidades disponibles.</p>
+              </details>
+             
+              <details class="faq-item group px-6 lg:px-10">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium text-[#495B6B] [&::-webkit-details-marker]:hidden">¿Hay que instalar algo?<span class="faq-symbol text-2xl font-normal" aria-hidden="true">+</span></summary>
+                <p class="pb-6 pr-8 text-base leading-relaxed text-[#6A7A7C]">No en los equipos de los estudiantes: el software del kit está preparado previamente. Para compartir desde un teléfono Android, se utiliza la APK proporcionada por Aula Tech.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SECCIÓN 07 — CTA FINAL DE CONTACTO                                     -->
+      <!-- Fondo azul profundo #495B6B                                       -->
+      <!-- ================================================================= -->
+ 
+<!-- ================================================================= -->
+<!-- SECCIÓN FINAL — CTA AULA TECH                                     -->
+<!-- ================================================================= -->
+<section
+  id="solicitar" class="gs pt-16 pb-12 lg:pt-24 lg:pb-16">
+  <div class="mx-auto max-w-none px-4 sm:px-6 lg:px-8">
+
+    <!-- Módulo CTA -->
+    <div
+      class="cx relative overflow-hidden rounded-3xl bg-[#E7E7FB] px-6 py-12 text-[#495B6B] sm:px-10 sm:py-16 lg:rounded-[32px] lg:px-16 lg:py-20"
+    >
+
+      <!-- Decoración -->
+      <div
+        class="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-white/30 blur-3xl sm:size-96"
+        aria-hidden="true"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute -bottom-32 -left-20 size-64 rounded-full bg-[#D5DEEA]/50 blur-3xl"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Contenido -->
+      <div class="relative mx-auto max-w-4xl text-center">
+
+        
+
+        <h2
+          class="font-display text-4xl font-medium leading-[1.08] tracking-tight [text-wrap:balance] sm:text-5xl lg:text-6xl"
+        >
+          ¿Tu próxima clase
+          <span>puede ser diferente?</span>
+        </h2>
+       
+
+        <!-- Botón -->
+        <p class="mt-5 text-lg text-[#6A7A7C] sm:text-xl">Cuéntanos qué necesitas y coordinamos tu próxima clase.</p>
+          <a id="closing-cta" href="https://wa.me/58XXXXXXXXXX?text=Hola%2C%20me%20gustar%C3%ADa%20conocer%20m%C3%A1s%20sobre%20Aula%20Tech%20y%20su%20servicio%20de%20aula%20conectada." target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#495B6B] px-5 py-3 text-sm font-semibold text-white sm:mt-8 sm:px-7 sm:py-4 sm:text-md transition-all duration-200 hover:bg-[#6A7A7C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#495B6B] focus-visible:ring-offset-2"><i class="ti ti-brand-whatsapp text-xl" aria-hidden="true"></i><span>Escríbenos por WhatsApp</span></a>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- PIE DE PÁGINA                                                       -->
+    <!-- =================================================================== -->
+    <!-- FOOTER -->
+  <footer id="contacto" class="gl pb-16 pt-12 lg:pb-24 lg:pt-16">
+      <div class="mx-auto max-w-none px-4 sm:px-6 lg:px-8">
+    <style>
+      .ft-dots{background-image:radial-gradient(circle,rgba(255,255,255,.55) 1.4px,transparent 1.6px);background-size:14px 14px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 85% 100%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 85% 100%,#000 0%,transparent 75%)}
+      .ft-link{position:relative;display:inline-block;transition:color .3s}
+      .ft-link::after{content:"";position:absolute;left:0;bottom:-2px;height:1.5px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+      .ft-link:hover{color:#fff}.ft-link:hover::after{transform:scaleX(1)}
+    </style>
+    <div class="cx cx-dark relative mx-auto max-w-none overflow-hidden rounded-[2rem] bg-[#495B6B] text-white">
+      <div class="ft-dots pointer-events-none absolute inset-0 opacity-30" aria-hidden="true"></div>
+
+      <div class="relative px-6 pb-8 pt-14 sm:px-10 lg:px-14 lg:pt-20">
+        <!-- CTA + frase grande -->
+        <div class="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+          <p class="font-display text-3xl  leading-[1.02] tracking-[-0.05em] sm:text-4xl lg:text-5xl">
+            <span class="text-white/60">Tú preparas la clase.</span><br />
+            Nosotros, el aula<span class="text-[#68D6E8]">.</span>
+          </p>
+        
+        </div>
+
+        <!-- Columnas -->
+        <div class="mt-10 grid gap-10 border-t border-white/15 pt-10 sm:grid-cols-2  lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
+          <div>
+            <a href="#inicio" aria-label="Aula Tech, volver al inicio" class="inline-block">
+              <img src="assets/images/logo_aula_tech.svg" alt="Aula Tech" width="191" height="72" class="h-auto w-[170px] brightness-0 invert" />
+            </a>
+            <p class="mt-5 max-w-[18rem] text-md leading-relaxed text-white/60">Servicio de aula conectada móvil para Los Altos Mirandinos y Caracas.</p>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-[.14em] text-[#6A7A7C]">Explora</h3>
+            <ul class="mt-5 space-y-3 text-sm text-white/80">
+              <li><a href="#el-kit" class="ft-link">El kit</a></li>
+              <li><a href="#como-funciona" class="ft-link">Cómo funciona</a></li>
+              <li><a href="#preguntas" class="ft-link">Preguntas</a></li>
+              <li><a href="#solicitar" class="ft-link">Contacto</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-[.14em] text-[#6A7A7C]">Escríbenos</h3>
+            <ul class="mt-5 space-y-3 text-sm text-white/80">
+              <li><a href="mailto:info@aulatech.com" class="ft-link">info@aulatech.com</a></li>
+              <li><a href="https://wa.me/58XXXXXXXXXX" target="_blank" rel="noopener" class="ft-link">WhatsApp</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-[.14em] text-[#6A7A7C]">Síguenos</h3>
+            <!-- Sustituir por enlaces reales a redes sociales -->
+            <ul aria-label="Redes sociales" class="mt-5 flex gap-3">
+              <li>
+                <a href="https://www.instagram.com/aulatech905/" target="_blank" rel="noopener" aria-label="Aula Tech en Instagram"
+                   class="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition duration-300 hover:border-[#EA98CA] hover:bg-[#EA98CA] hover:text-[#495B6B]">
+                  <i class="ti ti-brand-instagram text-xl" aria-hidden="true"></i>
+                </a>
+              </li>
+                <li>
+                <a href="https://www.instagram.com/aulatech905/" target="_blank" rel="noopener" aria-label="Aula Tech en Instagram"
+                   class="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition duration-300 hover:border-[#EA98CA] hover:bg-[#EA98CA] hover:text-[#495B6B]">
+                  <i class="ti ti-brand-instagram text-xl" aria-hidden="true"></i>
+                </a>
+              </li>
+                <li>
+                <a href="https://www.instagram.com/aulatech905/" target="_blank" rel="noopener" aria-label="Aula Tech en Instagram"
+                   class="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition duration-300 hover:border-[#EA98CA] hover:bg-[#EA98CA] hover:text-[#495B6B]">
+                  <i class="ti ti-brand-instagram text-xl" aria-hidden="true"></i>
+                </a>
+              </li>
+            </ul>
+            
+          </div>
+        </div>
+
+        <!-- Barra inferior -->
+        <div class="mt-12 flex flex-col gap-4 border-t border-white/15 pt-6 text-sm text-white/60 md:flex-row md:items-center md:justify-between">
+          <p>© 2026 Aula Tech. Todos los derechos reservados.</p>
+         
+        </div>
+      </div>
+    </div>
+      </div>
+  </footer>
+    <!-- =================================================================== -->
+    <!-- LÓGICA VANILLA JAVASCRIPT                                           -->
+    <!-- =================================================================== -->
+    <script>
+      (function () {
+        // 1. Menú móvil accesible
+        const menuToggle = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        if (menuToggle && mobileMenu) {
+          menuToggle.addEventListener('click', function () {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            menuToggle.setAttribute('aria-expanded', String(isHidden));
+          });
+
+          mobileLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+              mobileMenu.classList.add('hidden');
+              menuToggle.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        // 2. Aparición suave al hacer scroll (respetando prefers-reduced-motion)
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const revealBlocks = document.querySelectorAll('.reveal-block');
+
+        if (prefersReduced) {
+          revealBlocks.forEach(function (el) {
+            el.classList.remove('opacity-0', 'translate-y-6');
+            el.classList.add('opacity-100', 'translate-y-0');
+          });
+        } else if ('IntersectionObserver' in window) {
+          // Hide only after JS is running. If JS fails, the section remains visible.
+          revealBlocks.forEach(function (el) {
+            el.classList.add('opacity-0', 'translate-y-6');
+          });
+          const revealObserver = new IntersectionObserver(
+            function (entries, observer) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.remove('opacity-0', 'translate-y-6');
+                  entry.target.classList.add('opacity-100', 'translate-y-0');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.15 }
+          );
+
+          revealBlocks.forEach(function (el) {
+            revealObserver.observe(el);
+          });
+        }
+
+        // 3. Sección 03 — El kit Aula Tech (sincronización por clic y scroll)
+        // Cards del kit: se expanden en su sitio, sin reordenarse.
+        const kitCards = Array.from(document.querySelectorAll('[data-kit-card]'));
+        function setActiveKitCard(activeIndex) {
+          kitCards.forEach(function (card, index) {
+            const active = index === activeIndex;
+            const trigger = card.querySelector('.kit-expand-trigger');
+            const detail = card.querySelector('.kit-expand-detail');
+            card.classList.toggle('is-active', active);
+            card.classList.toggle('md:flex-[3]', active);
+            card.classList.toggle('md:flex-[1]', !active);
+            if (trigger) trigger.setAttribute('aria-expanded', String(active));
+            if (detail) detail.classList.toggle('hidden', !active);
+          });
+        }
+        kitCards.forEach(function (card, index) {
+          const trigger = card.querySelector('.kit-expand-trigger');
+          if (trigger) trigger.addEventListener('click', function () { setActiveKitCard(index); });
+        });
+        if (kitCards.length) setActiveKitCard(0);
+
+        // Interacción de cards de “Cómo funciona” retirada: ahora son pasos informativos.
+        // 4. Sección 04 — Cómo funciona: tres tarjetas expandibles
+        // 5. Sección 05 — Dos formas de compartir
+        const shareTabs = document.querySelectorAll('.share-tab');
+        const copyLaptop = document.getElementById('share-copy-laptop');
+        const copyPhone = document.getElementById('share-copy-phone');
+        const imgLaptop = document.getElementById('share-img-laptop');
+        const imgPhone = document.getElementById('share-img-phone');
+        const shareOverlayLabel = document.getElementById('share-overlay-label');
+        const shareOverlayText = document.getElementById('share-overlay-text');
+
+        function setShareMode(mode) {
+          const isLaptop = mode === 'laptop';
+
+          shareTabs.forEach(function (tab) {
+            const active = tab.getAttribute('data-share-mode') === mode;
+            tab.setAttribute('aria-selected', String(active));
+            tab.classList.toggle('bg-white', active);
+            tab.classList.toggle('text-[#495B6B]', active);
+            tab.classList.toggle('shadow-sm', active);
+            tab.classList.toggle('text-[#6A7A7C]', !active);
+          });
+
+          if (copyLaptop) {
+            copyLaptop.classList.toggle('opacity-100', isLaptop);
+            copyLaptop.classList.toggle('opacity-55', !isLaptop);
+          }
+          if (copyPhone) {
+            copyPhone.classList.toggle('opacity-100', !isLaptop);
+            copyPhone.classList.toggle('opacity-55', isLaptop);
+          }
+          if (imgLaptop) {
+            imgLaptop.classList.toggle('opacity-100', isLaptop);
+            imgLaptop.classList.toggle('opacity-0', !isLaptop);
+          }
+          if (imgPhone) {
+            imgPhone.classList.toggle('opacity-100', !isLaptop);
+            imgPhone.classList.toggle('opacity-0', isLaptop);
+          }
+          if (shareOverlayLabel) {
+            shareOverlayLabel.textContent = isLaptop
+              ? 'Herramienta de escritorio'
+              : 'APK Android proporcionada por Aula Tech';
+          }
+          if (shareOverlayText) {
+            shareOverlayText.textContent = isLaptop
+              ? 'Transmisión directa desde la laptop principal hacia los seis equipos de alumnos.'
+              : 'Transmisión directa desde el teléfono Android del profesor hacia los equipos del aula.';
+          }
+        }
+
+        shareTabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            setShareMode(tab.getAttribute('data-share-mode'));
+          });
+        });
+
+        // Carrusel de precios: desplazamiento por tarjeta con controles accesibles.
+        const priceCarousel = document.getElementById('price-carousel');
+        const priceCards = Array.from(document.querySelectorAll('[data-price-card]'));
+        const pricePrev = document.getElementById('price-prev');
+        const priceNext = document.getElementById('price-next');
+        const priceStatus = document.getElementById('price-slide-status');
+
+        function getPriceStep() {
+          if (!priceCarousel || !priceCards.length) return 0;
+          const card = priceCards[0];
+          const styles = window.getComputedStyle(priceCarousel);
+          const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+          return card.getBoundingClientRect().width + gap;
+        }
+        function updatePriceControls() {
+          if (!priceCarousel || !priceCards.length) return;
+          const step = getPriceStep();
+          const index = step ? Math.round(priceCarousel.scrollLeft / step) : 0;
+          const visibleCount = window.matchMedia('(min-width: 640px)').matches ? 2 : 1;
+          const first = Math.min(index + 1, priceCards.length);
+          const last = Math.min(index + visibleCount, priceCards.length);
+          if (priceStatus) priceStatus.textContent = String(first).padStart(2, '0') + '–' + String(last).padStart(2, '0') + ' / ' + String(priceCards.length).padStart(2, '0');
+          if (pricePrev) pricePrev.disabled = priceCarousel.scrollLeft <= 2;
+          if (priceNext) priceNext.disabled = priceCarousel.scrollLeft + priceCarousel.clientWidth >= priceCarousel.scrollWidth - 2;
+        }
+        if (priceCarousel && priceCards.length) {
+          if (pricePrev) pricePrev.addEventListener('click', function () { priceCarousel.scrollBy({ left: -getPriceStep(), behavior: prefersReduced ? 'auto' : 'smooth' }); });
+          if (priceNext) priceNext.addEventListener('click', function () { priceCarousel.scrollBy({ left: getPriceStep(), behavior: prefersReduced ? 'auto' : 'smooth' }); });
+          priceCarousel.addEventListener('scroll', updatePriceControls, { passive: true });
+          window.addEventListener('resize', updatePriceControls);
+          updatePriceControls();
+        }
+
+        // FAQ: mantener solo un símbolo visual consistente al abrir/cerrar.
+        document.querySelectorAll('.faq-item').forEach(function (item) {
+          const summary = item.querySelector('summary');
+          const symbol = item.querySelector('.faq-symbol');
+          function syncFaqSymbol() { if (symbol) symbol.textContent = item.open ? '−' : '+'; }
+          if (summary) summary.addEventListener('click', function () { window.setTimeout(syncFaqSymbol, 0); });
+          syncFaqSymbol();
+        });
+
+        // 6. Sección 06 — Para quién es Aula Tech (contexto interactivo)
+        const audienceContexts = {
+          colegios:
+            'En colegios, el kit permite trabajar en cualquier salón sin trasladar a los alumnos a una sala de cómputo fija.',
+          universidades:
+            'En universidades, facilita sesiones prácticas y seminarios en aulas regulares con equipamiento previamente listo.',
+          academias:
+            'En academias, permite dictar talleres y cursos presenciales con seis equipos conectados desde el primer minuto.',
+          docentes:
+            'Para docentes particulares, ofrece un aula conectada móvil sin tener que comprar, configurar ni mantener equipos propios.',
+        };
+
+        const audienceButtons = document.querySelectorAll('.audience-btn');
+        const audienceContextEl = document.getElementById('audience-context');
+
+        audienceButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const key = btn.getAttribute('data-audience');
+            audienceButtons.forEach(function (other) {
+              other.classList.toggle('bg-white', other === btn);
+            });
+            if (audienceContextEl && audienceContexts[key]) {
+              audienceContextEl.textContent = audienceContexts[key];
+            }
+          });
+        });
+
+        // La solicitud y el contacto se realizan mediante los enlaces de WhatsApp del prototipo.
+      })();
+    </script>
+
+
+    <script>
+      
+
+(() => {
+  const header = document.getElementById("site-header");
+  const shell = document.getElementById("header-shell");
+  const logo = document.getElementById("header-logo");
+  const nav = document.getElementById("header-nav");
+  const cta = document.getElementById("header-cta");
+
+  if (!header || !shell) return;
+
+  let compact = false;
+  let ticking = false;
+
+  const setCompact = (active) => {
+    if (compact === active) return;
+    compact = active;
+
+    // Header exterior
+    header.classList.toggle("pt-3", !active);
+    header.classList.toggle("pt-6", active);
+    header.classList.toggle("px-4", !active);
+    header.classList.toggle("px-2", active);
+
+    // Cápsula principal
+    shell.classList.toggle("max-w-screen-2xl", !active);
+    shell.classList.toggle("max-w-[900px]", active);
+
+    shell.classList.toggle("rounded-2xl", !active);
+    shell.classList.toggle("rounded-xl", active);
+
+    shell.classList.toggle("border-transparent", !active);
+    shell.classList.toggle("border-[#D5DEEA]/20", active);
+
+    shell.classList.toggle("bg-transparent", !active);
+    shell.classList.toggle("bg-white/90", active);
+    shell.classList.toggle("backdrop-blur-xl", active);
+
+    shell.classList.toggle("shadow-xs", active);
+
+    shell.classList.toggle("px-3", !active);
+    shell.classList.toggle("px-2", active);
+    // Altura: móvil siempre py-2; desde sm cambia entre expandido (py-6) y compacto (py-2)
+    shell.classList.toggle("sm:py-6", !active);
+    shell.classList.toggle("sm:py-2", active);
+
+    // Logo
+    if (logo) {
+      logo.classList.toggle("h-9", !active);
+      logo.classList.toggle("h-7", active);
+    }
+
+    // Navegación
+    if (nav) {
+      nav.classList.toggle("gap-7", !active);
+      nav.classList.toggle("gap-5", active);
+    }
+
+    // Botón
+    if (cta) {
+      cta.classList.toggle("px-5", !active);
+      cta.classList.toggle("px-4", active);
+      cta.classList.toggle("py-3", !active);
+      cta.classList.toggle("py-2", active);
+    }
+
+    // Movimiento de la cápsula
+    shell.classList.toggle("scale-[0.98]", active);
+    shell.classList.toggle("-translate-y-1", active);
+  };
+
+  const update = () => {
+    setCompact(window.scrollY > 60);
+    ticking = false;
+  };
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      window.requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  update();
+})();
+
+
+    </script>
+  
+<script>
+/* Hero: palabra final escrita "por teclado" */
+(() => {
+  const WORDS = ['enseñar', 'conectar', 'compartir', 'explicar', 'aprender'];
+  const TYPE = 85, ERASE = 45, HOLD = 1800, GAP = 350;
+  const out = document.getElementById('rotText');
+  if (!out) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  if (reduce) { out.textContent = WORDS[0]; return; }
+  (async () => {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    let i = 0;
+    while (true) {
+      const w = WORDS[i];
+      for (let k = 1; k <= w.length; k++) { out.textContent = w.slice(0, k); await sleep(TYPE); }
+      await sleep(HOLD);
+      for (let k = w.length - 1; k >= 0; k--) { out.textContent = w.slice(0, k); await sleep(ERASE); }
+      await sleep(GAP);
+      i = (i + 1) % WORDS.length;
+    }
+  })();
+})();
+</script>
+
+<script>
+/* v9: aparición escalonada y diagrama de conexión */
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const groups = ['#instituciones li', '#concepto article', '#preguntas details'];
+  if (!reduce && 'IntersectionObserver' in window) {
+    groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => {
+      el.classList.add('rv');
+      el.style.setProperty('--rv-d', (i % 6) * 90 + 'ms');
+    }));
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+        setTimeout(() => e.target.style.setProperty('--rv-d', '0ms'), 1400);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+    const con = document.getElementById('conexion');
+    if (con) new IntersectionObserver(es => es.forEach(e => con.classList.toggle('live', e.isIntersecting)), { threshold: 0.25 }).observe(con);
+  } else {
+    document.documentElement.classList.remove('js');
+  }
+  window.__rvReady = true;
+})();
+</script>
+
+<!-- Botón flotante de WhatsApp -->
+<a id="wa-fab" class="wa-fab fixed right-4 z-50 flex size-14 items-center justify-center rounded-full bg-[#70D8A0] text-[#495B6B] transition duration-300 hover:scale-105 md:right-6" href="https://wa.me/58XXXXXXXXXX?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20Aula%20Tech." target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp">
+  <span class="absolute inline-flex size-full animate-ping rounded-full bg-[#70D8A0]/50 motion-reduce:animate-none" aria-hidden="true"></span>
+  <i class="ti ti-brand-whatsapp relative text-3xl" aria-hidden="true"></i>
+</a>
+<!-- Barra de navegación inferior (solo celular) -->
+<nav id="app-nav" aria-label="Navegación principal" class="app-nav fixed inset-x-0 bottom-0 z-40 px-3 md:hidden">
+  <ul class="mx-auto flex max-w-md items-stretch gap-1 rounded-2xl border border-[#D5DEEA] bg-white/90 p-1.5 backdrop-blur-md"><li class="flex-1"><a href="#inicio" data-sec="inicio" class="flex h-14 w-full flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium text-[#6A7A7C] transition"><i class="ti ti-home-2 text-xl" aria-hidden="true"></i>Inicio</a></li><li class="flex-1"><a href="#concepto" data-sec="concepto" class="flex h-14 w-full flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium text-[#6A7A7C] transition"><i class="ti ti-presentation text-xl" aria-hidden="true"></i>Sistema</a></li><li class="flex-1"><a href="#el-kit" data-sec="el-kit" class="flex h-14 w-full flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium text-[#6A7A7C] transition"><i class="ti ti-devices text-xl" aria-hidden="true"></i>Kit</a></li><li class="flex-1"><a href="#preguntas" data-sec="preguntas" class="flex h-14 w-full flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium text-[#6A7A7C] transition"><i class="ti ti-help-circle text-xl" aria-hidden="true"></i>Preguntas</a></li><li class="flex-1"><a href="#solicitar" data-sec="solicitar" class="flex h-14 w-full flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium text-[#6A7A7C] transition"><i class="ti ti-brand-whatsapp text-xl" aria-hidden="true"></i>Contacto</a></li></ul>
+</nav>
+<style>
+.wa-fab{bottom:calc(5.75rem + env(safe-area-inset-bottom,0px));box-shadow:0 10px 30px -8px rgba(52,79,115,.45)}
+.wa-fab.fab-hide{opacity:0;pointer-events:none;transform:scale(.8)}
+.app-nav{padding-bottom:max(.75rem,env(safe-area-inset-bottom,0px))}
+.app-nav ul{box-shadow:0 10px 30px -10px rgba(52,79,115,.35)}
+#app-nav a[aria-current="page"]{background:#DEF6FA;color:#495B6B}
+@media (min-width:768px){.wa-fab{bottom:1.5rem}}
+</style>
+<script>
+(() => {
+  const WA = 'https://wa.me/58XXXXXXXXXX';
+  if (!('IntersectionObserver' in window)) return;
+  const links = [...document.querySelectorAll('#app-nav a[data-sec]')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.setAttribute('aria-current', a.dataset.sec === e.target.id ? 'page' : 'false'));
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  links.forEach(a => { const t = document.getElementById(a.dataset.sec); if (t) io.observe(t); });
+  const fab = document.getElementById('wa-fab'), cta = document.getElementById('solicitar');
+  if (fab && cta) new IntersectionObserver(es => es.forEach(e => fab.classList.toggle('fab-hide', e.isIntersecting)), { threshold: 0.35 }).observe(cta);
+})();
+</script>
+</body>
+</html>
